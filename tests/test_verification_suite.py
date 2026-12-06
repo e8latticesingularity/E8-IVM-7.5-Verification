@@ -12,7 +12,10 @@ from src.e8_h4_cut_and_project import verify_e8_h4_cut_and_project
 from src.e8_root_system import verify_e8_root_system
 from src.extended_manuscript_proofs import verify_extended_manuscript_proofs
 from src.f4_7_5_rotation import verify_f4_and_7_5_rotation
+from src.fano_g2_and_icosian import verify_fano_g2_and_icosian
 from src.ivm_laplacian import verify_ivm_laplacian
+from src.jitterbug_ivm_and_geometry import verify_jitterbug_ivm_and_geometry
+from src.voa_ramanujan_and_modular import verify_voa_ramanujan_and_modular
 
 
 class TestE8IVMVerificationSuite(unittest.TestCase):
@@ -139,6 +142,101 @@ class TestE8IVMVerificationSuite(unittest.TestCase):
         self.assertTrue(br["brst_unique_verified"])
         self.assertTrue(br["a3_cartan_iso_d3_exact"])
         self.assertTrue(br["vol_O1_equals_4_vol_T1"])
+
+    def test_module6_fano_g2_and_icosian_e8(self) -> None:
+        r = verify_fano_g2_and_icosian()
+        self.assertTrue(r["passed"])
+
+        fg = r["fano_g2_calibration"]
+        self.assertTrue(fg["associator_totally_alternating_343_triples"])
+        self.assertTrue(fg["g2_calibration_21var_symbolic_exact"])
+        self.assertEqual(fg["fano_lines_count"], 7)
+        self.assertEqual(fg["non_associative_anti_lines_count"], 28)
+        self.assertEqual(fg["total_associator_norm_sq_sum"], 112)
+        self.assertTrue(fg["fano_incidence_M_MT_eq_2I_plus_J"])
+        self.assertEqual(fg["fano_incidence_abs_det"], 24)
+        self.assertEqual(fg["fano_incidence_gram_trace"], 21)
+        self.assertEqual(fg["aut_pg22_order"], 168)
+        self.assertTrue(fg["gravity_bridge_products_exact"])
+        self.assertTrue(fg["assoc_e5_e6_e7_eq_plus_2e4"])
+
+        ic = r["icosian_group_and_e8_ring"]
+        self.assertEqual(ic["icosian_group_order"], 120)
+        self.assertTrue(ic["group_closure_verified"])
+        self.assertEqual(ic["center_order"], 2)
+        self.assertEqual(ic["quotient_A5_order"], 60)
+        self.assertEqual(ic["hnf_zbasis_gram_det"], 1)
+        self.assertTrue(ic["hnf_zbasis_even_integer"])
+        self.assertTrue(ic["hnf_zbasis_positive_definite"])
+        self.assertEqual(ic["icosian_e8_root_count"], 240)
+        self.assertEqual(ic["pairwise_inner_products"], [-2, -1, 0, 1, 2])
+        self.assertTrue(ic["weight_factors_match_600cell_radii_exact"])
+
+    def test_module7_voa_ramanujan_and_modular(self) -> None:
+        r = verify_voa_ramanujan_and_modular()
+        self.assertTrue(r["passed"])
+
+        voa = r["voa_character_and_fixed_points"]
+        self.assertTrue(voa["ch_V_cubed_equals_j_exact"])
+        self.assertEqual(voa["ch_V_first_8_coeffs"][:5], [1, 248, 4124, 34752, 213126])
+        self.assertTrue(voa["e2_quasi_modular_cancellation_exact"])
+        self.assertLess(voa["sl2z_S_invariance_rel_error"], 1e-50)
+        self.assertLess(voa["sl2z_T_triality_phase_rel_error"], 1e-50)
+        fp = voa["fixed_point_tau_i_50digit"]
+        self.assertLess(fp["ch_V_i_vs_12_err"], 1e-50)
+        self.assertLess(fp["j_i_vs_1728_err"], 1e-50)
+        self.assertLess(fp["E4_i_chowla_selberg_err"], 1e-50)
+
+        ram = r["ramanujan_odes_and_identities"]
+        self.assertTrue(ram["ramanujan_odes_exact_q25"])
+        self.assertTrue(ram["symbolic_tau_i_derivatives_exact"])
+        pert = ram["golden_pi_perturbation_at_tau_i"]
+        self.assertLess(pert["ln_eta_quad_err"], 1e-9)
+        self.assertLess(pert["eta_linear_corrected_rel_err"], 1e-9)
+        self.assertLess(pert["j_cubic_rel_err"], 1e-9)
+        rr = ram["rogers_ramanujan_50digit"]
+        self.assertLess(rr["R_vs_sqrt_phi_plus_2_minus_phi_err"], 1e-55)
+        self.assertLess(rr["modular_eta_quotient_identity_err"], 1e-55)
+        ar = ram["arithmetic_identities"]
+        self.assertTrue(ar["E4_cubed_minus_E12_eq_432000_691_Delta"])
+        self.assertTrue(ar["tau_congruence_mod_691_n1_to_25"])
+        self.assertTrue(ar["partition_congruence_mod_5_n350"])
+        self.assertTrue(ar["partition_congruence_mod_7_n350"])
+        self.assertTrue(ar["partition_congruence_mod_11_n350"])
+
+    def test_module8_jitterbug_ivm_and_geometry(self) -> None:
+        r = verify_jitterbug_ivm_and_geometry()
+        self.assertTrue(r["passed"])
+
+        jb = r["jitterbug_kinematics"]
+        self.assertTrue(jb["rigid_24_triangle_edges_exact"])
+        self.assertTrue(jb["hinge_continuity_exact"])
+        self.assertTrue(jb["circumradius_formula_exact"])
+        self.assertTrue(jb["V_syn_symbolic_triangulation_exact"])
+        self.assertLess(jb["max_convex_hull_volume_error"], 1e-12)
+        self.assertEqual(jb["V_syn_VE_at_0"], 20)
+        self.assertEqual(jb["V_syn_Oct_at_60deg"], 4)
+        ic = jb["icosahedral_phase_lock"]
+        self.assertTrue(ic["golden_pi_trig_locks_exact"])
+        self.assertTrue(ic["V_syn_icosa_eq_20_cos_exact"])
+        self.assertTrue(ic["regular_icosahedron_30_equal_edges"])
+
+        pr = r["ivm_projection_and_dispersion"]
+        self.assertEqual(pr["ivm_111_projection"]["distinct_2d_sites"], 49)
+        self.assertEqual(pr["hexeract_Q6_projection"]["total_Q6_vertices"], 64)
+        self.assertEqual(pr["maxwell_rigidity"]["excess_self_stress_states"], 57)
+        self.assertTrue(pr["ivm_4th_order_dispersion_and_cfl"]["fourth_order_48_denominator_exact"])
+        self.assertEqual(pr["ivm_4th_order_dispersion_and_cfl"]["brillouin_lambda_max_ell_sq"], 8)
+
+        aux = r["rodrigues_twistor_mera_and_cvp"]
+        self.assertTrue(aux["rodrigues_so3_inversion"]["closed_form_inverse_exact"])
+        self.assertTrue(aux["rodrigues_so3_inversion"]["golden_pi_crit_det_eq_phinv"])
+        self.assertTrue(aux["rodrigues_so3_inversion"]["golden_pi_crit_trace_eq_sqrt5"])
+        self.assertTrue(all(aux["master_golden_pi_closure"].values()))
+        self.assertTrue(aux["twistor_and_mera"]["plucker_klein_quadric_exact"])
+        self.assertLess(aux["twistor_and_mera"]["mera_unitary_entropy_drift"], 1e-13)
+        self.assertEqual(aux["conway_sloane_e8_cvp"]["mismatches_vs_exhaustive_voronoi"], 0)
+        self.assertAlmostEqual(aux["conway_sloane_e8_cvp"]["deep_hole_covering_radius"], 1.0, places=12)
 
 
 if __name__ == "__main__":

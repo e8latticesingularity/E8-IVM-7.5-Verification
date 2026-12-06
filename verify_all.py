@@ -2,13 +2,22 @@
 """
 Master Reproducible Verification Runner for E8-IVM-7.5-Verification.
 
-Executes all four independent symbolic & numerical verification modules:
+Executes all eight independent symbolic & numerical verification modules:
   1. E8 Root System, Unimodularity, Coxeter Spectrum, and Modular Invariants
   2. Exact Algebraic E8 -> H4 (+) H4 Orthogonal Cut-and-Project Decomposition
   3. Exact E8 -> F4 Folding, F4 Half-Coxeter 15 deg / Spin(2) 7.5 deg (pi/24)
      Quantization, and 48-Step Coupled E8 <-> IVM Benchmark
   4. D4 -> A3 Vector Equilibrium Slice, 64-Tetrahedron IVM Complex, Exact
      Symbolic/Numerical Discrete Laplacians, and 48-Step Isospectrality Proof
+  5. Modular S-Duality at the Golden Nome, Golden-Pi Packing, Cl_{8,0}/Spin(8)
+     Triality, and BRST/A3=D3 Algebra
+  6. Octonionic G2 Calibration 3-Form, Fano Spectral & 4+3 Selection Theorems,
+     and Binary Icosian Group I_120 / Isometric Ring Isomorphism I ~= E8
+  7. E8 VOA Character j^(1/3), Ramanujan ODEs, Self-Dual tau=i & Golden-Pi
+     Modular Perturbation, Rogers-Ramanujan R(e^-2pi), and Congruences
+  8. Exact 3D Jitterbug Kinematics & Icosahedral Phase-Lock, [1,1,1] A2
+     Projection, IVM 4th-Order Dispersion/CFL, Rodrigues Inversion, Twistor/MERA,
+     and Conway-Sloane O(1) E8 CVP Quantizer
 
 Exports deterministic archival artifacts in results/:
   - verification_report.json
@@ -36,7 +45,10 @@ from src.e8_h4_cut_and_project import verify_e8_h4_cut_and_project
 from src.e8_root_system import verify_e8_root_system
 from src.extended_manuscript_proofs import verify_extended_manuscript_proofs
 from src.f4_7_5_rotation import verify_f4_and_7_5_rotation
+from src.fano_g2_and_icosian import verify_fano_g2_and_icosian
 from src.ivm_laplacian import verify_ivm_laplacian
+from src.jitterbug_ivm_and_geometry import verify_jitterbug_ivm_and_geometry
+from src.voa_ramanujan_and_modular import verify_voa_ramanujan_and_modular
 
 
 def _sha256_file(path: Path) -> str:
@@ -57,8 +69,11 @@ def run_all(generate_figs: bool = False) -> dict:
     m3 = verify_f4_and_7_5_rotation()
     m4 = verify_ivm_laplacian()
     m5 = verify_extended_manuscript_proofs()
+    m6 = verify_fano_g2_and_icosian()
+    m7 = verify_voa_ramanujan_and_modular()
+    m8 = verify_jitterbug_ivm_and_geometry()
 
-    all_passed = all(m["passed"] for m in (m1, m2, m3, m4, m5))
+    all_passed = all(m["passed"] for m in (m1, m2, m3, m4, m5, m6, m7, m8))
 
     # Separate large per-step trajectory into CSV and keep report crisp
     traj = m3.pop("stroboscopic_48_step_trajectory")
@@ -85,7 +100,7 @@ def run_all(generate_figs: bool = False) -> dict:
             generated_figs.append(fig_path.name)
 
     report = {
-        "schema_version": "1.0.0",
+        "schema_version": "1.1.0",
         "environment": {
             "python": platform.python_version(),
             "numpy": np.__version__,
@@ -99,6 +114,9 @@ def run_all(generate_figs: bool = False) -> dict:
             "3_f4_7_5_rotation": m3,
             "4_ivm_laplacian": m4,
             "5_extended_manuscript_proofs": m5,
+            "6_fano_g2_and_icosian": m6,
+            "7_voa_ramanujan_and_modular": m7,
+            "8_jitterbug_ivm_and_geometry": m8,
         },
         "artifacts": {
             "trajectory_csv": csv_traj.name,
@@ -146,6 +164,21 @@ def run_all(generate_figs: bool = False) -> dict:
             "5. S-Duality, Cl80, Triality",
             m5["passed"],
             f"S-dual err={m5['modular_s_duality_golden_nome']['ch_VOA_rel_error']:.1e}, Cl80 exact, T^3=I, BRST (24,1)",
+        ),
+        (
+            "6. Fano G2 & Icosian I~=E8",
+            m6["passed"],
+            f"21-var G2 exact, |det(MF)|=24, |Aut|=168, I_120 closed, det(G_HNF)=1",
+        ),
+        (
+            "7. VOA j^(1/3) & Ramanujan",
+            m7["passed"],
+            f"ch_V^3=j, ch(i)=12, E2 cancels, R(e^-2pi) err={m7['ramanujan_odes_and_identities']['rogers_ramanujan_50digit']['R_vs_sqrt_phi_plus_2_minus_phi_err']:.1e}",
+        ),
+        (
+            "8. Jitterbug, IVM CFL & CVP",
+            m8["passed"],
+            f"hull err={m8['jitterbug_kinematics']['max_convex_hull_volume_error']:.1e}, 49 A2 sites, lam_max=8/l^2, CVP 0/1000 err",
         ),
     ]
     for name, ok, detail in rows:

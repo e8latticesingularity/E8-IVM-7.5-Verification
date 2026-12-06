@@ -393,8 +393,228 @@ def generate_fig4_sduality_and_fano(out_dir: Path) -> Path:
     return out_path
 
 
+def generate_fig5_jitterbug_and_a2_projection(out_dir: Path) -> Path:
+    """Figure 5: Continuous Jitterbug kinematics (VE -> Peak -> Icosahedron -> Octahedron) & [1,1,1] A2 projection."""
+    phi = (1.0 + math.sqrt(5.0)) / 2.0
+    th_deg = np.linspace(0.0, 60.0, 600)
+    th_rad = np.radians(th_deg)
+    v_syn = 16.0 * np.cos(th_rad) + 4.0 * np.cos(3.0 * th_rad) + (4.0 / math.sqrt(3.0)) * np.sin(3.0 * th_rad)
+    r_ratio = np.sqrt((1.0 + 2.0 * np.cos(th_rad) ** 2) / 3.0)
+
+    th_peak_deg = 7.21895216
+    v_peak = 16.0 * math.cos(math.radians(th_peak_deg)) + 4.0 * math.cos(3.0 * math.radians(th_peak_deg)) + (4.0 / math.sqrt(3.0)) * math.sin(3.0 * math.radians(th_peak_deg))
+    th_icosa_deg = math.degrees(math.acos((phi ** 2) / (2.0 * math.sqrt(2.0))))
+    v_icosa = 5.0 * math.sqrt(2.0) * (phi ** 2)
+
+    # [1,1,1] projection of 63-vertex IVM_64 onto A2
+    pts63 = [
+        (x, y, z)
+        for x in range(-2, 3)
+        for y in range(-2, 3)
+        for z in range(-2, 3)
+        if (x + y + z) % 2 == 0
+    ]
+    proj_map: dict[tuple[int, int], int] = {}
+    for x, y, z in pts63:
+        key = (x - y, x + y - 2 * z)
+        proj_map[key] = proj_map.get(key, 0) + 1
+    u_coords = np.array([k[0] / math.sqrt(2.0) for k in proj_map], dtype=np.float64)
+    w_coords = np.array([k[1] / math.sqrt(6.0) for k in proj_map], dtype=np.float64)
+    mults = np.array(list(proj_map.values()), dtype=np.int64)
+    r_vals = np.sqrt(u_coords ** 2 + w_coords ** 2)
+
+    fig, axes = plt.subplots(1, 2, figsize=(11.6, 4.9), dpi=300)
+
+    # Panel A: Jitterbug kinematics
+    ax = axes[0]
+    ax_r = ax.twinx()
+    l1 = ax.plot(th_deg, v_syn, color="#1f77b4", lw=2.0, label=r"Synergetic Volume $V_{\mathrm{syn}}(\theta)$ (left)")
+    l2 = ax_r.plot(th_deg, r_ratio, "--", color="#ff7f0e", lw=1.6, label=r"Circumradius $R(\theta)/s$ (right)")
+    l3 = ax.axvline(7.5, color="#64748b", linestyle=":", lw=1.2, label=r"$7.5^\circ$ ($\pi/24$) quantum")
+    ax.scatter([0.0, th_peak_deg, th_icosa_deg, 60.0], [20.0, v_peak, v_icosa, 4.0], color=["#2ca02c", "#9467bd", "#d62728", "#1f77b4"], s=58, edgecolors="k", zorder=6)
+    ax.annotate(
+        f"Peak ({th_peak_deg:.2f}°,\n$V={v_peak:.2f}$)",
+        xy=(th_peak_deg, v_peak),
+        xytext=(13.0, 21.1),
+        fontsize=8.0,
+        bbox=dict(boxstyle="round,pad=0.22", fc="white", ec="#9467bd", alpha=0.94),
+        arrowprops=dict(arrowstyle="->", color="#9467bd", lw=1.0),
+    )
+    ax.annotate(
+        f"Icosahedron ({th_icosa_deg:.2f}°)\n" + r"$V=5\sqrt{2}\phi^2 \approx 18.51$",
+        xy=(th_icosa_deg, v_icosa),
+        xytext=(31.0, 17.5),
+        fontsize=8.0,
+        bbox=dict(boxstyle="round,pad=0.22", fc="white", ec="#d62728", alpha=0.94),
+        arrowprops=dict(arrowstyle="->", color="#d62728", lw=1.0),
+    )
+    ax.annotate("VE ($V=20$)", xy=(0.0, 20.0), xytext=(2.0, 16.0), fontsize=8.0, arrowprops=dict(arrowstyle="->", color="#2ca02c", lw=0.9))
+    ax.annotate("Oct ($V=4$)", xy=(60.0, 4.0), xytext=(45.5, 5.2), fontsize=8.0, arrowprops=dict(arrowstyle="->", color="#1f77b4", lw=0.9))
+    ax.set_xlim(-1.5, 62.0)
+    ax.set_ylim(2.5, 23.8)
+    ax_r.set_ylim(0.65, 1.06)
+    ax_r.grid(False)
+    ax.set_title(r"(a) Exact 3D Jitterbug Volume $V_{\mathrm{syn}}(\theta)$ & Radius $R(\theta)/s$")
+    ax.set_xlabel(r"Face Twist Angle $\theta$ (deg)")
+    ax.set_ylabel(r"Synergetic Volume $V_{\mathrm{syn}}(\theta)$ ($V_T = 1$)", color="#1f77b4")
+    ax_r.set_ylabel(r"Normalized Circumradius $R(\theta)/s$", color="#ff7f0e")
+    handles = [l1[0], l2[0], l3]
+    ax.legend(handles, [h.get_label() for h in handles], loc="lower left", framealpha=0.94, fontsize=7.8)
+
+    # Panel B: [1,1,1] hexagonal A2 projection of 63 IVM vertices onto 49 sites
+    ax2 = axes[1]
+    for r_sh in sorted(set(np.round(r_vals, 5))):
+        if r_sh > 1e-6:
+            circ = plt.Circle((0, 0), r_sh, fill=False, color="#94a3b8", linestyle="--", lw=0.55, alpha=0.6)
+            ax2.add_patch(circ)
+    # Highlight inner Seed-of-Life circle radius sqrt(2/3)
+    circ_seed = plt.Circle((0, 0), math.sqrt(2.0 / 3.0), fill=False, color="#2ca02c", lw=1.3, alpha=0.85)
+    ax2.add_patch(circ_seed)
+    sc = ax2.scatter(
+        u_coords,
+        w_coords,
+        c=mults,
+        s=32 + 42 * mults,
+        cmap="plasma",
+        vmin=1,
+        vmax=3,
+        edgecolors="k",
+        linewidths=0.55,
+        zorder=5,
+    )
+    cbar = fig.colorbar(sc, ax=ax2, ticks=[1, 2, 3], fraction=0.046, pad=0.04)
+    cbar.set_label("3D Stacking Multiplicity along [1,1,1]")
+    ax2.set_aspect("equal")
+    ax2.set_xlim(-3.7, 3.7)
+    ax2.set_ylim(-3.7, 3.7)
+    ax2.set_title(r"(b) $[1,1,1]$ Projection of $\mathrm{IVM}_{64}$ ($V=63 \to 49\ A_2$ Sites)")
+    ax2.set_xlabel(r"$u = (x - y)/\sqrt{2}$")
+    ax2.set_ylabel(r"$w = (x + y - 2z)/\sqrt{6}$")
+
+    fig.tight_layout()
+    out_path = out_dir / "fig5_jitterbug_and_ivm_a2_projection.png"
+    fig.savefig(out_path, dpi=300)
+    plt.close(fig)
+    return out_path
+
+
+def generate_fig6_voa_and_brillouin(out_dir: Path) -> Path:
+    """Figure 6: E8 VOA thermodynamics around tau=i & 3D IVM vs Cartesian Brillouin dispersion."""
+    betas = np.linspace(3.5, 11.0, 220)
+    ch_vals = []
+    u_vals = []
+    with mp.workdps(30):
+        for b in betas:
+            q = mp.exp(-mp.mpf(float(b)))
+            s4 = mp.mpf(1)
+            s6 = mp.mpf(1)
+            pe = mp.mpf(1)
+            for n in range(1, 35):
+                qn = q ** n
+                d = 1 - qn
+                pe *= d
+                s4 += 240 * (n ** 3) * qn / d
+                s6 -= 504 * (n ** 5) * qn / d
+            eta_v = (q ** (mp.mpf(1) / 24)) * pe
+            ch_vals.append(float(s4 / (eta_v ** 8)))
+            u_vals.append(float(-s6 / (3 * s4)))
+
+    # High-symmetry FCC Brillouin path: Gamma(0,0,0) -> X(0,0,pi) -> W(0,pi/2,pi) -> L(pi/2,pi/2,pi/2) -> Gamma
+    # In units of a = ell/sqrt(2), k_vec = (kx*a, ky*a, kz*a)
+    pts_k = [
+        (r"$\Gamma$", np.array([0.0, 0.0, 0.0])),
+        (r"$X$", np.array([0.0, 0.0, math.pi])),
+        (r"$W$", np.array([0.0, math.pi / 2.0, math.pi])),
+        (r"$L$", np.array([math.pi / 2.0, math.pi / 2.0, math.pi / 2.0])),
+        (r"$\Gamma$", np.array([0.0, 0.0, 0.0])),
+    ]
+    k_path = []
+    ticks_x = [0.0]
+    ticks_lbl = [pts_k[0][0]]
+    x_dist = [0.0]
+    for seg in range(len(pts_k) - 1):
+        p0, p1 = pts_k[seg][1], pts_k[seg + 1][1]
+        seg_len = float(np.linalg.norm(p1 - p0))
+        n_seg = 80
+        for j in range(n_seg):
+            t = j / float(n_seg)
+            k_path.append((1.0 - t) * p0 + t * p1)
+            if len(k_path) > 1:
+                x_dist.append(x_dist[-1] + seg_len / n_seg)
+        ticks_x.append(ticks_x[-1] + seg_len)
+        ticks_lbl.append(pts_k[seg + 1][0])
+    k_path.append(pts_k[-1][1])
+    x_dist.append(ticks_x[-1])
+    k_arr = np.array(k_path)
+
+    # IVM symbol: ell^2 * lambda_IVM(k) = 2 * [3 - (cx*cy + cy*cz + cz*cx)] where c_i = cos(k_i * a)
+    cx, cy, cz = np.cos(k_arr[:, 0]), np.cos(k_arr[:, 1]), np.cos(k_arr[:, 2])
+    lam_ivm = 2.0 * (3.0 - (cx * cy + cy * cz + cz * cx))
+    # Compare against standard 6-neighbor Cartesian Laplacian with spacing ell (k_cart = k_arr * sqrt(2)):
+    # ell^2 * lambda_Cart = 2 * [(1-cos(kx*ell)) + (1-cos(ky*ell)) + (1-cos(kz*ell))], max = 12 at (pi,pi,pi)
+    lam_cart = 2.0 * ((1.0 - np.cos(k_arr[:, 0] * math.sqrt(2.0))) + (1.0 - np.cos(k_arr[:, 1] * math.sqrt(2.0))) + (1.0 - np.cos(k_arr[:, 2] * math.sqrt(2.0))))
+    # Continuum isotropic parabola (k*ell)^2 = 2 * ||k_arr||^2
+    lam_cont = 2.0 * np.sum(k_arr ** 2, axis=1)
+
+    fig, axes = plt.subplots(1, 2, figsize=(11.6, 4.9), dpi=300)
+
+    # Panel A: VOA character & E2-free internal energy
+    ax = axes[0]
+    ax_r = ax.twinx()
+    l1 = ax.plot(betas, ch_vals, color="#1f77b4", lw=2.0, label=r"$\mathrm{ch}_{V_{\Gamma_8}}(i\beta/2\pi) = j^{1/3}$ (left)")
+    l2 = ax_r.plot(betas, u_vals, "--", color="#d62728", lw=1.8, label=r"$U(\beta) = -\frac{1}{3}E_6/E_4$ (right)")
+    ax.axvline(2 * math.pi, color="#2ca02c", linestyle=":", lw=1.5)
+    ax.scatter([2 * math.pi], [12.0], color="#2ca02c", s=60, edgecolors="k", zorder=6)
+    ax_r.scatter([2 * math.pi], [0.0], color="#d62728", marker="s", s=46, edgecolors="k", zorder=6)
+    ax_r.axhline(0.0, color="#64748b", lw=0.7, alpha=0.6)
+    ax_r.axhline(-1.0 / 3.0, color="#9467bd", linestyle="-.", lw=1.1, alpha=0.8)
+    ax.annotate(
+        r"Self-dual $\tau=i$: $\mathrm{ch}=12$, $U=0$",
+        xy=(2 * math.pi, 12.0),
+        xytext=(6.9, 17.5),
+        fontsize=8.2,
+        bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="#2ca02c", alpha=0.95),
+        arrowprops=dict(arrowstyle="->", color="#2ca02c", lw=1.0),
+    )
+    ax_r.text(7.7, -0.40, r"Casimir limit $U(\infty) = -1/3$", fontsize=8.0, color="#9467bd")
+    ax.set_xlim(3.5, 11.0)
+    ax.set_ylim(10.0, 28.5)
+    ax_r.set_ylim(-0.46, 0.78)
+    ax_r.grid(False)
+    ax.set_title(r"(a) $E_8$ VOA Character & Quasi-Modular-Free Energy $U(\beta)$")
+    ax.set_xlabel(r"Inverse Modular Temperature $\beta = 2\pi\,\mathrm{Im}(\tau)$")
+    ax.set_ylabel(r"VOA Partition Character $\mathrm{ch}_{V_{\Gamma_8}}$", color="#1f77b4")
+    ax_r.set_ylabel(r"Internal Energy $U(\beta)$", color="#d62728")
+    handles = [l1[0], l2[0]]
+    ax.legend(handles, [h.get_label() for h in handles], loc="upper center", framealpha=0.95, fontsize=8.0)
+
+    # Panel B: 3D Brillouin-zone Laplacian dispersion
+    ax2 = axes[1]
+    ax2.plot(x_dist, lam_ivm, color="#1f77b4", lw=2.1, label=r"12-Neighbor IVM $\ell^2 \lambda_{\mathrm{IVM}}(\mathbf{k})$ (global max $=8$)")
+    ax2.plot(x_dist, lam_cart, "--", color="#ff7f0e", lw=1.5, label=r"6-Neighbor Cartesian $\ell^2 \lambda_{\mathrm{Cart}}(\mathbf{k})$ (global max $=12$)")
+    ax2.plot(x_dist, lam_cont, ":", color="#64748b", lw=1.2, label=r"Continuum $(\ell\|\mathbf{k}\|)^2$")
+    ax2.axhline(8.0, color="#1f77b4", linestyle=":", lw=1.2, alpha=0.8)
+    ax2.axhline(12.0, color="#ff7f0e", linestyle=":", lw=1.0, alpha=0.7)
+    for tx in ticks_x[1:-1]:
+        ax2.axvline(tx, color="#94a3b8", lw=0.7, alpha=0.6)
+    ax2.set_xticks(ticks_x)
+    ax2.set_xticklabels(ticks_lbl)
+    ax2.set_xlim(0.0, ticks_x[-1])
+    ax2.set_ylim(-0.3, 14.8)
+    ax2.set_title(r"(b) 3D Brillouin Dispersion: $\lambda_{\max}^{\mathrm{IVM}} = 8/\ell^2$ ($1.5\times$ CFL Gain)")
+    ax2.set_xlabel("FCC Brillouin-Zone High-Symmetry Path")
+    ax2.set_ylabel(r"Dimensionless Symbol $\ell^2 \lambda(\mathbf{k})$")
+    ax2.legend(loc="upper right", framealpha=0.95, fontsize=7.8)
+
+    fig.tight_layout()
+    out_path = out_dir / "fig6_voa_thermodynamics_and_brillouin.png"
+    fig.savefig(out_path, dpi=300)
+    plt.close(fig)
+    return out_path
+
+
 def generate_all_figures(out_dir: Path) -> list[Path]:
-    """Generate all four publication-grade figures into out_dir."""
+    """Generate all six publication-grade figures into out_dir."""
     _setup_style()
     out_dir.mkdir(parents=True, exist_ok=True)
     return [
@@ -402,6 +622,8 @@ def generate_all_figures(out_dir: Path) -> list[Path]:
         generate_fig2_laplacian_and_isospectrality(out_dir),
         generate_fig3_h4_shells_and_trajectory(out_dir),
         generate_fig4_sduality_and_fano(out_dir),
+        generate_fig5_jitterbug_and_a2_projection(out_dir),
+        generate_fig6_voa_and_brillouin(out_dir),
     ]
 
 
