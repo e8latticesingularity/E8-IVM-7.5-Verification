@@ -2,7 +2,7 @@
 
 [![Verification CI](https://github.com/e8latticesingularity/E8-IVM-7.5-Verification/actions/workflows/verify.yml/badge.svg)](https://github.com/e8latticesingularity/E8-IVM-7.5-Verification/actions/workflows/verify.yml)
 [![Companion Manuscript DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24789023.svg)](https://doi.org/10.5281/zenodo.24789023)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: E8-PEL](https://img.shields.io/badge/License-E8--PEL-blue.svg)](LICENSE)
 
 **Reproducible Symbolic & Numerical Proof Archive & arXiv-Style Preprint PDF** for the $E_8 \to H_4^\parallel \oplus H_4^\perp$ cut-and-project geometry, the $E_8 \to F_4$ / $\mathrm{Spin}(2)$ **$7.5^\circ$ ($\frac{\pi}{24}$) quantization**, the **Discrete Graph Laplacian ($\Delta_{\mathrm{VE}}, \Delta_{64}$) eigenvalue & isospectrality checks**, modular $S$-duality at $\tau_\phi$, octonionic $Cl_{8,0}$ & $\mathrm{Spin}(8)$ triality, and BRST nilpotency accompanying [*The E8 Lattice Singularity: The Geometric Architecture of our Universe*](https://doi.org/10.5281/zenodo.24789023) (Dr. Csonka György Zbigniew).
 
@@ -82,7 +82,7 @@ E8-IVM-7.5-Verification/
 ├── .zenodo.json                         # Zenodo archive metadata (auto-ingested on GitHub Release)
 ├── CITATION.cff                         # Machine-readable Citation File Format metadata
 ├── requirements.txt                     # Python dependencies
-└── LICENSE                              # MIT License
+└── LICENSE                              # E8 Public Ethical License (E8-PEL)
 ```
 
 ---

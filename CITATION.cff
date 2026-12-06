@@ -4,7 +4,7 @@ title: "E8-IVM-7.5-Verification: Symbolic and Numerical Proof Archive for E8->H4
 type: software
 version: 1.0.0
 date-released: 2026-12-06
-license: MIT
+license-url: "https://github.com/e8latticesingularity/E8-IVM-7.5-Verification/blob/main/LICENSE"
 repository-code: "https://github.com/e8latticesingularity/E8-IVM-7.5-Verification"
 authors:
   - family-names: "Csonka"

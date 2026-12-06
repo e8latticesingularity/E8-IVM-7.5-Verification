@@ -22,8 +22,8 @@
     "Dedekind eta function",
     "reproducible computational mathematics"
   ],
-  "license": "MIT",
   "access_right": "open",
+  "notes": "Governed by the E8 Public Ethical License (E8-PEL); see LICENSE in this repository.",
   "related_identifiers": [
     {
       "identifier": "10.5281/zenodo.24789023",
