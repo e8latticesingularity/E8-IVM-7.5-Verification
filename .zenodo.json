@@ -26,9 +26,14 @@
   "access_right": "open",
   "related_identifiers": [
     {
-      "identifier": "https://zenodo.org/records/24789023",
+      "identifier": "10.5281/zenodo.24789023",
       "relation": "isSupplementTo",
-      "scheme": "url"
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.22111500",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
     },
     {
       "identifier": "https://github.com/e8latticesingularity/E8-Lattice-Singularity-The-Geometric-Architecture-of-our-Universe",

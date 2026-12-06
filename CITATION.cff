@@ -24,4 +24,5 @@ references:
     authors:
       - family-names: "Csonka"
         given-names: "György Zbigniew"
-    url: "https://zenodo.org/records/24789023"
+    doi: "10.5281/zenodo.24789023"
+    url: "https://doi.org/10.5281/zenodo.24789023"

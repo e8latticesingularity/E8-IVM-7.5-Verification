@@ -1,9 +1,10 @@
 # E8-IVM-7.5-Verification
 
 [![Verification CI](https://github.com/e8latticesingularity/E8-IVM-7.5-Verification/actions/workflows/verify.yml/badge.svg)](https://github.com/e8latticesingularity/E8-IVM-7.5-Verification/actions/workflows/verify.yml)
+[![Companion Manuscript DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24789023.svg)](https://doi.org/10.5281/zenodo.24789023)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**Reproducible Symbolic & Numerical Proof Archive** for the $E_8 \to H_4^\parallel \oplus H_4^\perp$ cut-and-project geometry, the $E_8 \to F_4$ / $\mathrm{Spin}(2)$ **$7.5^\circ$ ($\frac{\pi}{24}$) quantization**, and the **Discrete Graph Laplacian ($\Delta_{\mathrm{VE}}, \Delta_{64}$) eigenvalue & isospectrality checks** accompanying [*The E8 Lattice Singularity: The Geometric Architecture of our Universe*](https://zenodo.org/records/24789023) (Dr. Csonka György Zbigniew).
+**Reproducible Symbolic & Numerical Proof Archive** for the $E_8 \to H_4^\parallel \oplus H_4^\perp$ cut-and-project geometry, the $E_8 \to F_4$ / $\mathrm{Spin}(2)$ **$7.5^\circ$ ($\frac{\pi}{24}$) quantization**, and the **Discrete Graph Laplacian ($\Delta_{\mathrm{VE}}, \Delta_{64}$) eigenvalue & isospectrality checks** accompanying [*The E8 Lattice Singularity: The Geometric Architecture of our Universe*](https://doi.org/10.5281/zenodo.24789023) (Dr. Csonka György Zbigniew).
 
 > **Epistemic Scope & arXiv Standards:** Every check in this repository strictly separates **(A) exact algebraic, group-theoretic, and spectral theorems**—verified symbolically via SymPy and numerically to IEEE-754 precision ($\le 10^{-13}$)—from **(B) numerical dynamical projection benchmarks** and **negative-control falsification tests**. No assertions are hardcoded or mocked; every number and figure is recomputed from first principles.
 
@@ -95,4 +96,4 @@ This repository already includes `.zenodo.json` and `CITATION.cff` formatted for
 
 If you reference these verification scripts or computational proofs, please cite both this software archive (`CITATION.cff`) and the companion manuscript:
 
-- Csonka, György Zbigniew (2026). *The E8 Lattice Singularity: The Geometric Architecture of our Universe*. Zenodo. https://zenodo.org/records/24789023
+- Csonka, György Zbigniew (2026). *The E8 Lattice Singularity: The Geometric Architecture of our Universe*. Zenodo. https://doi.org/10.5281/zenodo.24789023 (Concept DOI: `10.5281/zenodo.22111500`)
