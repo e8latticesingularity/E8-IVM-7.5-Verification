@@ -10,6 +10,7 @@ import unittest
 
 from src.e8_h4_cut_and_project import verify_e8_h4_cut_and_project
 from src.e8_root_system import verify_e8_root_system
+from src.extended_manuscript_proofs import verify_extended_manuscript_proofs
 from src.f4_7_5_rotation import verify_f4_and_7_5_rotation
 from src.ivm_laplacian import verify_ivm_laplacian
 
@@ -108,6 +109,36 @@ class TestE8IVMVerificationSuite(unittest.TestCase):
         self.assertTrue(neg["break_detected"])
         self.assertEqual(neg["trace_delta"], -2)
         self.assertGreater(neg["max_eigenvalue_shift"], 0.1)
+
+    def test_module5_extended_manuscript_proofs(self) -> None:
+        r = verify_extended_manuscript_proofs()
+        self.assertTrue(r["passed"])
+
+        sd = r["modular_s_duality_golden_nome"]
+        self.assertLess(sd["E2_rel_error"], 1e-45)
+        self.assertLess(sd["E4_rel_error"], 1e-45)
+        self.assertLess(sd["eta_rel_error"], 1e-45)
+        self.assertLess(sd["ch_VOA_rel_error"], 1e-45)
+
+        gp = r["golden_pi_packing_identities"]
+        self.assertTrue(gp["kepler_pythagoras_exact"])
+        self.assertTrue(gp["delta8_phi_symbolic_verified"])
+        self.assertTrue(gp["integer_lock_240_delta8_phi2_eq_160"])
+
+        cl = r["clifford_cl80_and_spin8_triality"]
+        self.assertTrue(cl["octonionic_Cl07_exact"])
+        self.assertTrue(cl["Cl80_16x16_exact"])
+        self.assertTrue(cl["Gamma9_diag_I8_minusI8_exact"])
+        self.assertEqual(cl["unique_triality_dimensions"], [8])
+        self.assertTrue(cl["spin8_triality_preserves_240_roots"])
+        self.assertLess(cl["spin8_triality_order3_error"], 1e-14)
+        self.assertEqual(cl["spinor_bifurcation"]["sector_64_plus"], 64)
+        self.assertEqual(cl["spinor_bifurcation"]["sector_64_minus"], 64)
+
+        br = r["brst_and_a3_d3_algebra"]
+        self.assertTrue(br["brst_unique_verified"])
+        self.assertTrue(br["a3_cartan_iso_d3_exact"])
+        self.assertTrue(br["vol_O1_equals_4_vol_T1"])
 
 
 if __name__ == "__main__":

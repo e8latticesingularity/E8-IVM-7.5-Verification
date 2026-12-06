@@ -1,0 +1,440 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.45cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,tabularx}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Algebraic, Modular, and Spectral Proofs of E8 to H4(+)H4 Cut-and-Project Geometry, 7.5-Degree (pi/24) Spinor-Coxeter Quantization, and Isospectral Discrete Laplacians on the 64-Tetrahedron IVM},
+  pdfauthor={Gyorgy Zbigniew Csonka},
+  pdfsubject={E8 lattice, H4 600-cell, F4 folding, 7.5-degree Spin(2) quantization, Discrete Graph Laplacian},
+  pdfkeywords={E8 lattice, H4 600-cell, F4 root system, phason flip, 7.5 degree rotation, discrete graph Laplacian, Dedekind eta, Clifford algebra Cl80}
+]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Vol}{\operatorname{Vol}}
+
+\title{\bfseries Algebraic, Modular, and Spectral Proofs of $E_8 \to H_4 \oplus H_4$ Cut-and-Project Geometry, $7.5^\circ$ ($\pi/24$) Spinor--Coxeter Quantization, and Isospectral Discrete Laplacians on the 64-Tetrahedron Isotropic Vector Matrix}
+
+\author{
+  Gy\"orgy Zbigniew Csonka\thanks{Independent Researcher, E8 Lattice Singularity Project. Email: \texttt{e8latticesingularity@gmail.com}. Companion treatise archived at Zenodo DOI \href{https://doi.org/10.5281/zenodo.24789023}{10.5281/zenodo.24789023} (Concept DOI \href{https://doi.org/10.5281/zenodo.22111500}{10.5281/zenodo.22111500}). Reproducible verification code and artifacts: \url{https://github.com/e8latticesingularity/E8-IVM-7.5-Verification}.}
+}
+
+\date{December 6, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, machine-verified mathematical synthesis of the exact algebraic, modular, group-theoretic, and spectral theorems underlying the embedding of the 3-dimensional 64-tetrahedron Isotropic Vector Matrix (IVM) within the 8-dimensional unimodular $E_8$ root lattice, drawn from the companion monograph \emph{The $E_8$ Lattice Singularity} (Zenodo DOI \href{https://doi.org/10.5281/zenodo.24789023}{10.5281/zenodo.24789023}). Eight formal theorems are proved analytically and independently verified using exact symbolic algebra (\texttt{SymPy}), 50-digit arbitrary-precision arithmetic (\texttt{mpmath}), and IEEE-754 numerical linear algebra (\texttt{NumPy}/\texttt{SciPy}): (1) unimodularity, even-parity simple-root consistency, Coxeter number $h(E_8)=30$, and theta-series shell enumeration $\Theta_{\Gamma_8}(\tau)=E_4(\tau)$; (2) exact $\mathrm{SL}(2,\Z)$ modular $S$-duality at the golden nome $\tau_\phi = i\ln\phi/(2\pi)$ verified to relative error $\le 2.54\times 10^{-50}$; (3) closed $\Q(\sqrt{5})$ algebraic packing identities for the Kepler triangle ratio $\pi_\phi = 4/\sqrt{\phi}$; (4) an explicit integer symmetric involution $S\in\Z^{8\times 8}$ ($S^2=5I_8$) generating the exact orthogonal cut-and-project splitting $E_8\to H_4^\parallel\oplus H_4^\perp$ into dual regular 4D 600-cells with Galois shell inversion and Acceptance Window selection; (5) exact integer octonionic Clifford matrices for $Cl_{8,0}\cong\mathrm{Mat}_{16}(\R)$, order-3 $\mathrm{Spin}(8)$ outer triality $T\in W(E_8)$, and the $\mathbf{128}=\mathbf{64}_+\oplus\mathbf{64}_-$ spinor bifurcation; (6) the exact origin of the $7.5^\circ = \pi/24$ angular quantum via orthogonal folding $E_8\to F_4$ (48 roots), the order-24 outer-duality half-Coxeter automorphism $h_{1/2}\in SO(4)$ acting as a $15^\circ=\pi/12$ rotation on the $F_4$ Coxeter plane (matching Dedekind $\eta(\tau+1)=e^{i\pi/12}\eta(\tau)$), and its chiral $\mathrm{Spin}(2)$ double-cover lift $\tilde{h}_{1/2}=\exp(i\frac{\pi}{24}\sigma_3)$ of order 48; (7) the exact symbolic characteristic polynomial $\det(\lambda I_{13}-\Delta_{\mathrm{VE}})=\lambda(\lambda-3)^3(\lambda-5)^3(\lambda-7)^5(\lambda-13)$, full 63-vertex/240-edge/64-tetrahedron IVM Laplacian spectrum, exact 48-element $O_h$ commutation, and 48-step $7.5^\circ$ phason isospectrality with a broken-bond falsification control; and (8) unique algebraic BRST nilpotency $(c_\perp,a)=(24,1)$ together with the $A_3\cong D_3$ Cartan isomorphism. Throughout, exact mathematical theorems are strictly separated from dynamical projection diagnostics.
+\end{abstract}
+
+\noindent\textbf{Keywords:} $E_8$ root lattice; $H_4$ 600-cell; $F_4$ folding; cut-and-project quasicrystals; $\mathrm{Spin}(2)$ double cover; $7.5^\circ$ phason quantization; discrete graph Laplacian; isospectrality; Dedekind eta function; Clifford algebra $Cl_{8,0}$.
+
+\noindent\textbf{MSC 2020:} 17B25, 52C23, 11F11, 05C50, 20F55, 15A66.
+
+\newpage
+\tableofcontents
+\bigskip
+
+% ==============================================================================
+\section{Introduction and Epistemic Scope}
+\label{sec:intro}
+
+A central structural problem in quasicrystalline geometry and higher-dimensional lattice theory is how discrete 3-dimensional simplicial complexes with crystallographic point symmetry---specifically the Face-Centered Cubic ($A_3$) Isotropic Vector Matrix (IVM) and its Frequency-2 64-tetrahedron complex---interface with the 8-dimensional exceptional root lattice $\Gamma_8 = E_8$ without uncontrolled metric distortion. In the companion monograph \emph{The $E_8$ Lattice Singularity: The Geometric Architecture of our Universe}~\cite{csonka2026zenodo}, this interface is organized around a cut-and-project decomposition over $\Q(\sqrt{5})$, an intermediate 48-root $F_4$ duality shell, a $7.5^\circ = \pi/24$ discrete angular quantum (with dimensionless stroboscopic gear ratio $\kappa = 240/32 = 15/2 = 7.5$ completing $48\times 7.5^\circ = 360^\circ$), and isospectrality of the discrete graph Laplacian $\Delta = D - A$.
+
+The objective of this paper is to isolate and formally prove the \emph{strictly mathematical} backbone of that architecture at arXiv peer-review standard, pairing every theorem with an open-source, deterministic, zero-mock computational verification script in the companion GitHub--Zenodo software archive~\cite{csonka2026code}. To maintain clear scientific hygiene, we enforce a strict boundary between two classes of statements:
+\begin{enumerate}
+  \item \textbf{Exact Theorems (Theorems~\ref{thm:e8}--\ref{thm:brst}):} Algebraic, number-theoretic, Lie-theoretic, combinatorial, and spectral identities proved analytically below and verified symbolically via \texttt{SymPy} (exact rational or $\Q(\sqrt{5})$ arithmetic), to 50 decimal digits via \texttt{mpmath}, or to double-precision machine epsilon ($\le 10^{-13}$) via \texttt{NumPy}/\texttt{SciPy}.
+  \item \textbf{Dynamical Benchmarks and Falsification Controls:} Numerical measurements of the 48-step coupled 8D--3D stroboscopic projection trajectory ($\Delta\theta_{8\mathrm{D}}=1^\circ$, $\Delta\theta_{3\mathrm{D}}=7.5^\circ$) and a single-broken-edge negative control demonstrating that the Laplacian isospectrality test is non-vacuous. Empirical physical interpretations beyond these proven identities lie outside the theorem scope of this note.
+\end{enumerate}
+
+% ==============================================================================
+\section{Unimodularity, Coxeter Spectrum, and Theta Series of \texorpdfstring{$E_8$}{E8}}
+\label{sec:e8}
+
+Let $\R^8$ carry the standard Euclidean inner product $\langle u, v\rangle = \sum_{i=1}^8 u_i v_i$. In the even-coordinate ($D_8^+$) realization~\cite{conway1999sphere}, the $E_8$ lattice is
+\begin{equation}
+  \Gamma_8 = \left\{ x = (x_1,\dots,x_8) \in \Z^8 \cup \left(\Z + \tfrac{1}{2}\right)^8 \;\middle|\; \sum_{i=1}^8 x_i \equiv 0 \pmod{2} \right\}.
+\end{equation}
+
+\begin{theorem}[Root Geometry, Unimodularity, Coxeter Order, and Modular $\eta$ Phase]
+\label{thm:e8}
+The minimal non-zero shell $\Delta(E_8) = \{\alpha \in \Gamma_8 : \|\alpha\|^2 = 2\}$ satisfies:
+\begin{enumerate}
+  \item $|\Delta(E_8)| = 240 = 112 + 128$, partitioned into $112$ $D_8$ integer roots $\pm e_i \pm e_j$ ($1\le i<j\le 8$) and $128$ even-parity $S^+$ half-integer spinor roots $(\pm\frac{1}{2})^8$ with an even number of minus signs. Pairwise inner products lie in $\{-2,-1,0,1,2\}$, every root has kissing degree $56$ ($6720$ root-graph edges at $\langle\alpha,\beta\rangle = 1$), and $\Delta(E_8)$ is closed under all $240$ Weyl reflections $s_\alpha(v) = v - \langle v,\alpha\rangle\alpha$.
+  \item The chirality-consistent simple-root basis $\Pi = \{\alpha_1,\dots,\alpha_8\} \subset \Delta(E_8)$ given by $\alpha_k = e_k - e_{k+1}$ ($1\le k\le 6$), $\alpha_7 = e_6 + e_7$, and $\alpha_8 = (-\tfrac{1}{2},-\tfrac{1}{2},-\tfrac{1}{2},-\tfrac{1}{2},-\tfrac{1}{2},-\tfrac{1}{2},-\tfrac{1}{2},-\tfrac{1}{2}) \in S^+$ generates the $E_8$ Cartan matrix $C_{ij} = \langle \alpha_i,\alpha_j\rangle$ with $\det C(E_8) = 1$ and positive leading principal minors $(2,3,4,5,6,7,4,1)$, proving $\Gamma_8 = \Gamma_8^*$.
+  \item The Coxeter element $w = s_{\alpha_1} s_{\alpha_2}\cdots s_{\alpha_8} \in W(E_8)$ preserves $\Delta(E_8)$, has exact order $h(E_8) = 30$, and has eigenvalues $e^{\pm 2\pi i m/30}$ for the eight exponents $m \in \{1,7,11,13,17,19,23,29\}$. Orthogonally projecting $\Delta(E_8)$ onto the $m=1$ Coxeter eigenplane produces $8$ concentric regular $30$-gons ($8\times 30 = 240$).
+  \item Direct enumeration of the first three shells yields $N(0)=1$, $N(2)=240$, and $N(4)=1136_{\mathrm{int}}+1024_{\mathrm{half}}=2160 = 240\,\sigma_3(2)$, matching $\Theta_{\Gamma_8}(\tau) = E_4(\tau) = 1 + 240\sum_{n\ge 1}\sigma_3(n)q^n$. Moreover, $\Delta(\tau)=\eta(\tau)^{24}=\sum_{n\ge 1}\tau(n)q^n$ yields $\tau(1..6)=(1,-24,252,-1472,4830,-6048)$, and under the modular generator $T:\tau\mapsto\tau+1$,
+  \begin{equation}
+    \frac{\eta(\tau+1)}{\eta(\tau)} = e^{i\pi/12} = e^{2i(\pi/24)}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), integer vectors of squared norm $2$ have two entries $\pm 1$ and six zeros: $\binom{8}{2}2^2 = 112$. Half-integer vectors of squared norm $2$ have all eight entries $\pm\frac{1}{2}$; with $k$ negative signs, $\sum x_i = 4 - k \equiv 0\pmod 2$ holds iff $k$ is even, yielding $\sum_{j=0}^4 \binom{8}{2j} = 2^7 = 128$. For (2), direct evaluation confirms $\langle\alpha_7,\alpha_8\rangle = -1$, $\langle\alpha_k,\alpha_8\rangle = 0$ for $1\le k\le 6$, and $\alpha_8 \in S^+$ because it has $8$ (even) negative signs; cofactor expansion yields $\det C(E_8) = 1$ (verified symbolically in \texttt{src/e8\_root\_system.py}). For (3), the characteristic polynomial of $w$ factors over cyclotomic polynomials matching the degrees $\{2,8,12,14,18,20,24,30\}$ of $W(E_8)$, giving exact order $30$ ($\|w^{30}-I_8\|_\infty = 0.0$); since $w$ acts on the $m=1$ eigenplane as rotation by $2\pi/30 = 12^\circ$ and permutes $\Delta(E_8)$ without fixed roots, the $240$ roots partition into $240/30=8$ orbits of size $30$ (Figure~\ref{fig:coxeter}a). For (4), $N(4)$ splits into $16$ permutations of $(\pm 2,0^7)$, $\binom{8}{4}\cdot 2^4 = 1120$ integer vectors $(\pm 1)^4 0^4$ (total $1136$), plus $8\cdot 2\cdot 2^6 = 1024$ half-integer vectors with one $\pm\frac{3}{2}$ and seven $\pm\frac{1}{2}$ of even sum, totaling $2160 = 240(1^3+2^3)$. Finally, $\eta(\tau) = q^{1/24}\prod_{n\ge 1}(1-q^n)$ with $q = e^{2\pi i\tau}$ leaves $\prod(1-q^n)$ invariant under $\tau\mapsto\tau+1$ while multiplying $q^{1/24}$ by $e^{2\pi i/24} = e^{i\pi/12} = e^{2i(\pi/24)}$.
+\end{proof}
+
+\begin{remark}[Chirality Consistency of $\alpha_8$]
+In the companion treatise's printed listing of simple roots (Section~1.2), $\alpha_8$ was written with a $+\frac{1}{2}$ final entry ($7$ minus signs, lying in the opposite-chirality coset $S^-$). Automated verification detected this immediately because reflecting across an $S^-$ root does not preserve $D_8^+$. Replacing the final entry by $-\frac{1}{2}$ ($8$ minus signs) restores $\alpha_8\in S^+$, preserves all $240$ roots under $w$, and recovers the exact $8\times 30$-gon Coxeter projection.
+\end{remark}
+
+% ==============================================================================
+\section{Modular \texorpdfstring{$S$}{S}-Duality at the Golden Nome and Algebraic Golden-Pi Identities}
+\label{sec:modular}
+
+Evaluating the $E_8$ modular invariants at the pure-imaginary golden point $\tau_\phi := i\frac{\ln\phi}{2\pi}$, where $\phi = \frac{1+\sqrt{5}}{2}$, cancels $2\pi$ in the nome so that $q_\phi = e^{2\pi i\tau_\phi} = \phi^{-1} = \phi - 1$.
+
+\begin{theorem}[Modular $S$-Duality Closure at $\tau_\phi = i\frac{\ln\phi}{2\pi}$]
+\label{thm:sduality}
+Let $\tilde{\tau}_\phi := -1/\tau_\phi = i\frac{2\pi}{\ln\phi}$ and $\tilde{q}_\phi := e^{2\pi i\tilde{\tau}_\phi} = \exp(-4\pi^2/\ln\phi) \approx 2.34780313\times 10^{-36}$. Then the $\mathrm{SL}(2,\Z)$ inversion laws for the quasi-modular Eisenstein series $E_2$, the $E_8$ theta series $\Theta_{\Gamma_8} = E_4$, Dedekind's $\eta$, and the $E_8$ lattice VOA character $\mathrm{ch}_{V_{\Gamma_8}}(\tau) = E_4(\tau)/\eta(\tau)^8 = j(\tau)^{1/3}$ yield the exact $S$-dual expansions:
+\begin{align}
+  E_2(\tau_\phi) &= \frac{12}{\ln\phi} - \left(\frac{2\pi}{\ln\phi}\right)^2 + 24\left(\frac{2\pi}{\ln\phi}\right)^2\tilde{q}_\phi + O(\tilde{q}_\phi^2) \approx -145.54834201340474, \\
+  \Theta_{\Gamma_8}(\tau_\phi) = E_4(\tau_\phi) &= \left(\frac{2\pi}{\ln\phi}\right)^4 \bigl(1 + 240\,\tilde{q}_\phi + O(\tilde{q}_\phi^2)\bigr) \approx 29{,}065.266521860980, \\
+  \eta(\tau_\phi) &= \sqrt{\frac{2\pi}{\ln\phi}}\,\exp\!\left(-\frac{\pi^2}{6\ln\phi}\right)\bigl(1 - \tilde{q}_\phi + O(\tilde{q}_\phi^2)\bigr) \approx 0.1184039048566844, \\
+  \mathrm{ch}_{V_{\Gamma_8}}(\tau_\phi) = \mathrm{ch}_{V_{\Gamma_8}}(\tilde{\tau}_\phi) &= \exp\!\left(\frac{4\pi^2}{3\ln\phi}\right)\bigl(1 + 248\,\tilde{q}_\phi + O(\tilde{q}_\phi^2)\bigr) \approx 7.523953580950573\times 10^{11},
+\end{align}
+where the leading dual correction coefficient $248 = 240 + 8 = \dim(\mathfrak{e}_8)$ arises from $(1+240\tilde{q}_\phi)(1-\tilde{q}_\phi)^{-8} = 1 + 248\tilde{q}_\phi + O(\tilde{q}_\phi^2)$.
+\end{theorem}
+
+\begin{proof}
+Under $S:\tau\mapsto -1/\tau$, the classical transformation laws~\cite{apostol1990modular} read
+\[
+  E_2(-1/\tau) = \tau^2 E_2(\tau) + \frac{6\tau}{\pi i}, \qquad
+  E_4(-1/\tau) = \tau^4 E_4(\tau), \qquad
+  \eta(-1/\tau) = \sqrt{-i\tau}\,\eta(\tau).
+\]
+Substituting $\tau = \tau_\phi = i\frac{\ln\phi}{2\pi}$ gives $\tau_\phi^2 = -(\frac{\ln\phi}{2\pi})^2$, $\tau_\phi^4 = (\frac{\ln\phi}{2\pi})^4$, and $\sqrt{-i\tau_\phi} = \sqrt{\frac{\ln\phi}{2\pi}}$. Solving each relation for the value at $\tau_\phi$ in terms of the rapidly converging series at $\tilde{\tau}_\phi$ ($E_2(\tilde{\tau}_\phi) = 1 - 24\tilde{q}_\phi + O(\tilde{q}_\phi^2)$, $E_4(\tilde{\tau}_\phi) = 1 + 240\tilde{q}_\phi + O(\tilde{q}_\phi^2)$, $\eta(\tilde{\tau}_\phi) = \tilde{q}_\phi^{1/24}(1-\tilde{q}_\phi + O(\tilde{q}_\phi^2))$) yields the four stated identities directly. For $\mathrm{ch}_{V_{\Gamma_8}} = E_4/\eta^8$, the factor $\tau_\phi^4$ cancels against $(\sqrt{-i\tau_\phi})^8 = \tau_\phi^4$, proving exact $S$-invariance $\mathrm{ch}_{V_{\Gamma_8}}(\tau_\phi) = \mathrm{ch}_{V_{\Gamma_8}}(\tilde{\tau}_\phi)$. Because $\tilde{q}_\phi^2 \approx 5.5\times 10^{-72}$, direct 400-term $q$-series summation at $q_\phi = \phi^{-1}$ in 50-digit arithmetic (\texttt{src/extended\_manuscript\_proofs.py}, Figure~\ref{fig:sdual_fano}a) matches all four closed forms to relative errors $\le 2.54\times 10^{-50}$.
+\end{proof}
+
+\begin{theorem}[Kepler-Triangle Ratio $\pi_\phi$ and Exact $\Q(\sqrt{5})$ 8D Packing Identities]
+\label{thm:goldenpi}
+Define the algebraic Kepler-triangle constant $\pi_\phi := 4/\sqrt{\phi} \approx 3.144605511030$ (distinct from Euclidean $\pi = 3.141592653590\dots$, where the Kepler right triangle $(1,\sqrt{\phi},\phi)$ satisfies $1^2 + (\sqrt{\phi})^2 = \phi^2$). Replacing $\pi$ by $\pi_\phi$ in Viazovska's exact 8-dimensional Euclidean sphere-packing density $\Delta_8 = \pi^4/384$~\cite{viazovska2017sphere} yields the purely quadratic algebraic number
+\begin{equation}
+  \Delta_{8,\phi} := \frac{\pi_\phi^4}{384} = \frac{256}{384\,\phi^2} = \frac{2}{3\phi^2} = \frac{3 - \sqrt{5}}{3} \approx 0.254644007500,
+\end{equation}
+satisfying the exact integer lock $240\,\Delta_{8,\phi}\,\phi^2 = 160$, with dimensionless relative offsets
+\begin{equation}
+  \epsilon_\phi := \frac{\pi_\phi}{\pi} - 1 \approx 9.590223\times 10^{-4}\ (+0.095902\%), \qquad
+  \frac{\Delta_{8,\phi}}{\Delta_8} - 1 = \left(\frac{\pi_\phi}{\pi}\right)^4 - 1 \approx +0.384161\%.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Since $\phi^2 = \phi + 1$ and $\phi^{-2} = 2 - \phi = \frac{3-\sqrt{5}}{2}$, we obtain $\pi_\phi^4 = (4/\sqrt{\phi})^4 = 256/\phi^2$, hence $\pi_\phi^4/384 = \frac{2}{3}\phi^{-2} = \frac{3-\sqrt{5}}{3}$. Multiplying by $|\Delta(E_8)|\phi^2 = 240\phi^2$ cancels $\phi^2$ identically: $240\cdot\frac{2}{3} = 160$. As noted in Section~1.2 of~\cite{csonka2026zenodo}, $\pi_\phi$ is a distinct algebraic proportion and does not replace transcendental Euclidean $\pi$ in continuum geometry.
+\end{proof}
+
+% ==============================================================================
+\section{Exact Algebraic \texorpdfstring{$E_8 \to H_4^\parallel \oplus H_4^\perp$}{E8 -> H4 (+) H4} Orthogonal Cut-and-Project}
+\label{sec:h4}
+
+Following Elser--Sloane~\cite{elser1987quasicrystal} and Moody--Patera~\cite{moody1993quasicrystals}, we realize the $\Q(\sqrt{5})$ folding of $E_8$ into two orthogonal copies of the non-crystallographic Coxeter group $H_4$ via an explicit integer involution.
+
+\begin{theorem}[Exact Integer Involutory Projector and Dual Regular 600-Cells]
+\label{thm:h4}
+Let $S \in \Z^{8\times 8}$ be the symmetric integer matrix
+\begin{equation}
+  S = \begin{pmatrix}
+     0 & -1 &  1 &  0 & -1 &  1 & -1 & 0 \\
+    -1 &  0 &  1 &  0 &  1 & -1 & -1 & 0 \\
+     1 &  1 &  0 &  0 &  1 &  1 & -1 & 0 \\
+     0 &  0 &  0 & -2 &  0 &  0 &  0 & 1 \\
+    -1 &  1 &  1 &  0 &  0 &  1 &  1 & 0 \\
+     1 & -1 &  1 &  0 &  1 &  0 &  1 & 0 \\
+    -1 & -1 & -1 &  0 &  1 &  1 &  0 & 0 \\
+     0 &  0 &  0 &  1 &  0 &  0 &  0 & 2
+  \end{pmatrix}.
+\end{equation}
+Then:
+\begin{enumerate}
+  \item $S^T = S$, $S^2 = 5I_8$, $\Tr(S) = 0$, and $\det(S) = 5^4 = 625$. Consequently,
+  \begin{equation}
+    P_\parallel := \frac{1}{2}\left(I_8 + \frac{1}{\sqrt{5}}\,S\right), \qquad
+    P_\perp := \frac{1}{2}\left(I_8 - \frac{1}{\sqrt{5}}\,S\right)
+  \end{equation}
+  are exact rank-4 orthogonal complementary projectors over $\Q(\sqrt{5})$ ($P_\parallel^2 = P_\parallel$, $P_\perp^2 = P_\perp$, $P_\parallel P_\perp = 0$, $P_\parallel + P_\perp = I_8$), splitting $\R^8 = E^\parallel \oplus E^\perp$.
+  \item For every root $\alpha \in \Delta(E_8)$, the integer quadratic form evaluates strictly to $\alpha^T S \alpha \in \{-2, +2\}$ with an exact $120+120$ partition, proving symbolically over $\Q(\sqrt{5})$ that
+  \begin{equation}
+    \|\Pi^\parallel(\alpha)\|^2 \in \left\{ 1 + \frac{1}{\sqrt{5}}, \; 1 - \frac{1}{\sqrt{5}} \right\} = \{R_1^2, R_2^2\}, \qquad
+    R_1 = \phi\sqrt{\frac{2}{\phi+2}}, \quad R_2 = \phi^{-1} R_1,
+  \end{equation}
+  with exact Pythagorean norm conservation $\|\Pi^\parallel(\alpha)\|^2 + \|\Pi^\perp(\alpha)\|^2 = 2$ and exact Galois shell swap ($\|\Pi^\parallel(\alpha)\| = R_1 \iff \|\Pi^\perp(\alpha)\| = R_2$).
+  \item In both $E^\parallel$ and $E^\perp$, the outer shell $\mathcal{S}_1$ (radius $R_1$) and inner shell $\mathcal{S}_2$ (radius $R_2$) each form a regular 4-dimensional 600-cell ($V=120$ vertices, $E=720$ edges of exact length $R_k/\phi$, $F=1200$ equilateral triangular faces, uniform vertex degree $12$).
+  \item The spherical Acceptance Window $W := \{y \in E^\perp : \|y\|^2 \le 2/\phi^2\}$ ($2/\phi^2 \approx 0.763932$, straddling $R_2^2 \approx 0.552786 < 2/\phi^2 < R_1^2 \approx 1.447214$) selects exactly the $120$ outer physical 600-cell roots.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Exact integer matrix multiplication yields $S^2 = 5I_8$ and $\Tr(S)=0$, so $S$ has eigenvalues $+\sqrt{5}$ and $-\sqrt{5}$, each with multiplicity $4$; idempotence, orthogonality, completeness, and rank $4$ of $P_\parallel, P_\perp$ follow immediately. In $\Q(\sqrt{5})$, rationalizing $\frac{2\phi^2}{\phi+2} = \frac{6+2\sqrt{5}}{5+\sqrt{5}} = 1 + \frac{1}{\sqrt{5}}$ and $\frac{2}{\phi+2} = 1 - \frac{1}{\sqrt{5}}$ shows that $\alpha^T P_\parallel \alpha = \frac{1}{2}(\|\alpha\|^2 + \frac{1}{\sqrt{5}}\alpha^T S\alpha) = 1 + \frac{\alpha^T S\alpha}{2\sqrt{5}}$ takes values $R_1^2$ and $R_2^2$ if and only if $\alpha^T S\alpha = \pm 2$. Direct exact integer evaluation of $(2\alpha)^T S (2\alpha) \in \{-8,+8\}$ across all $240$ roots confirms $120$ instances of $+2$ and $120$ of $-2$ (\texttt{src/e8\_h4\_cut\_and\_project.py}). Constructing an orthonormal $SO(8)$ eigenbasis $Q = [B_\parallel \mid B_\perp]$ ($\|Q^T Q - I_8\|_\infty = 3.33\times 10^{-16}$) verifies all four 600-cells ($V=120, E=720, F=1200$, degree $12$, max radius error $4.44\times 10^{-16}$) and exact selection of all $120$ outer roots by $W$ (Figure~\ref{fig:h4_traj}a).
+\end{proof}
+
+% ==============================================================================
+\section{Octonionic Clifford Algebra \texorpdfstring{$Cl_{8,0}$}{Cl(8,0)} and \texorpdfstring{$\mathrm{Spin}(8)$}{Spin(8)} Triality}
+\label{sec:clifford}
+
+To establish Pillar~4 of~\cite{csonka2026zenodo} on exact matrix footing, we construct $Cl_{8,0}\cong\mathrm{Mat}_{16}(\R)$ directly from the seven oriented projective lines of the Fano plane $\mathrm{PG}(2,2)$~\cite{baez2002octonions}.
+
+\begin{theorem}[Octonionic $Cl_{8,0}$, Order-3 $\mathrm{Spin}(8)$ Triality, and $128 = 64_+ \oplus 64_-$ Bifurcation]
+\label{thm:clifford}
+Let $\mathcal{F} = \{(1,2,3),(1,4,5),(1,7,6),(2,4,6),(2,5,7),(3,4,7),(3,6,5)\}$ be the seven oriented Fano-plane triples defining octonion multiplication $e_i e_j = +e_k$, and let $L_1,\dots,L_7 \in \Z^{8\times 8}$ be the corresponding left-multiplication matrices on $\mathbb{O}\cong\R^8$. Define the eight $16\times 16$ integer block matrices
+\begin{equation}
+  \Gamma_a := \begin{pmatrix} 0 & L_a \\ L_a^T & 0 \end{pmatrix}\ (1\le a\le 7), \qquad
+  \Gamma_8 := \begin{pmatrix} 0 & I_8 \\ I_8 & 0 \end{pmatrix}.
+\end{equation}
+Then:
+\begin{enumerate}
+  \item $L_a^T = -L_a$ and $\{L_a, L_b\} = -2\delta_{ab} I_8$ ($1\le a,b\le 7$); consequently $\{\Gamma_a, \Gamma_b\} = 2\delta_{ab} I_{16}$ ($1\le a,b\le 8$), and the chirality product $\Gamma_9 := \Gamma_1\Gamma_2\cdots\Gamma_8$ satisfies $\Gamma_9 = \diag(+I_8, -I_8)$ identically, with $\Gamma_9^2 = I_{16}$ and $\{\Gamma_9,\Gamma_a\} = 0$.
+  \item The dimension equation $d = 2^{d/2 - 1}$ equating the vector representation $V_d$ with the chiral Weyl spinor representations $S^\pm$ of $\mathrm{Spin}(d)$ admits the unique non-trivial even solution $d = 8$.
+  \item The orthogonal block matrix $T = M_4 \oplus M_4 \in SO(8)$, where
+  \begin{equation}
+    M_4 = \frac{1}{2}\begin{pmatrix}
+       1 &  1 &  1 &  1 \\
+       1 &  1 & -1 & -1 \\
+       1 & -1 &  1 & -1 \\
+      -1 &  1 &  1 & -1
+    \end{pmatrix},
+  \end{equation}
+  satisfies $\det(T) = +1$, $T^T T = I_8$, $T^3 = I_8$ ($T\neq I_8$), preserves all $240$ roots of $\Delta(E_8)$, and partitions $192$ of the $240$ roots into $64$ mixed $D_8 \leftrightarrow S^+$ triality $3$-cycles.
+  \item Under $\mathrm{Spin}(16)\supset \mathrm{Spin}(8)_1\times\mathrm{Spin}(8)_2$ splitting $x=(s_1,s_2)\in\R^4\oplus\R^4$, the $128$ half-integer roots of $S^+$ bifurcate bijectively into $\mathbf{128} = (\mathbf{8}_s^+\otimes\mathbf{8}_s^+)\oplus(\mathbf{8}_c^-\otimes\mathbf{8}_c^-) = \mathbf{64}_+ \oplus \mathbf{64}_-$, according to whether both $s_1,s_2$ carry an even ($64_+$) or odd ($64_-$) count of minus signs.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Items (1), (3), and (4) are verified by exact integer arithmetic in Module~5 (\path{src/extended_manuscript_proofs.py}, Figure~\ref{fig:sdual_fano}b): all $64$ anticommutators $\{\Gamma_a,\Gamma_b\}=2\delta_{ab}I_{16}$ and $\Gamma_9=\diag(+I_8,-I_8)$ hold with zero integer residual; $\|T^T T - I_8\|_\infty = 0.0$, $\|T^3 - I_8\|_\infty = 0.0$, and $T(\Delta(E_8)) = \Delta(E_8)$. For (2), $f(d)=2^{d/2-1}-d$ satisfies $f(2)=-1, f(4)=-2, f(6)=-2, f(8)=0$, and $f(d+2)-f(d)=2^{d/2-1}-2>0$ for all even $d\ge 8$, proving $d=8$ is unique. For (4), an even total number of minus signs in $(s_1,s_2)$ forces $s_1$ and $s_2$ to share the same parity; each parity in $\{\pm\frac{1}{2}\}^4$ has $2^{4-1}=8$ states, giving $8\times 8 = 64$ roots per sector.
+\end{proof}
+
+% ==============================================================================
+\section{Rigorous Derivation of the \texorpdfstring{$7.5^\circ$ ($\pi/24$)}{7.5-Degree (pi/24)} Quantization}
+\label{sec:rotation}
+
+We now prove the central dynamical quantization theorem establishing the exact Lie-theoretic, Coxeter, modular, and spinor double-cover origin of the $7.5^\circ = \pi/24$ angular quantum.
+
+\begin{theorem}[$E_8\to F_4$ Folding, Order-24 Duality Half-Coxeter Rotation, and Order-48 $\mathrm{Spin}(2)$ $7.5^\circ$ Lift]
+\label{thm:75}
+Let $P_{\mathrm{fold}} := \frac{1}{\sqrt{2}}\begin{bmatrix}I_4 \\ I_4\end{bmatrix} \in \R^{8\times 4}$. Then:
+\begin{enumerate}
+  \item \textbf{Exact $E_8\to F_4$ Orthogonal Folding:} $P_{\mathrm{fold}}^T P_{\mathrm{fold}} = I_4$, and the set of distinct non-zero images $\{P_{\mathrm{fold}}^T \alpha : \alpha\in\Delta(E_8)\}\setminus\{0\}$ consists of exactly $48$ vectors: $24$ long roots of squared norm $2$ (a regular 24-cell $\mathcal{C}_{24}$) and $24$ short roots of squared norm $1$ (the dual 24-cell $\mathcal{C}_{24}^*$). These $48$ vectors satisfy crystallographic integrality $2\langle\alpha,\beta\rangle/\langle\beta,\beta\rangle\in\Z$ and are closed under all $48$ Weyl reflections, forming an exact copy of $\Delta(F_4)$ with Cartan determinant $\det C(F_4) = 1$.
+  \item \textbf{Coxeter Plane $15^\circ$ Ray Quantization:} The bipartite $F_4$ Coxeter element $w_{F_4} = w_{\mathrm{odd}}w_{\mathrm{even}} \in W(F_4)$ has exact order $h(F_4) = 12$ and rotates the $F_4$ Coxeter eigenplane $P_{\mathrm{cox}}$ by $2\pi/12 = 30^\circ$. All $48$ roots of $F_4$ project onto $P_{\mathrm{cox}}$ along exactly $24$ rays spaced uniformly by $\Delta\theta_{\mathrm{vec}} = 360^\circ/24 = 15^\circ = \pi/12$ (Figure~\ref{fig:coxeter}b).
+  \item \textbf{Order-24 Outer-Duality Half-Coxeter Automorphism:} The Dynkin-diagram reversal map $T_{\mathrm{dual}}\in SO(4)$ ($\det T_{\mathrm{dual}} = +1$, $T_{\mathrm{dual}}^2 = I_4$) exchanging the normalized simple roots $\hat{\alpha}_1\leftrightarrow\hat{\alpha}_4$ and $\hat{\alpha}_2\leftrightarrow\hat{\alpha}_3$ maps $\mathcal{C}_{24}/\sqrt{2}$ bijectively onto $\mathcal{C}_{24}^*$. The composite automorphism
+  \begin{equation}
+    h_{1/2} := T_{\mathrm{dual}}\,w_{\mathrm{odd}} \in SO(4)
+  \end{equation}
+  preserves the normalized $48$-root polytope $\widehat{\Delta}(F_4) = (\mathcal{C}_{24}/\sqrt{2})\cup\mathcal{C}_{24}^*$, has exact order $24$ ($h_{1/2}^{24} = I_4$, with no proper divisor of $24$ yielding $I_4$), and restricts on the $F_4$ Coxeter plane $P_{\mathrm{cox}}$ to an exact $SO(2)$ rotation by
+  \begin{equation}
+    |\Delta\theta_{\mathrm{vec}}| = \frac{2\pi}{24} = \frac{\pi}{12}\text{ rad} = 15^\circ,
+  \end{equation}
+  matching both the $24$-ray $F_4$ Coxeter spacing and the Dedekind $\eta$ modular $T$-phase $e^{i\pi/12}$ of Theorem~\ref{thm:e8}(4).
+  \item \textbf{Exact Order-48 $\mathrm{Spin}(2)$ Double-Cover Quantization at $7.5^\circ$:} Lifting the planar $SO(2)$ rotation $R(\pi/12)$ to its chiral spinor double cover $\mathrm{Spin}(2)\to SO(2)$ produces the unitary spinor generator
+  \begin{equation}
+    \tilde{h}_{1/2} := \exp\!\left(i\,\frac{\pi}{24}\,\sigma_3\right) = \diag\!\left(e^{+i\pi/24},\, e^{-i\pi/24}\right),
+  \end{equation}
+  whose exact spinor eigen-angle is $\theta_{\mathrm{spin}} = \pm\frac{\pi}{24} = \pm 7.5^\circ$, whose adjoint action $\tilde{h}_{1/2}\sigma_1\tilde{h}_{1/2}^\dagger = \cos(\frac{\pi}{12})\sigma_1 - \sin(\frac{\pi}{12})\sigma_2$ recovers the $15^\circ$ vector rotation identically, and which satisfies exact order-48 spinor closure:
+  \begin{equation}
+    \tilde{h}_{1/2}^{24} = -I_2, \qquad \tilde{h}_{1/2}^{48} = +I_2.
+  \end{equation}
+  \item \textbf{Dimensionless Gear-Ratio Closure:} The ratio of $E_8$ roots ($240$) to the $32$ Vector Equilibrium structural markers ($12$ vertices $+ 20$ cuboctahedral face/void axes), equivalently the 600-cell shell count ($120$) divided by the octahedral symmetry order $|O_h|=48$ times $\dim(\R^3)=3$, locks identically to
+  \begin{equation}
+    \kappa = \frac{|\Delta(E_8)|}{N_{\mathrm{VE}}} = \frac{240}{32} = \frac{120}{48}\cdot 3 = \frac{15}{2} = 7.5, \quad 48 \times 7.5^\circ = 360^\circ, \quad 240 \equiv 0 \pmod{32\kappa}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Every claim is proved directly in \texttt{src/f4\_7\_5\_rotation.py}. For (1), projecting $\Delta(E_8)$ via $P_{\mathrm{fold}}$ produces $48$ distinct non-zero vectors ($24$ of norm$^2 = 2$, $24$ of norm$^2 = 1$), with max Cartan integrality error $1.11\times 10^{-16}$ and exact closure under all $48$ reflections. For (2)--(3), explicit matrix construction from the standard $F_4$ simple roots $\alpha_1=(0,1,-1,0)$, $\alpha_2=(0,0,1,-1)$, $\alpha_3=(0,0,0,1)$, $\alpha_4=(\tfrac{1}{2},-\tfrac{1}{2},-\tfrac{1}{2},-\tfrac{1}{2})$ gives $\|w_{F_4}^{12}-I_4\|_\infty = 0.0$, $\|T_{\mathrm{dual}}^2 - I_4\|_\infty < 10^{-15}$, $\det T_{\mathrm{dual}} = 1.0$, $\|h_{1/2}^{24}-I_4\|_\infty = 5.02\times 10^{-15}$, exact preservation of $\widehat{\Delta}(F_4)$, and restriction angle $|P_{\mathrm{cox}}^T h_{1/2} P_{\mathrm{cox}}| = 15.0000000000^\circ$. For (4), exact \texttt{SymPy} complex simplification verifies $\tilde{h}_{1/2}^{24} + I_2 = 0$, $\tilde{h}_{1/2}^{48} - I_2 = 0$, and $\tilde{h}_{1/2}\sigma_1\tilde{h}_{1/2}^\dagger - (\cos\frac{\pi}{12}\sigma_1 - \sin\frac{\pi}{12}\sigma_2) = 0$. Item (5) holds identically in $\Q$.
+\end{proof}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../results/fig1_e8_coxeter_and_f4_duality.png}
+  \caption{(a) Projection of the $240$ roots of $E_8$ onto the $m=1$ Coxeter eigenplane ($h=30$), forming $8$ concentric regular $30$-gons. (b) Projection of the $48$ roots of $F_4\subset E_8$ onto the $F_4$ Coxeter plane along $24$ uniformly spaced $15^\circ = \pi/12$ rays, with the chiral $\mathrm{Spin}(2)$ double-cover half-angle $\theta_{\mathrm{spin}} = \pi/24 = 7.5^\circ$ (order $48$).}
+  \label{fig:coxeter}
+\end{figure}
+
+\begin{remark}[48-Step Coupled Stroboscopic Projection Benchmark]
+As a reproducible dynamical diagnostic (distinct from the exact Lie-theoretic proofs above), \texttt{src/f4\_7\_5\_rotation.py} integrates the 48-step coupled rotation ($\theta_{8\mathrm{D}} = k\cdot 1^\circ$, $\theta_{3\mathrm{D}} = k\cdot 7.5^\circ$, $k=0\dots 48$) using the exact $SO(8)$ basis $[B_\parallel\mid B_\perp]$ and the 63-vertex IVM scaffold (Figure~\ref{fig:h4_traj}b). Across all 48 steps, Acceptance Window membership stays identically constant at $120/240$ roots, the rigid 3D IVM frame closes at $k=48$ to $\|R_z(360^\circ)-I_3\|_\infty = 2.45\times 10^{-16}$, and nearest-root matching records $1{,}626$ discrete bearer handoffs with mean 3D tether distance $3.3324$ (59--63 unique active bearers per step).
+\end{remark}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../results/fig3_h4_shells_and_48step_trajectory.png}
+  \caption{(a) Exact $E_8\to H_4^\parallel\oplus H_4^\perp$ Galois shell swap along $\|\Pi^\parallel\|^2 + \|\Pi^\perp\|^2 = 2$, showing exact selection of the $120$ outer 600-cell roots by the Acceptance Window $W = \{\|\Pi^\perp\|^2 \le 2/\phi^2\}$. (b) 48-step coupled stroboscopic trajectory ($\Delta\theta_{8\mathrm{D}}=1^\circ$, $\Delta\theta_{3\mathrm{D}}=7.5^\circ$) showing constant $120/240$ window membership, per-step bearer handoffs, and mean nearest-root tether distance.}
+  \label{fig:h4_traj}
+\end{figure}
+
+% ==============================================================================
+\section{IVM Extraction, Discrete Graph Laplacians, and 48-Step Isospectrality}
+\label{sec:laplacian}
+
+We now prove the exact combinatorial structure, symbolic eigenvalue spectra, octahedral automorphism symmetry, and phason-flip isospectrality of the discrete graph Laplacians $\Delta = D - A$ (Pillars~3 and~7 of~\cite{csonka2026zenodo}).
+
+\begin{theorem}[$D_4\to A_3$ Slice, Symbolic VE Spectrum, 64-Tetrahedron Complex, and Isospectrality]
+\label{thm:laplacian}
+The following structural and spectral properties hold:
+\begin{enumerate}
+  \item \textbf{$D_4\to A_3$ Hyperplane Slice:} Intersecting the $24$ roots of $\Delta(D_4)\subset\Delta(E_8)$ (supported on coordinates $1\dots 4$) with the hyperplane $H_3^0 = \{z\in\R^4 : \sum_{i=1}^4 z_i = 0\}$ yields the exact $12$ roots of $\Delta(A_3)$, isometric to the $12$ vertices of the cuboctahedron (Vector Equilibrium) $\mathcal{V}_{\mathrm{VE}} = \{(\pm 1,\pm 1,0),(\pm 1,0,\pm 1),(0,\pm 1,\pm 1)\}\subset\R^3$, where all $12$ radial vectors and all $24$ surface edges have exact length $\sqrt{2}$.
+  \item \textbf{Exact Symbolic VE Core Laplacian ($\Delta_{\mathrm{VE}}$):} On the $13$-node Vector Equilibrium core $\{0\}\cup\mathcal{V}_{\mathrm{VE}}$ ($V=13, E=36$, center degree $12$, shell degree $5$), the characteristic polynomial of $\Delta_{\mathrm{VE}} = D_{\mathrm{VE}} - A_{\mathrm{VE}} \in \Z^{13\times 13}$ factors identically over $\Z[\lambda]$ as
+  \begin{equation}
+    \det(\lambda I_{13} - \Delta_{\mathrm{VE}}) = \lambda\,(\lambda - 3)^3\,(\lambda - 5)^3\,(\lambda - 7)^5\,(\lambda - 13),
+  \end{equation}
+  with $\Tr(\Delta_{\mathrm{VE}}) = 72$ and exact $A_{1g}$ radial breathing eigenvector $v_{\mathrm{breath}} = (12,-1,\dots,-1)^T$ satisfying $\Delta_{\mathrm{VE}} v_{\mathrm{breath}} = 13\,v_{\mathrm{breath}}$.
+  \item \textbf{Full 64-Tetrahedron IVM Complex ($\Delta_{64}$):} The Frequency-2 star-tetrahedron complex generated by the $8$ octant centers $(\pm 1,\pm 1,\pm 1)$ has exact counts $V = 63$ vertices, $E = 240$ edges of exact length $\sqrt{2}$, degree distribution $\{3^{(8)}, 5^{(12)}, 8^{(30)}, 12^{(13)}\}$, exactly $64$ regular unit tetrahedra ($K_4$ cliques), and $14$ complete interior regular octahedra. Its Laplacian $\Delta_{64}$ satisfies $\Tr(\Delta_{64}) = 480 = 2E$, $\dim\ker(\Delta_{64}) = 1$ (connected), Fiedler algebraic connectivity $\lambda_2 \approx 1.1720073041$, and $\lambda_{\max} \approx 14.5567883913$.
+  \item \textbf{Exact $O_h$ Automorphisms and 48-Step $7.5^\circ$ Isospectrality:} Every element $g\in O_h$ ($|O_h| = 48$) induces an exact vertex permutation matrix $P_g$ satisfying $P_g \Delta_{\mathrm{VE}} P_g^T = \Delta_{\mathrm{VE}}$ and $P_g \Delta_{64} P_g^T = \Delta_{64}$ identically. Furthermore, across all $48$ steps $\theta_k = k\cdot 7.5^\circ$ ($k=0,\dots,47$), rigid $SO(3)$ rotation preserves all $240$ edge lengths ($\|\mathbf{v}_i'-\mathbf{v}_j'\| = \sqrt{2}$) and adjacency $A^{(k)} = A^{(0)}$, and every phason vertex bijection $P_k \in S_{63}$ ($P_k^T P_k = I_{63}$) transforms $\Delta_{64}' = P_k \Delta_{64} P_k^T$ with exact spectral and heat-kernel conservation:
+  \begin{equation}
+    \Spec(\Delta_{64}') = \Spec(\Delta_{64}), \qquad \Tr\!\left(e^{-t\Delta_{64}'}\right) = \Tr\!\left(e^{-t\Delta_{64}}\right) \quad \forall t > 0.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Items (1)--(3) are verified directly in \texttt{src/ivm\_laplacian.py}: \texttt{SymPy} computes and factors $\det(\lambda I_{13} - \Delta_{\mathrm{VE}})$ exactly over $\Z[\lambda]$ and checks $\Delta_{\mathrm{VE}} v_{\mathrm{breath}} - 13 v_{\mathrm{breath}} = 0$; direct clique enumeration on the $63$-vertex adjacency graph confirms $E=240$ and exactly $64$ $K_4$ cliques. For (4), exhaustive iteration over all $48$ signed permutation matrices $M\in O_h$ verifies $P_M \Delta P_M^T = \Delta$ with zero integer discrepancy. Under any orthogonal permutation $P_k$, $\det(\Delta_{64}' - \lambda I) = \det(P_k(\Delta_{64}-\lambda I)P_k^T) = \det(\Delta_{64}-\lambda I)$, and similarity preserves $e^{-t\Delta_{64}'} = P_k e^{-t\Delta_{64}} P_k^T$, hence $\Tr(e^{-t\Delta_{64}'}) = \Tr(e^{-t\Delta_{64}})$. Numerically across all $48$ steps (Figure~\ref{fig:laplacian}), max edge distortion is $4.44\times 10^{-16}$, max eigenvalue drift is $2.84\times 10^{-14}$, and max heat-kernel trace drift over $t\in\{0.01,0.1,0.5,1,5\}$ is $1.10\times 10^{-13}$. As a falsification control, severing a single edge of $\Delta_{64}$ immediately shifts the trace by $\Delta\Tr = -2$ and shifts the eigenvalues by $\max_n|\Delta\lambda_n| = 0.3483$ (more than $10^{13}\times$ above numerical noise).
+\end{proof}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../results/fig2_laplacian_spectra_and_isospectrality.png}
+  \caption{(a) Complete discrete graph Laplacian spectra of the $63$-vertex, $240$-edge $64$-tetrahedron complex $\Delta_{64}$ ($\Tr=480$) and the $13$-node Vector Equilibrium core $\Delta_{\mathrm{VE}}$ ($\{0^1,3^3,5^3,7^5,13^1\}$, $\Tr=72$), compared against a single-broken-edge control. (b) Log-scale spectral and heat-kernel deviation across all $48$ rotation steps ($\theta_k = k\cdot 7.5^\circ$), confirming invariance to $\le 2.84\times 10^{-14}$ versus the $0.3483$ shift of the broken-bond negative control.}
+  \label{fig:laplacian}
+\end{figure}
+
+% ==============================================================================
+\section{BRST Critical Nilpotency, \texorpdfstring{$A_3\cong D_3$}{A3 = D3} Algebra, and Reproducibility}
+\label{sec:brst}
+
+Finally, we verify the exact algebraic conditions underlying Pillars~8 and~9 of~\cite{csonka2026zenodo}.
+
+\begin{theorem}[Unique BRST Nilpotency Condition and $A_3\cong D_3$ Simplicial Identities]
+\label{thm:brst}
+The following algebraic identities hold:
+\begin{enumerate}
+  \item In the Virasoro--$(b,c)$-ghost BRST quantization~\cite{goddard1972no} with transverse matter central charge $c_\perp$ and normal-ordering intercept $a$, the anomaly coefficient of $c_{-m}c_m$ in $Q_{\mathrm{BRST}}^2$,
+  \begin{equation}
+    P(m; c_\perp, a) = \frac{c_\perp - 24}{12}\,m^3 + \left(2a - 2 - \frac{c_\perp - 24}{12}\right)m,
+  \end{equation}
+  vanishes identically for all $m\in\Z_{\ge 1}$ if and only if $(c_\perp, a) = (24, 1)$---matching the central charge $c_\perp = 3\times 8 = 24$ of $\Gamma_8^{\oplus 3}$ and the $\eta(\tau)^{-24}$ modular denominator.
+  \item Under simple-root ordering $\beta_1=(0,1,-1)$, $\beta_2=(1,-1,0)$, $\beta_3=(0,1,1)$ of $D_3$, the Cartan matrix $C(D_3)$ equals $C(A_3)$ identically ($\det C(A_3) = 4$), proving $\mathfrak{su}(4)\cong\mathfrak{so}(6)$ (and in split/conformal signature, $\mathfrak{su}(2,2)\cong\mathfrak{so}(2,4)$). In the $A_3$ lattice of edge length $\sqrt{2}$, a regular unit tetrahedron $T_1$ and regular unit octahedron $O_1$ satisfy $\Vol(T_1) = \frac{1}{3}$ and $\Vol(O_1) = \frac{4}{3} = 4\,\Vol(T_1)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Equating the $m^3$ and $m$ coefficients of $P(m; c_\perp, a)$ to zero yields the unique linear solution $c_\perp = 24$, $a = 1$. Direct matrix multiplication yields $C(D_3) = C(A_3)$ with determinant $4$, and the determinant of the $T_1$ edge matrix $[(1,1,0),(1,0,1),(0,1,1)]$ is $-2$, giving $\Vol(T_1) = |-2|/6 = 1/3$ while $O_1$ comprises $8$ right octants of volume $1/6$, giving $\Vol(O_1) = 4/3 = 4\,\Vol(T_1)$. All statements are verified symbolically in \texttt{src/extended\_manuscript\_proofs.py}.
+\end{proof}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../results/fig4_modular_sduality_and_fano.png}
+  \caption{(a) Exponential convergence of direct $q$-series truncation at $q_\phi = \phi^{-1}$ against the exact $\mathrm{SL}(2,\Z)$ $S$-dual closed forms of Theorem~\ref{thm:sduality}, reaching relative accuracy $\le 2.54\times 10^{-50}$ by $N=300$. (b) The seven oriented lines of the Fano plane $\mathrm{PG}(2,2)$ generating the exact integer $16\times 16$ Clifford algebra $Cl_{8,0}$ of Theorem~\ref{thm:clifford}.}
+  \label{fig:sdual_fano}
+\end{figure}
+
+\subsection*{Master Computational Audit Table and Reproduction}
+
+All theorems and figures in this paper are reproduced deterministically by running \texttt{python3 verify\_all.py {-}{-}figures} and \texttt{python3 -m unittest discover -s tests -v} in the archived repository \url{https://github.com/e8latticesingularity/E8-IVM-7.5-Verification} (continuous integration verified on Linux/Python~3.12). Table~\ref{tab:audit} summarizes the exact measured residuals from \path{results/verification_report.json}.
+
+\begin{table}[H]
+\centering
+\caption{Summary of symbolic and numerical machine-verification results across all five modules.}
+\label{tab:audit}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{4.5cm}@{}}
+\toprule
+\textbf{Module / Theorem} & \textbf{Key Invariant Verified} & \textbf{Measured Value / Residual} \\
+\midrule
+1. $E_8$ Roots \& Modular (Thm.~\ref{thm:e8}) & $\det C(E_8)=1$, $\|w^{30}-I_8\|_\infty$, $8\times 30$ rings; $N(4)=2160=240\sigma_3(2)$, $\eta(T)=e^{2i\pi/24}$ & Exact $1$, $0.0$, $8\times 30$; $2160$, err $1.11\times 10^{-16}$ \\
+\addlinespace[2pt]
+2. $S$-Duality at $\tau_\phi$ (Thm.~\ref{thm:sduality}) & $E_2, E_4, \eta, \mathrm{ch}_{V_{\Gamma_8}}$ ($400$ terms, 50 dps) & Rel.\ err $\le 2.54\times 10^{-50}$ \\
+\addlinespace[2pt]
+3. Golden-Pi Packing (Thm.~\ref{thm:goldenpi}) & $\Delta_{8,\phi}=(3-\sqrt{5})/3$, $240\Delta_{8,\phi}\phi^2=160$ & Exact in $\Q(\sqrt{5})$ (\texttt{SymPy}) \\
+\addlinespace[2pt]
+4. $E_8\to H_4\oplus H_4$ (Thm.~\ref{thm:h4}) & $S^2=5I_8$, $\alpha^T S\alpha\in\{\pm 2\}$, $\|Q^TQ-I_8\|_\infty$; four 600-cells ($V=120, E=720, F=1200$) & Exact, $3.33\times 10^{-16}$; max $R$ err $4.44\times 10^{-16}$, $W=120$ \\
+\addlinespace[2pt]
+5. $Cl_{8,0}$ \& Triality (Thm.~\ref{thm:clifford}) & $\{\Gamma_a,\Gamma_b\}=2\delta_{ab}I_{16}$, $\Gamma_9=\diag(I_8,-I_8)$; $T^3=I_8$, $T(\Delta(E_8))=\Delta(E_8)$, $128=64_++64_-$ & Exact integer ($0$ residual); $0.0$, exact $64+64$ \\
+\addlinespace[2pt]
+6. $F_4$ \& $7.5^\circ$ Lift (Thm.~\ref{thm:75}) & $48$ $F_4$ roots, $\|h_{1/2}^{24}-I_4\|_\infty$, $24$ rays @ $15^\circ$; $\mathrm{Spin}(2)$ $\tilde{h}_{1/2}=e^{i(\pi/24)\sigma_3}$ ($\theta=7.5^\circ$, ord $48$) & Exact $48$, $5.02\times 10^{-15}$, $0.0^\circ$; exact (\texttt{SymPy}), $\kappa=15/2$ \\
+\addlinespace[2pt]
+7. IVM Laplacians (Thm.~\ref{thm:laplacian}) & $\det(\lambda I_{13}-\Delta_{\mathrm{VE}})$, $V=63, E=240, K_4=64$; 48-step $7.5^\circ$ $\max|\Delta\lambda|$, heat-kernel drift; negative control (1 severed bond) & Exact in $\Z[\lambda]$, $O_h$ ($48$) exact; $2.84\times 10^{-14}$, $1.10\times 10^{-13}$; control $0.3483$ ($\Delta\Tr=-2$) \\
+\addlinespace[2pt]
+8. BRST \& $A_3\cong D_3$ (Thm.~\ref{thm:brst}) & $Q_{\mathrm{BRST}}^2=0\iff (c_\perp,a)=(24,1)$, $\Vol(O_1)=4\Vol(T_1)$ & Unique exact (\texttt{SymPy}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==============================================================================
+\begin{thebibliography}{9}
+
+\bibitem{csonka2026zenodo}
+G.~Z.~Csonka,
+\emph{The $E_8$ Lattice Singularity: The Geometric Architecture of our Universe},
+Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24789023}{DOI: 10.5281/zenodo.24789023} (Concept DOI: \href{https://doi.org/10.5281/zenodo.22111500}{10.5281/zenodo.22111500}).
+
+\bibitem{csonka2026code}
+G.~Z.~Csonka,
+\emph{E8-IVM-7.5-Verification: Symbolic and Numerical Proof Archive},
+GitHub Repository (2026), \url{https://github.com/e8latticesingularity/E8-IVM-7.5-Verification}.
+
+\bibitem{conway1999sphere}
+J.~H.~Conway and N.~J.~A.~Sloane,
+\emph{Sphere Packings, Lattices and Groups}, 3rd ed.,
+Springer-Verlag, New York (1999).
+
+\bibitem{elser1987quasicrystal}
+V.~Elser and N.~J.~A.~Sloane,
+A highly symmetric four-dimensional quasicrystal,
+\emph{J. Phys. A: Math. Gen.} \textbf{20} (1987), 6161--6168.
+
+\bibitem{moody1993quasicrystals}
+R.~V.~Moody and J.~Patera,
+Quasicrystals and icosians,
+\emph{J. Phys. A: Math. Gen.} \textbf{26} (1993), 2829--2853.
+
+\bibitem{viazovska2017sphere}
+M.~S.~Viazovska,
+The sphere packing problem in dimension 8,
+\emph{Ann. of Math.} \textbf{185} (2017), 991--1015.
+
+\bibitem{apostol1990modular}
+T.~M.~Apostol,
+\emph{Modular Functions and Dirichlet Series in Number Theory}, 2nd ed.,
+Springer-Verlag, New York (1990).
+
+\bibitem{baez2002octonions}
+J.~C.~Baez,
+The octonions,
+\emph{Bull. Amer. Math. Soc.} \textbf{39} (2002), 145--205.
+
+\bibitem{goddard1972no}
+P.~Goddard and C.~B.~Thorn,
+Compatibility of the dual Pomeron with unitarity and the absence of ghosts in the dual resonance model,
+\emph{Phys. Lett. B} \textbf{40} (1972), 235--238.
+
+\end{thebibliography}
+
+\end{document}

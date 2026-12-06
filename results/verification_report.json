@@ -369,6 +369,75 @@
         "trace_delta": -2,
         "break_detected": true
       }
+    },
+    "5_extended_manuscript_proofs": {
+      "module": "extended_manuscript_proofs",
+      "passed": true,
+      "modular_s_duality_golden_nome": {
+        "passed": true,
+        "precision_dps": 50,
+        "direct_q_series_terms": 400,
+        "q_phi": "0.618033988749894848",
+        "q_tilde": "2.34780313115e-36",
+        "E2_tau_phi": "-145.5483420134047402278",
+        "E2_rel_error": 2.350517210703046e-51,
+        "E4_Theta_E8_tau_phi": "29065.26652186097988739",
+        "E4_rel_error": 3.013258246038387e-51,
+        "eta_tau_phi": "0.1184039048566844201091",
+        "eta_rel_error": 2.821660224516348e-51,
+        "ch_VOA_j_cube_root": "752395358095.0573459335",
+        "ch_VOA_rel_error": 2.5387959927377517e-50,
+        "A_phi_invariant": 0.14599070413777626
+      },
+      "golden_pi_packing_identities": {
+        "passed": true,
+        "kepler_pythagoras_exact": true,
+        "pi_phi_value": 3.144605511029693,
+        "pi_euclidean_value": 3.141592653589793,
+        "epsilon_phi_fractional": 0.0009590223087825311,
+        "epsilon_phi_percent": 0.09590223087825311,
+        "delta8_phi_exact_expr": "(3 - sqrt(5))/3 = 2/(3*phi^2)",
+        "delta8_phi_symbolic_verified": true,
+        "delta8_phi_value": 0.2546440075000701,
+        "delta8_viazovska_euclidean": 0.25366950790104803,
+        "packing_ratio_shift_percent": 0.3841611106851106,
+        "integer_lock_240_delta8_phi2_eq_160": true
+      },
+      "clifford_cl80_and_spin8_triality": {
+        "passed": true,
+        "fano_triples_count": 7,
+        "octonionic_Cl07_exact": true,
+        "Cl80_16x16_exact": true,
+        "Gamma9_diag_I8_minusI8_exact": true,
+        "Gamma9_involution_and_anticommutation": true,
+        "unique_triality_dimensions": [
+          8
+        ],
+        "spin8_triality_det": 1.0,
+        "spin8_triality_ortho_error": 0.0,
+        "spin8_triality_order3_error": 0.0,
+        "spin8_triality_preserves_240_roots": true,
+        "mixed_D8_Splus_triality_3cycles": 64,
+        "spinor_bifurcation": {
+          "total_S_plus": 128,
+          "sector_64_plus": 64,
+          "sector_64_minus": 64,
+          "exact": true
+        }
+      },
+      "brst_and_a3_d3_algebra": {
+        "passed": true,
+        "brst_nilpotency_unique_solution": {
+          "c_perp": 24,
+          "a": 1
+        },
+        "brst_unique_verified": true,
+        "a3_cartan_iso_d3_exact": true,
+        "a3_cartan_det": 4,
+        "vol_T1_exact": "1/3",
+        "vol_O1_exact": "4/3",
+        "vol_O1_equals_4_vol_T1": true
+      }
     }
   },
   "artifacts": {
@@ -377,7 +446,8 @@
     "figures": [
       "fig1_e8_coxeter_and_f4_duality.png",
       "fig2_laplacian_spectra_and_isospectrality.png",
-      "fig3_h4_shells_and_48step_trajectory.png"
+      "fig3_h4_shells_and_48step_trajectory.png",
+      "fig4_modular_sduality_and_fano.png"
     ]
   }
 }

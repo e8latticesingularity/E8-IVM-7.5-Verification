@@ -13,10 +13,12 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import mpmath as mp
 import numpy as np
 
 from src.e8_h4_cut_and_project import get_so8_h4_basis
 from src.e8_root_system import e8_simple_roots_exact, generate_e8_roots
+from src.extended_manuscript_proofs import FANO_TRIPLES
 from src.f4_7_5_rotation import (
     build_f4_coxeter_and_duality,
     run_48_step_coupled_projection_benchmark,
@@ -285,14 +287,121 @@ def generate_fig3_h4_shells_and_trajectory(out_dir: Path) -> Path:
     return out_path
 
 
+def generate_fig4_sduality_and_fano(out_dir: Path) -> Path:
+    """Figure 4: 50-digit modular S-duality convergence at q_phi = phi^{-1} and oriented Fano plane PG(2,2)."""
+    ns = [10, 25, 50, 100, 150, 200, 250, 300]
+    err_e2, err_e4, err_eta, err_ch = [], [], [], []
+    with mp.workdps(60):
+        phi = (1 + mp.sqrt(5)) / 2
+        ln_phi = mp.log(phi)
+        q_phi = 1 / phi
+        scale = 2 * mp.pi / ln_phi
+        q_tilde = mp.exp(-4 * mp.pi**2 / ln_phi)
+
+        e2_ref = 12 / ln_phi - scale**2 + 24 * (scale**2) * q_tilde
+        e4_ref = (scale**4) * (1 + 240 * q_tilde)
+        eta_ref = mp.sqrt(scale) * mp.exp(-mp.pi**2 / (6 * ln_phi)) * (1 - q_tilde)
+        ch_ref = mp.exp(4 * mp.pi**2 / (3 * ln_phi)) * (1 + 248 * q_tilde)
+
+        e2_sum = mp.mpf(0)
+        e4_sum = mp.mpf(0)
+        eta_prod = mp.mpf(1)
+        q_pow = mp.mpf(1)
+        target_set = set(ns)
+        for n in range(1, max(ns) + 1):
+            q_pow *= q_phi
+            denom = 1 - q_pow
+            e2_sum += n * q_pow / denom
+            e4_sum += (n**3) * q_pow / denom
+            eta_prod *= denom
+            if n in target_set:
+                e2_v = 1 - 24 * e2_sum
+                e4_v = 1 + 240 * e4_sum
+                eta_v = (q_phi ** (mp.mpf(1) / 24)) * eta_prod
+                ch_v = e4_v / (eta_v**8)
+                err_e2.append(max(float(abs(e2_v - e2_ref) / abs(e2_ref)), 1e-56))
+                err_e4.append(max(float(abs(e4_v - e4_ref) / abs(e4_ref)), 1e-56))
+                err_eta.append(max(float(abs(eta_v - eta_ref) / abs(eta_ref)), 1e-56))
+                err_ch.append(max(float(abs(ch_v - ch_ref) / abs(ch_ref)), 1e-56))
+
+    fig, axes = plt.subplots(1, 2, figsize=(11.5, 4.8), dpi=300)
+
+    # Panel A: 50-digit S-duality convergence
+    ax = axes[0]
+    ax.semilogy(ns, err_e2, "o-", lw=1.4, ms=4.5, color="#1f77b4", label=r"$E_2(\tau_\phi)$")
+    ax.semilogy(ns, err_e4, "s-", lw=1.4, ms=4.5, color="#2ca02c", label=r"$\Theta_{\Gamma_8}(\tau_\phi) = E_4(\tau_\phi)$")
+    ax.semilogy(ns, err_eta, "^-", lw=1.4, ms=4.5, color="#ff7f0e", label=r"$\eta(\tau_\phi)$")
+    ax.semilogy(ns, err_ch, "D--", lw=1.2, ms=4.0, color="#d62728", label=r"$\mathrm{ch}_{V_{\Gamma_8}}(\tau_\phi) = j(\tau_\phi)^{1/3}$")
+    ax.axhline(2.3478e-36, color="#666666", linestyle=":", lw=1.2, label=r"Dual nome $\tilde{q}_\phi \approx 2.35 \times 10^{-36}$")
+    ax.set_title(r"(a) Modular $S$-Duality Convergence at $q_\phi = \phi^{-1}$")
+    ax.set_xlabel(r"Direct $q$-Series Truncation Order $N$")
+    ax.set_ylabel("Relative Error vs. Exact $S$-Dual Closed Form")
+    ax.set_ylim(1e-58, 10.0)
+    ax.set_xlim(0, 315)
+    ax.legend(loc="lower left", framealpha=0.94, fontsize=8.0)
+
+    # Panel B: Oriented Fano Plane PG(2,2) generating exact Cl_{8,0}
+    ax2 = axes[1]
+    r_outer = 1.0
+    # Standard equilateral triangle geometry for PG(2,2) matching FANO_TRIPLES
+    # Vertices: 1=(top), 2=(bottom-left), 4=(bottom-right); midpoints: 3(1-2), 5(1-4), 6(2-4); center: 7
+    p1 = np.array([0.0, r_outer])
+    p2 = np.array([-r_outer * math.sqrt(3) / 2.0, -r_outer / 2.0])
+    p4 = np.array([r_outer * math.sqrt(3) / 2.0, -r_outer / 2.0])
+    p3 = 0.5 * (p1 + p2)
+    p5 = 0.5 * (p1 + p4)
+    p6 = 0.5 * (p2 + p4)
+    p7 = np.array([0.0, 0.0])
+    coords = {1: p1, 2: p2, 3: p3, 4: p4, 5: p5, 6: p6, 7: p7}
+
+    # Straight lines of PG(2,2) (6 lines)
+    lines = [(1, 3, 2), (1, 5, 4), (2, 6, 4), (1, 7, 6), (2, 7, 5), (4, 7, 3)]
+    for a, _b, c in lines:
+        pa, pc = coords[a], coords[c]
+        ax2.plot([pa[0], pc[0]], [pa[1], pc[1]], color="#334155", lw=1.4, zorder=2)
+
+    # Inscribed circle passing through midpoints 3, 5, 6 (radius = r_outer / 2)
+    circ = plt.Circle((0, 0), r_outer / 2.0, fill=False, color="#1d4ed8", lw=1.7, linestyle="-", zorder=2)
+    ax2.add_patch(circ)
+
+    # Nodes
+    colors = {1: "#1f77b4", 2: "#1f77b4", 4: "#1f77b4", 3: "#2ca02c", 5: "#2ca02c", 6: "#2ca02c", 7: "#d62728"}
+    for idx, pt in coords.items():
+        ax2.scatter(pt[0], pt[1], s=260, color=colors[idx], edgecolors="#0f172a", lw=1.2, zorder=4)
+        ax2.text(pt[0], pt[1], rf"$e_{idx}$", color="white", fontsize=9.5, fontweight="bold", ha="center", va="center", zorder=5)
+
+    ax2.text(
+        0.0,
+        -0.98,
+        "7 Oriented Triples: " + ", ".join(f"({i},{j},{k})" for i, j, k in FANO_TRIPLES)
+        + "\nExact integer $Cl_{8,0}$: $\\{\\Gamma_a,\\Gamma_b\\}=2\\delta_{ab}I_{16}$, $\\Gamma_9=\\mathrm{diag}(I_8,-I_8)$",
+        ha="center",
+        va="top",
+        fontsize=8.0,
+        bbox=dict(boxstyle="round,pad=0.3", fc="white", ec="#94a3b8", alpha=0.95),
+    )
+    ax2.set_aspect("equal")
+    ax2.set_xlim(-1.12, 1.12)
+    ax2.set_ylim(-1.26, 1.18)
+    ax2.axis("off")
+    ax2.set_title(r"(b) Oriented Fano Plane $\mathrm{PG}(2,2)$ & Exact $Cl_{8,0}$ Basis")
+
+    fig.tight_layout()
+    out_path = out_dir / "fig4_modular_sduality_and_fano.png"
+    fig.savefig(out_path, dpi=300)
+    plt.close(fig)
+    return out_path
+
+
 def generate_all_figures(out_dir: Path) -> list[Path]:
-    """Generate all three publication-grade figures into out_dir."""
+    """Generate all four publication-grade figures into out_dir."""
     _setup_style()
     out_dir.mkdir(parents=True, exist_ok=True)
     return [
         generate_fig1_coxeter_and_f4(out_dir),
         generate_fig2_laplacian_and_isospectrality(out_dir),
         generate_fig3_h4_shells_and_trajectory(out_dir),
+        generate_fig4_sduality_and_fano(out_dir),
     ]
 
 

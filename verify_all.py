@@ -34,6 +34,7 @@ import sympy as sp
 
 from src.e8_h4_cut_and_project import verify_e8_h4_cut_and_project
 from src.e8_root_system import verify_e8_root_system
+from src.extended_manuscript_proofs import verify_extended_manuscript_proofs
 from src.f4_7_5_rotation import verify_f4_and_7_5_rotation
 from src.ivm_laplacian import verify_ivm_laplacian
 
@@ -55,8 +56,9 @@ def run_all(generate_figs: bool = False) -> dict:
     m2 = verify_e8_h4_cut_and_project()
     m3 = verify_f4_and_7_5_rotation()
     m4 = verify_ivm_laplacian()
+    m5 = verify_extended_manuscript_proofs()
 
-    all_passed = all(m["passed"] for m in (m1, m2, m3, m4))
+    all_passed = all(m["passed"] for m in (m1, m2, m3, m4, m5))
 
     # Separate large per-step trajectory into CSV and keep report crisp
     traj = m3.pop("stroboscopic_48_step_trajectory")
@@ -96,6 +98,7 @@ def run_all(generate_figs: bool = False) -> dict:
             "2_e8_h4_cut_and_project": m2,
             "3_f4_7_5_rotation": m3,
             "4_ivm_laplacian": m4,
+            "5_extended_manuscript_proofs": m5,
         },
         "artifacts": {
             "trajectory_csv": csv_traj.name,
@@ -138,6 +141,11 @@ def run_all(generate_figs: bool = False) -> dict:
             "4. IVM Discrete Laplacians",
             m4["passed"],
             f"VE exact charpoly, 64-tet V=63/E=240/T=64, Oh=48, drift={m4['isospectrality_48_steps_7_5_deg']['max_eigenvalue_drift']:.1e}",
+        ),
+        (
+            "5. S-Duality, Cl80, Triality",
+            m5["passed"],
+            f"S-dual err={m5['modular_s_duality_golden_nome']['ch_VOA_rel_error']:.1e}, Cl80 exact, T^3=I, BRST (24,1)",
         ),
     ]
     for name, ok, detail in rows:
