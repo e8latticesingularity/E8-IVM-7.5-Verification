@@ -16,10 +16,10 @@
   linkcolor=blue!60!black,
   citecolor=blue!60!black,
   urlcolor=blue!60!black,
-  pdftitle={Algebraic, Modular, Octonionic, and Spectral Proofs of E8 to H4(+)H4 Cut-and-Project Geometry, 7.5-Degree (pi/24) Spinor-Coxeter Quantization, Jitterbug Kinematics, and Isospectral Discrete Laplacians on the 64-Tetrahedron IVM},
+  pdftitle={Algebraic, Modular, Octonionic, Coding-Theoretic, and Spectral Proofs of E8 Lattice Geometry, 7.5-Degree (pi/24) Spinor-Coxeter Quantization, Leech Lattice Construction, and Isospectral IVM Laplacians},
   pdfauthor={Dr. Csonka Gyorgy Zbigniew},
-  pdfsubject={E8 lattice, Icosian ring, H4 600-cell, F4 folding, 7.5-degree Spin(2) quantization, Fano G2 calibration, VOA character, Ramanujan modular forms, Jitterbug kinematics, Discrete Graph Laplacian},
-  pdfkeywords={E8 lattice, icosians, H4 600-cell, F4 root system, phason flip, 7.5 degree rotation, Fano plane, G2 3-form, discrete graph Laplacian, Dedekind eta, Clifford algebra Cl80, Jitterbug kinematics, Rogers-Ramanujan, Conway-Sloane CVP}
+  pdfsubject={E8 lattice, Hamming Construction A, Viazovska kernels, Icosian ring, H4 600-cell, F4 folding, 7.5-degree Spin(2) quantization, Fano G2 calibration, VOA character, Gosset Laplacian, Kirchhoff trees, Zamolodchikov E8 spectrum, Green-Schwarz cancellation, Turyn Leech lattice},
+  pdfkeywords={E8 lattice, Hamming code, Viazovska magic function, icosians, H4 600-cell, F4 root system, 7.5 degree rotation, Fano plane, G2 3-form, discrete graph Laplacian, Kirchhoff spanning trees, Zamolodchikov E8 masses, Green-Schwarz anomaly, Turyn Leech lattice, Heegner 163, Ramanujan mock theta}
 ]{hyperref}
 
 \theoremstyle{plain}
@@ -45,7 +45,7 @@
 \newcommand{\Vol}{\operatorname{Vol}}
 \newcommand{\Aut}{\operatorname{Aut}}
 
-\title{\bfseries Algebraic, Modular, Octonionic, and Spectral Proofs of $E_8 \to H_4 \oplus H_4$ Cut-and-Project Geometry, $7.5^\circ$ ($\pi/24$) Spinor--Coxeter Quantization, Jitterbug Kinematics, and Isospectral Discrete Laplacians on the 64-Tetrahedron IVM}
+\title{\bfseries Algebraic, Modular, Octonionic, Coding-Theoretic, and Spectral Proofs of $E_8$ Lattice Geometry, $7.5^\circ$ ($\pi/24$) Spinor--Coxeter Quantization, the Turyn Leech Lattice, and Isospectral IVM Laplacians}
 
 \author{
   Dr.~Csonka Gy\"orgy Zbigniew\thanks{Independent Researcher, E8 Lattice Singularity Project. Webpage: \url{https://e8latticesingularity.com/}. Email: \texttt{e8latticesingularity@gmail.com}. Companion treatise archived at Zenodo DOI \href{https://doi.org/10.5281/zenodo.24789023}{10.5281/zenodo.24789023} (Concept DOI \href{https://doi.org/10.5281/zenodo.22111500}{10.5281/zenodo.22111500}). Verification code and artifacts: \url{https://github.com/e8latticesingularity/E8-IVM-7.5-Verification}.}
@@ -57,12 +57,12 @@
 \maketitle
 
 \begin{abstract}
-We present a self-contained, machine-verified mathematical synthesis of the exact algebraic, modular, octonionic, polytopal, kinematic, and spectral theorems underlying the embedding of the 3-dimensional 64-tetrahedron Isotropic Vector Matrix (IVM) within the 8-dimensional unimodular $E_8$ root lattice, extracted from the companion monograph \emph{The $E_8$ Lattice Singularity} (Zenodo DOI \href{https://doi.org/10.5281/zenodo.24789023}{10.5281/zenodo.24789023}). Sixteen formal theorems across eight independent verification modules are proved analytically and verified using exact symbolic algebra (\texttt{SymPy}), 50-to-60-digit arbitrary-precision arithmetic (\texttt{mpmath}), and IEEE-754 linear algebra (\texttt{NumPy}/\texttt{SciPy}): $E_8$ unimodularity, $h=30$ Coxeter rings, and $\Theta_{\Gamma_8}=E_4$; $\mathrm{SL}(2,\Z)$ $S$-duality at $\tau_\phi=i\ln\phi/(2\pi)$ ($\le 2.54\times 10^{-50}$) and Kepler $\pi_\phi=4/\sqrt{\phi}$ packing identities; the $E_8$ VOA character $\mathrm{ch}_{V_{\Gamma_8}}=j^{1/3}$, Chowla--Selberg fixed points $\tau=i,\rho$, quasi-modular $E_2$ cancellation in $U(\beta)=-\frac{1}{3}E_6/E_4$, Ramanujan's $(E_2,E_4,E_6)$ ODE perturbation at $\tau_0=i$, Rogers--Ramanujan $R(e^{-2\pi})=\sqrt{\phi+2}-\phi$ ($\le 3.89\times 10^{-62}$), $E_4^3-E_{12}=\frac{432000}{691}\Delta$, and partition congruences mod $5,7,11$; exact integer cut-and-project $E_8\to H_4^\parallel\oplus H_4^\perp$ ($S^2=5I_8$) into four 600-cells together with binary icosian closure ($I_{120}\cong 2I$) and an HNF proof of the weighted-trace ring isomorphism $\Icos\cong\Gamma_8$; integer octonionic $Cl_{8,0}$, order-3 $\mathrm{Spin}(8)$ triality, $\mathbf{128}=\mathbf{64}_+\oplus\mathbf{64}_-$, a 21-variable symbolic proof of the $G_2$ associator identity $\|[x,y,z]\|^2=4(\|x\wedge y\wedge z\|^2-|\varphi|^2)$, $|\det M_{\mathcal{F}}|=24$, $|\Aut(\mathrm{PG}(2,2))|=168$, and $[e_5,e_6,e_7]=2e_4$; the exact origin of the $7.5^\circ=\pi/24$ quantum via $E_8\to F_4$ folding (48 roots), order-24 half-Coxeter duality ($15^\circ$), and order-48 $\mathrm{Spin}(2)$ lift $\tilde{h}_{1/2}=e^{i(\pi/24)\sigma_3}$; symbolic VE and 64-tetrahedron IVM graph Laplacians with $O_h$ symmetry, 48-step $7.5^\circ$ isospectrality (and broken-bond control), $[1,1,1]$ $A_2$ projection ($63\to 49$), $Q_6$ multiplicities, Maxwell rigidity, and 4th-order $\ell^2/48$ Brillouin dispersion ($\lambda_{\max}=8/\ell^2$, $1.5\times$ CFL gain); exact 3D rigid-triangle Jitterbug kinematics ($V_{\mathrm{syn}}(\theta)$, peak $7.219^\circ$, icosahedral lock $5\sqrt{2}\phi^2$); closed-form $\mathfrak{so}(3)$ Rodrigues inversion ($\det\Xi_{\mathrm{crit}}=\phi^{-1},\Tr=\sqrt{5}$), five Master Golden-Pi closures, Penrose Klein quadric, Fibonacci MERA entropy, Conway--Sloane $O(1)$ $E_8$ CVP optimality ($0/1000$ err), Rokhlin's $\sigma(E_8)=8$ obstruction, and unique BRST nilpotency $(c_\perp,a)=(24,1)$. Three audit remarks document exact corrections to subtle slips in the source monograph uncovered during verification.
+We present a self-contained, machine-verified mathematical compendium of twenty-four formal theorems across ten independent verification modules establishing the exact algebraic, modular, coding-theoretic, octonionic, polytopal, kinematic, and spectral backbone of the companion monograph \emph{The $E_8$ Lattice Singularity} (Zenodo DOI \href{https://doi.org/10.5281/zenodo.24789023}{10.5281/zenodo.24789023}). Every theorem is proved analytically and verified using exact symbolic algebra (\texttt{SymPy}), 50-to-65-digit arbitrary-precision arithmetic (\texttt{mpmath}), and IEEE-754 linear algebra (\texttt{NumPy}/\texttt{SciPy}): $E_8$ unimodularity, $h=30$ Coxeter rings, and $\Theta_{\Gamma_8}=E_4$; $\mathrm{SL}(2,\Z)$ $S$-duality at $\tau_\phi=i\ln\phi/(2\pi)$ ($\le 2.54\times 10^{-50}$) and Kepler $\pi_\phi=4/\sqrt{\phi}$ packing locks; the $E_8$ VOA character $\mathrm{ch}_{V_{\Gamma_8}}=j^{1/3}$, Chowla--Selberg fixed points $\tau=i,\rho$, quasi-modular $E_2$ cancellation in $U(\beta)$, Ramanujan ODE perturbation at $\tau_0=i$, Rogers--Ramanujan $R(e^{-2\pi})=\sqrt{\phi+2}-\phi$ ($\le 3.89\times 10^{-62}$), $E_4^3-E_{12}=\frac{432000}{691}\Delta$, and partition congruences mod $5,7,11$; Hamming $[8,4,4]$ Construction~A, Jacobi theta triple identities, $E_8$ Epstein zeta functional equation $\xi_{E_8}(s)=\xi_{E_8}(4-s)$, and Viazovska's 2016 Fourier kernels ($\varphi_0,\psi_I$, err $\le 10^{-59}$); exact integer $E_8\to H_4^\parallel\oplus H_4^\perp$ cut-and-project, unimodular Golden inflation $\mathbf{T}_\Phi(\mathcal{C}_{600}^{\mathrm{in}})=\mathcal{C}_{600}^{\mathrm{out}}$ with 4D hypervolume locks, and HNF proof of the weighted-trace icosian isomorphism $\Icos\cong\Gamma_8$; integer octonionic $Cl_{8,0}$, $\mathrm{Spin}(8)$ triality, 21-variable symbolic $G_2$ associator calibration, $|\det M_{\mathcal{F}}|=24$, $|\Aut(\mathrm{PG}(2,2))|=168$, and $[e_5,e_6,e_7]=2e_4$; $E_8\to F_4$ folding and the exact order-48 $\mathrm{Spin}(2)$ $7.5^\circ=\pi/24$ quantization; exact Gosset $240\times 240$ and $\Z[x]$-factored $63\times 63$ IVM Laplacians, 49-digit Kirchhoff spanning trees, 48-step $7.5^\circ$ isospectrality, $[1,1,1]$ $A_2$ projection ($63\to 49$), 4th-order IVM Brillouin CFL ($\lambda_{\max}=8/\ell^2$), and rigid 3D Jitterbug icosahedral lock ($V=5\sqrt{2}\phi^2$); $E_7/E_6/D_5/A_4$ sublattices, Milnor 16D isospectral tori, 8-variable Green--Schwarz quartic Casimir factorization ($\Tr(F^4)=\frac{1}{100}(\Tr F^2)^2$), Zamolodchikov's 8 $E_8$ masses matching all 8 Coxeter rings ($\le 1.8\times 10^{-15}$), an explicit 24D Turyn Leech lattice $\Lambda_{24}$ from $E_8^{\oplus 3}$ ($\det=1$, min norm $4$), Heegner $163$, Ramanujan's 1914 $1/\pi$ series ($\le 4.6\times 10^{-65}$), 3rd-order mock theta $f(1^-)=4/3$, Rodrigues inversion, Penrose Klein quadric, Conway--Sloane $E_8$ CVP, and unique BRST nilpotency $(24,1)$. Three audit remarks document exact corrections uncovered during machine verification.
 \end{abstract}
 
-\noindent\textbf{Keywords:} $E_8$ root lattice; icosian ring; $H_4$ 600-cell; $F_4$ folding; $7.5^\circ$ ($\pi/24$) spinor quantization; Fano plane; $G_2$ calibration 3-form; Dedekind eta; Ramanujan modular equations; Rogers--Ramanujan continued fraction; Jitterbug kinematics; discrete graph Laplacian; Brillouin CFL; Conway--Sloane CVP.
+\noindent\textbf{Keywords:} $E_8$ lattice; Hamming Construction A; Viazovska kernels; icosians; $H_4$ 600-cell; $7.5^\circ$ ($\pi/24$) spinor quantization; Fano $G_2$ 3-form; Gosset \& IVM Laplacians; Kirchhoff trees; Jitterbug kinematics; Zamolodchikov $E_8$ masses; Green--Schwarz cancellation; Turyn Leech lattice; Heegner $163$; Ramanujan mock theta.
 
-\noindent\textbf{MSC 2020:} 17B25, 52C23, 11F11, 05C50, 20F55, 15A66, 17A35, 53C38.
+\noindent\textbf{MSC 2020:} 17B25, 52C23, 11F11, 05C50, 20F55, 15A66, 17A35, 53C38, 94B05.
 
 \newpage
 \tableofcontents
@@ -76,7 +76,7 @@ A central structural problem in quasicrystalline geometry and higher-dimensional
 
 The objective of this paper is to isolate and formally prove the \emph{strictly mathematical} backbone of that entire architecture at arXiv peer-review standard, pairing every theorem with an open-source, deterministic, zero-mock computational verification script in the companion GitHub--Zenodo software archive~\cite{csonka2026code}. To maintain strict scientific hygiene, we enforce a sharp boundary between two classes of statements:
 \begin{enumerate}
-  \item \textbf{Exact Theorems (Theorems~\ref{thm:e8}--\ref{thm:brst}, sixteen theorems total):} Algebraic, number-theoretic, Lie-theoretic, calibrated-geometric, kinematic, combinatorial, and spectral identities proved analytically below and verified symbolically via \texttt{SymPy} (exact integer, rational, $\Q(\sqrt{5})$, or multivariate polynomial arithmetic), to 50--60 decimal digits via \texttt{mpmath}, or to IEEE-754 machine epsilon ($\le 10^{-13}$) via \texttt{NumPy}/\texttt{SciPy}.
+  \item \textbf{Exact Theorems (Theorems~\ref{thm:e8}--\ref{thm:brst}, twenty-four theorems total across ten modules):} Algebraic, coding-theoretic, number-theoretic, Lie-theoretic, calibrated-geometric, kinematic, combinatorial, and spectral identities proved analytically below and verified symbolically via \texttt{SymPy} (exact integer, rational, $\Q(\sqrt{5})$, or multivariate polynomial arithmetic), to 50--65 decimal digits via \texttt{mpmath}, or to IEEE-754 machine epsilon ($\le 10^{-13}$) via \texttt{NumPy}/\texttt{SciPy}.
   \item \textbf{Audit Remarks, Dynamical Benchmarks, and Falsification Controls:} Remarks~\ref{rem:alpha8}, \ref{rem:perturbation}, and \ref{rem:icosian_trace} document three subtle mathematical slips in the printed source monograph that were detected and rigorously corrected during automated verification. Remark~\ref{rem:stroboscopic} documents the 48-step coupled 8D--3D projection benchmark, and Theorem~\ref{thm:laplacian} includes a single-broken-edge negative control demonstrating that the isospectrality test is non-vacuous. Empirical physical interpretations beyond these proven identities lie outside the theorem scope of this paper.
 \end{enumerate}
 
@@ -251,7 +251,70 @@ In Section~7.1 (Subsection~9.3) of~\cite{csonka2026zenodo}, the quadratic coeffi
 \end{remark}
 
 % ==============================================================================
-\section{Exact Algebraic \texorpdfstring{$E_8 \to H_4^\parallel \oplus H_4^\perp$}{E8 -> H4 (+) H4} Cut-and-Project and the Quaternionic Icosian Ring \texorpdfstring{$\Icos \cong \Gamma_8$}{I = Gamma8}}
+\section{Hamming \texorpdfstring{$[8,4,4]$}{[8,4,4]} Construction A, Jacobi Theta Identities, Epstein Zeta, and Viazovska Kernels}
+\label{sec:hamming_viazovska}
+
+We next prove the coding-theoretic construction of $\Gamma_8$, its triple Jacobi theta representation, its Epstein zeta functional equation, and the exact modular kernels underlying Maryna Viazovska's 2016 solution of the 8-dimensional sphere-packing problem~\cite{viazovska2017sphere,macwilliams1977theory} (Section~1.3, Parts~3--4 of~\cite{csonka2026zenodo}), verified in Module~9 (\path{src/e8_spectral_inflation_and_codes.py}).
+
+\begin{theorem}[Hamming {$[8,4,4]_2$} Construction A, MacWilliams Self-Duality, and Jacobi Theta Triple Identity]
+\label{thm:hamming_jacobi}
+Let $H_8\subset\mathbb{F}_2^8$ be the extended binary Hamming code $[8,4,4]_2$ generated by
+\begin{equation}
+  G_{H_8} = \begin{pmatrix}
+    1 & 0 & 0 & 0 & 0 & 1 & 1 & 1 \\
+    0 & 1 & 0 & 0 & 1 & 0 & 1 & 1 \\
+    0 & 0 & 1 & 0 & 1 & 1 & 0 & 1 \\
+    0 & 0 & 0 & 1 & 1 & 1 & 1 & 0
+  \end{pmatrix} \pmod{2}.
+\end{equation}
+Then:
+\begin{enumerate}
+  \item $H_8$ is doubly-even and self-dual ($G_{H_8} G_{H_8}^T = 0\pmod 2$, $H_8 = H_8^\perp$), with $2^4=16$ codewords of Hamming weight distribution $\{0^{(1)}, 4^{(14)}, 8^{(1)}\}$ and weight enumerator $W_{H_8}(x,y) = x^8 + 14 x^4 y^4 + y^8$ satisfying exact MacWilliams self-duality:
+  \begin{equation}
+    W_{H_8}\!\left(\frac{x+y}{\sqrt{2}},\, \frac{x-y}{\sqrt{2}}\right) = W_{H_8}(x,y).
+  \end{equation}
+  \item Lifting $H_8$ via Construction~A yields the lattice $\Lambda(H_8) := \frac{1}{\sqrt{2}}\{x\in\Z^8 : x\bmod 2 \in H_8\}$, whose Hermite Normal Form $\Z$-basis has an exact even integer positive-definite Gram matrix with $\det G_A = 1$ and exactly $16 + 14\times 2^4 = 240$ norm-$2$ roots, proving $\Lambda(H_8) \cong \Gamma_8$.
+  \item For all $\tau\in\mathbb{H}$, the classical Jacobi theta constants $\vartheta_2,\vartheta_3,\vartheta_4$ obey Jacobi's abstruse identity $\vartheta_3(\tau)^4 = \vartheta_2(\tau)^4 + \vartheta_4(\tau)^4$, $\Delta(\tau) = \frac{1}{256}\vartheta_2(\tau)^8\vartheta_3(\tau)^8\vartheta_4(\tau)^8$, and the triple $E_8$ theta-series identity (incorporating Brou\'e--Enguehard):
+  \begin{equation}
+    \Theta_{\Gamma_8}(\tau) = E_4(\tau)
+    = \frac{1}{2}\!\left(\vartheta_2(\tau)^8 + \vartheta_3(\tau)^8 + \vartheta_4(\tau)^8\right)
+    = W_{H_8}\bigl(\vartheta_3(2\tau),\,\vartheta_2(2\tau)\bigr).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Verified symbolically and to 60 digits in \path{src/e8_spectral_inflation_and_codes.py}: enumerating all $16$ linear combinations of $G_{H_8}$ over $\mathbb{F}_2$ verifies $H_8=H_8^\perp$ and weight distribution $\{0^1,4^{14},8^1\}$; simultaneous substitution in \texttt{SymPy} confirms MacWilliams invariance identically; taking the Hermite Normal Form of $[G_{H_8}^T \mid 2I_8]$ produces an exact $\Z$-basis of $\sqrt{2}\Lambda(H_8)$ whose Gram matrix $G_A = \frac{1}{2}H_A^T H_A$ is even integer, positive-definite (all $8$ leading minors $>0$), and satisfies $\det G_A = 1$. At generic $\tau=0.23+0.91i$ in 60-digit \texttt{mpmath}, $|\vartheta_3^4-\vartheta_2^4-\vartheta_4^4|=0.0$, and the three $\Theta_{\Gamma_8}$ and $\Delta$ identities agree to $\le 4.64\times 10^{-60}$.
+\end{proof}
+
+\begin{theorem}[$E_8$ Epstein Zeta Functional Equation, Pole Residue, and Viazovska's 2016 Modular Kernels]
+\label{thm:epstein_viazovska}
+The Epstein zeta function $\zeta_{E_8}(s) := \sum_{x\in\Gamma_8\setminus\{0\}} \|x\|^{-2s}$ and Viazovska's radial Fourier-eigenfunction kernels~\cite{viazovska2017sphere} satisfy:
+\begin{enumerate}
+  \item \textbf{Exact Factorization, Residue, and Functional Equation:} Since $N(2m) = 240\sigma_3(m)$ and $\sum_{m\ge 1}\sigma_3(m)m^{-s} = \zeta(s)\zeta(s-3)$,
+  \begin{equation}
+    \zeta_{E_8}(s) = 240\cdot 2^{-s}\,\zeta(s)\,\zeta(s-3), \qquad
+    \xi_{E_8}(s) := \pi^{-s}\Gamma(s)\zeta_{E_8}(s) = \xi_{E_8}(4-s),
+  \end{equation}
+  with $\zeta_{E_8}(0) = 240(-\frac{1}{2})(\frac{1}{120}) = -1$ and simple-pole residue $\operatorname{Res}_{s=4}\zeta_{E_8}(s) = 15\zeta(4) = \frac{\pi^4}{6} = \frac{1}{2}\Vol(S^7) = 64\,\Delta_8$ (collapsing under $\pi\to\pi_\phi$ into $\operatorname{Res}_{s=4}^{(\phi)} = 64\,\Delta_{8,\phi} = \frac{128}{3\phi^2}\in\Q(\sqrt{5})$).
+  \item \textbf{Viazovska's $+1$ Quasimodular Kernel $\varphi_0(\tau)$ and $-1$ $\Gamma(2)$ Kernel $\psi_I(\tau)$:} The weight-$0$, depth-$2$ quasimodular form $\varphi_0(\tau) := \frac{(E_2 E_4 - E_6)^2}{\Delta} = \frac{9(D E_4)^2}{\Delta} = 518{,}400\,q + O(q^2)$ obeys the exact anomalous $S$-transformation law
+  \begin{equation}
+    \tau^2\varphi_0\!\left(-\frac{1}{\tau}\right) = \tau^2\varphi_0(\tau) + \frac{12\tau}{\pi i}\,\frac{E_4(E_2 E_4 - E_6)}{\Delta} - \frac{36}{\pi^2}\,\frac{E_4^2}{\Delta},
+  \end{equation}
+  whose last term supplies the cusp pole $-\frac{36}{\pi^2}(q^{-1}+504+\cdots)$ of the $+1$ eigenfunction $a(x)$, while the weight-$(-2)$ $\Gamma(2)$ kernel $\psi_I(\tau)$ of the $-1$ eigenfunction $b(x)$ satisfies identically
+  \begin{equation}
+    \psi_I(\tau) := 128\,\frac{\vartheta_3(\tau)^4 + \vartheta_4(\tau)^4}{\vartheta_2(\tau)^8}
+    = \frac{\bigl(\vartheta_3(\tau)^4 + \vartheta_4(\tau)^4\bigr)\vartheta_3(\tau)^8\vartheta_4(\tau)^8}{2\,\Delta(\tau)}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), $\xi_{E_8}(4-s)=\xi_{E_8}(s)$ follows from Riemann's functional equation $\pi^{-s/2}\Gamma(s/2)\zeta(s) = \pi^{-(1-s)/2}\Gamma((1-s)/2)\zeta(1-s)$ applied to both factors together with Legendre's duplication formula for $\Gamma(s)$, verified in 60-digit \texttt{mpmath} at $s = 1.3+2.7i$ and $s = 5.25$ to $\le 2.85\times 10^{-61}$, with residue error $2.49\times 10^{-60}$. For (2), substituting $E_2(-1/\tau)=\tau^2 E_2(\tau)+\frac{6\tau}{\pi i}$, $E_4(-1/\tau)=\tau^4 E_4(\tau)$, $E_6(-1/\tau)=\tau^6 E_6(\tau)$, and $\Delta(-1/\tau)=\tau^{12}\Delta(\tau)$ into $\tau^2\varphi_0(-1/\tau)$ yields the stated expansion identically, and substituting $\Delta = \frac{1}{256}(\vartheta_2\vartheta_3\vartheta_4)^8$ yields the second representation of $\psi_I(\tau)$; both are verified at $\tau=0.19+0.87i$ to $\le 1.03\times 10^{-59}$ in \path{src/e8_spectral_inflation_and_codes.py}.
+\end{proof}
+
+% ==============================================================================
+\section{Exact Algebraic \texorpdfstring{$E_8 \to H_4^\parallel \oplus H_4^\perp$}{E8 -> H4 (+) H4} Cut-and-Project, Golden Inflation \texorpdfstring{$\mathbf{T}_\Phi$}{T\_Phi}, and the Icosian Ring \texorpdfstring{$\Icos \cong \Gamma_8$}{I = Gamma8}}
 \label{sec:h4}
 
 Following Elser--Sloane~\cite{elser1987quasicrystal} and Moody--Patera~\cite{moody1993quasicrystals}, we realize the $\Q(\sqrt{5})$ folding of $E_8$ into two orthogonal copies of the non-crystallographic Coxeter group $H_4$ via both an explicit integer involution and the quaternionic icosian ring $\Icos$.
@@ -292,6 +355,26 @@ Then:
 
 \begin{proof}
 Exact integer matrix multiplication yields $S^2 = 5I_8$ and $\Tr(S)=0$, so $S$ has eigenvalues $+\sqrt{5}$ and $-\sqrt{5}$, each with multiplicity $4$; idempotence, orthogonality, completeness, and rank $4$ of $P_\parallel, P_\perp$ follow immediately. In $\Q(\sqrt{5})$, rationalizing $\frac{2\phi^2}{\phi+2} = 1 + \frac{1}{\sqrt{5}}$ and $\frac{2}{\phi+2} = 1 - \frac{1}{\sqrt{5}}$ shows that $\alpha^T P_\parallel \alpha = 1 + \frac{\alpha^T S\alpha}{2\sqrt{5}}$ takes values $R_1^2$ and $R_2^2$ iff $\alpha^T S\alpha = \pm 2$. Exact integer evaluation of $(2\alpha)^T S (2\alpha) \in \{-8,+8\}$ across all $240$ roots confirms $120$ instances of $+2$ and $120$ of $-2$ (\path{src/e8_h4_cut_and_project.py}). Constructing an orthonormal $SO(8)$ eigenbasis $Q = [B_\parallel \mid B_\perp]$ ($\|Q^T Q - I_8\|_\infty = 3.33\times 10^{-16}$) verifies all four 600-cells ($V=120, E=720, F=1200$, degree $12$, max radius error $4.44\times 10^{-16}$) and exact selection of all $120$ outer roots by $W$ (Figure~\ref{fig:h4_traj}a).
+\end{proof}
+
+\begin{theorem}[Unimodular Golden Inflation Automorphism $\mathbf{T}_\Phi$, Inter-Shell Bijection, and 4D 600-Cell Hypervolume Locks]
+\label{thm:golden_inflation}
+Let $S\in\Z^{8\times 8}$ be either the symmetric involution of Theorem~\ref{thm:h4} or the block-Hadamard Galois operator $\mathbf{S}_{E_8} = \begin{psmallmatrix}I_4 & H_s \\ H_s^T & -I_4\end{psmallmatrix}$ ($H_s H_s^T = 4I_4$, Section~1.3 of~\cite{csonka2026zenodo}), both satisfying $S^2 = 5I_8$, and define $\mathbf{T}_\Phi := \frac{1}{2}(I_8 + S) = \phi P_\parallel - \phi^{-1} P_\perp$. Then:
+\begin{enumerate}
+  \item \textbf{Unimodular $E_8$ Lattice Automorphism:} $\mathbf{T}_\Phi$ satisfies the Golden minimal polynomial $\mathbf{T}_\Phi^2 - \mathbf{T}_\Phi - I_8 = 0$, has $\det(\mathbf{T}_\Phi) = \phi^4(-\phi^{-1})^4 = +1$ and inverse $\mathbf{T}_\Phi^{-1} = \mathbf{T}_\Phi - I_8$, and preserves the entire lattice $\Gamma_8$: $\mathbf{T}_\Phi(\Gamma_8) = \Gamma_8$.
+  \item \textbf{Exact Inter-Shell Bijection:} Acting on the $240$ roots of $\Delta(E_8)$, $\mathbf{T}_\Phi$ maps the $120$ inner 600-cell roots ($\alpha^T S\alpha = -2$) \emph{bijectively} onto the $120$ outer 600-cell roots ($\alpha^T S\alpha = +2$), preserving $\|\mathbf{T}_\Phi\alpha_{\mathrm{in}}\|^2 = \frac{2(\phi+\phi^{-1})}{\sqrt{5}} = 2$, while lifting all $120$ outer roots into the norm-$4$ second shell of $\Gamma_8$ ($\|\mathbf{T}_\Phi\alpha_{\mathrm{out}}\|^2 = \frac{2(\phi^3+\phi^{-3})}{\sqrt{5}} = 4$).
+  \item \textbf{Exact 4D 600-Cell Golden-Pi Hypervolume Locks:} A regular 4D 600-cell of edge $a$ and circumradius $R=\phi a$ has 4D hypervolume $\Vol_{4\mathrm{D}} = 600\cdot\frac{1}{4}\bigl(\frac{a^3}{6\sqrt{2}}\bigr)a\sqrt{\phi^2-\frac{3}{8}} = \frac{25}{4}\phi^3 a^4$. Substituting $a_{\mathrm{out}} = R_1/\phi$ ($a_{\mathrm{out}}^4 = \frac{4}{5\phi^2}$) and $\pi_\phi^2\phi = 16$ locks both concentric 600-cell hypervolumes identically to $\kappa = 15/2$:
+  \begin{align}
+    \Vol_{4\mathrm{D}}\bigl(\mathcal{C}_{600}^{\mathrm{out}}\bigr) &= 5\phi = \frac{80}{\pi_\phi^2}, \qquad
+    \Vol_{4\mathrm{D}}\bigl(\mathcal{C}_{600}^{\mathrm{in}}\bigr) = 5\phi^{-3} = \frac{5\pi_\phi^6}{4{,}096}, \\
+    \Vol_{4\mathrm{D}}\bigl(\mathcal{C}_{600}^{\mathrm{out}}\bigr) + \Vol_{4\mathrm{D}}\bigl(\mathcal{C}_{600}^{\mathrm{in}}\bigr) &= 15\phi^{-1} = 2\kappa\phi^{-1} = \frac{15}{16}\pi_\phi^2, \\
+    \Vol_{4\mathrm{D}}\bigl(\mathcal{C}_{600}^{\mathrm{out}}\bigr)\cdot\Vol_{4\mathrm{D}}\bigl(\mathcal{C}_{600}^{\mathrm{in}}\bigr) &= \frac{25}{\phi^2} = \frac{25}{256}\pi_\phi^4.
+  \end{align}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Verified symbolically for both $S$ and $\mathbf{S}_{E_8}$ in Module~9 (\path{src/e8_spectral_inflation_and_codes.py}): exact matrix arithmetic confirms $\mathbf{T}_\Phi^2-\mathbf{T}_\Phi-I_8=0$, $\det\mathbf{T}_\Phi=1$, $\mathbf{T}_\Phi(\alpha_k)\in\Gamma_8$ for all $8$ simple roots, exact bijection $\mathbf{T}_\Phi(\mathcal{C}_{600}^{\mathrm{in}})=\mathcal{C}_{600}^{\mathrm{out}}$, and exact norm-$4$ lifting of $\mathcal{C}_{600}^{\mathrm{out}}$. Since $\phi^2-\frac{3}{8} = \frac{9+4\sqrt{5}}{8} = \frac{(2+\sqrt{5})^2}{8} = \frac{\phi^6}{8}$, $\sqrt{\phi^2-\frac{3}{8}} = \frac{\phi^3}{2\sqrt{2}}$, yielding $\Vol_{4\mathrm{D}} = \frac{25}{4}\phi^3 a^4$ and all four Golden-Pi identities identically in $\Q(\sqrt{5})$.
 \end{proof}
 
 \begin{theorem}[Binary Icosian Group $I_{120}\cong 2I$ and Exact Isometric Ring Isomorphism $\Icos\cong\Gamma_8$]
@@ -445,7 +528,7 @@ As a reproducible dynamical diagnostic (distinct from the exact Lie-theoretic pr
 \end{figure}
 
 % ==============================================================================
-\section{IVM Extraction, Discrete Graph Laplacians, \texorpdfstring{$[1,1,1]$ $A_2$}{[1,1,1] A2} Projection, and 4th-Order Brillouin Dispersion}
+\section{IVM Extraction, Gosset \& IVM Laplacians, Exact \texorpdfstring{$\Z[x]$}{Z[x]} Factorization, Kirchhoff Trees, and Brillouin CFL}
 \label{sec:laplacian}
 
 We now prove the combinatorial structure, symbolic Laplacian spectra, octahedral symmetry, 48-step isospectrality, isometric $A_2$ projection, hexeract multiplicity, Maxwell rigidity, and exact 4th-order continuum dispersion / viscous CFL stability ceiling of the 64-tetrahedron IVM (Pillars~3, 7 and Parts~I, VII of~\cite{csonka2026zenodo}).
@@ -470,6 +553,36 @@ The following structural and spectral properties hold:
 
 \begin{proof}
 Verified in \path{src/ivm_laplacian.py}: \texttt{SymPy} factors $\det(\lambda I_{13} - \Delta_{\mathrm{VE}})$ over $\Z[\lambda]$ and checks $\Delta_{\mathrm{VE}} v_{\mathrm{breath}} = 13 v_{\mathrm{breath}}$; clique enumeration confirms $E=240$ and $64$ $K_4$ cliques; exhaustive enumeration over all $48$ signed permutation matrices $M\in O_h$ verifies $P_M\Delta P_M^T=\Delta$ with zero residual. Similarity under any orthogonal $P_k$ preserves both $\det(\Delta_{64}-\lambda I)$ and $\Tr(e^{-t\Delta_{64}})$. Numerically across all $48$ steps (Figure~\ref{fig:laplacian}), max edge distortion is $4.44\times 10^{-16}$, max eigenvalue drift is $2.84\times 10^{-14}$, and max heat-kernel drift is $1.10\times 10^{-13}$. As a falsification control, severing one edge shifts the trace by $\Delta\Tr = -2$ and shifts the spectrum by $\max_n|\Delta\lambda_n| = 0.3483$ ($>10^{13}\times$ above numerical noise).
+\end{proof}
+
+\begin{theorem}[$240\times 240$ Gosset $E_8$ Laplacian, Exact {$\Z[x]$} Factorization of $\mathcal{L}_{64}$, Wave CFL Bound, and Kirchhoff Spanning Trees]
+\label{thm:gosset_kirchhoff}
+For the $56$-regular $E_8$ Gosset $4_{21}$ root graph ($|V|=240$, $|E|=6{,}720$) and the $63$-vertex $\mathrm{IVM}_{64}$ complex $\mathcal{G}_{64}$ (Section~1.3, Subsections~3.2--3.4 of~\cite{csonka2026zenodo}):
+\begin{enumerate}
+  \item \textbf{Exact $240\times 240$ Gosset Root-Graph Laplacian Spectrum:} The discrete Laplacian $\mathcal{L}_{E_8} = 56 I_{240} - A_{E_8}$ has exactly five integer eigenvalues corresponding to $W(E_8)$-invariant spherical harmonic spaces (Figure~\ref{fig:gosset_zamo}a):
+  \begin{equation}
+    \Spec(\mathcal{L}_{E_8}) = \bigl\{0^{(1)},\; 28^{(8)},\; 48^{(35)},\; 58^{(112)},\; 60^{(84)}\bigr\}, \qquad \Tr(\mathcal{L}_{E_8}) = 13{,}440.
+  \end{equation}
+  \item \textbf{Exact $\Z[x]$ Factorization of the $63\times 63$ Characteristic Polynomial $P_{64}(x)$:} The traces of $\Delta_{64}$ satisfy $\Tr(\Delta_{64}) = 480$, $\Tr(\Delta_{64}^2) = 4{,}644$, $\Tr(\Delta_{64}^3) = 50{,}496$, and its characteristic polynomial splits over $\Z[x]$ into eight irreducible factors (total degree $1+5+2+9+8+5+15+18 = 63$):
+  \begin{align}
+    P_{64}(x) &= x\,(x-9)^5\,(x^2 - 9x + 15)\,(x^3 - 28x^2 + 236x - 579)^3 \nonumber \\
+    &\quad \times (x^4 - 36x^3 + 454x^2 - 2355x + 4222)^2 \nonumber \\
+    &\quad \times (x^5 - 42x^4 + 667x^3 - 4974x^2 + 17233x - 21924) \nonumber \\
+    &\quad \times (x^5 - 35x^4 + 453x^3 - 2665x^2 + 6939x - 6217)^3 \nonumber \\
+    &\quad \times (x^6 - 41x^5 + 659x^4 - 5231x^3 + 21103x^2 - 39325x + 24368)^3,
+  \end{align}
+  fixing the exact analytic modes $\mu=9^{(5)}$ and $\mu_\pm = \frac{9\pm\sqrt{21}}{2}$, the $3$-fold Fiedler gap $\mu_1 \approx 1.1720073041$, the $2$-fold ceiling $\mu_{\max} \approx 14.5567883913$, and the discrete wave-equation Courant--Friedrichs--Lewy (CFL) stability ceiling $\omega_0 t_P \le 2/\sqrt{\mu_{\max}} \approx 0.524200235$.
+  \item \textbf{Exact Kirchhoff Matrix-Tree Spanning-Tree Counts:} By Kirchhoff's Matrix-Tree Theorem, the exact numbers of spanning trees on the $13$-node VE core and the $63$-node $\mathcal{G}_{64}$ complex are
+  \begin{align}
+    \tau(\mathrm{VE}) &= \frac{1}{13}\cdot 3^3\cdot 5^3\cdot 7^5\cdot 13 = 3^3\cdot 5^3\cdot 7^5 = 56{,}723{,}625, \\
+    \tau(\mathcal{G}_{64}) &= 2^{16}\cdot 3^{15}\cdot 5\cdot 29\cdot 193^3\cdot 1523^3\cdot 2111^2\cdot 6217^3 \approx 3.708151415\times 10^{48},
+  \end{align}
+  yielding spanning-tree entropy $S_{\mathrm{tree}}(\mathcal{G}_{64}) = \ln\tau(\mathcal{G}_{64}) \approx 111.834618\text{ nats}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Verified in Module~9 (\path{src/e8_spectral_inflation_and_codes.py}): diagonalizing $\mathcal{L}_{E_8}$ yields all five eigenvalues with max integer deviation $3.13\times 10^{-13}$ and exact multiplicities $1+8+35+112+84=240$; exact \texttt{SymPy} \texttt{DomainMatrix} computation over $\Z$ matches all $64$ coefficients of $P_{64}(x)$ identically; and exact evaluation of the $62\times 62$ principal cofactor $\det(\Delta_{64}^{(62\times 62)})$ produces the exact $49$-digit integer $3{,}708{,}151{,}415{,}149{,}374{,}868{,}633{,}107{,}667{,}023{,}736{,}962{,}492{,}026{,}388{,}480$, matching the stated prime factorization identically.
 \end{proof}
 
 \begin{figure}[H]
@@ -558,6 +671,133 @@ All identities are proved symbolically in \path{src/jitterbug_ivm_and_geometry.p
 \end{figure}
 
 % ==============================================================================
+\section{Exceptional Sublattices, Milnor 16D Tori, Green--Schwarz Cancellation, and Zamolodchikov \texorpdfstring{$E_8$}{E8} Masses}
+\label{sec:sublattices_zamo}
+
+We now prove the maximal sublattice hierarchy of $E_8$, Milnor's 16-dimensional isospectral tori~\cite{milnor1964}, the 10-dimensional Green--Schwarz quartic Casimir factorization~\cite{green1984anomaly}, and Zamolodchikov's integrable $E_8$ mass spectrum~\cite{zamolodchikov1989,coldea2010quantum} (Section~1.3, Parts~6--7 of~\cite{csonka2026zenodo}), verified in Module~10 (\texttt{src/e8\_sublattices\_\allowbreak zamolodchikov\_\allowbreak and\_moonshine.py}).
+
+\begin{theorem}[$E_n$ Cross-Section Hierarchy Inside $E_8$ and Milnor's 16D Isospectral Non-Isometric Tori]
+\label{thm:sublattices_milnor}
+The following sublattice and spectral-geometry identities hold:
+\begin{enumerate}
+  \item \textbf{Exact Orthogonal Cross-Sections Inside $\Delta(E_8)$:} Slicing $\Delta(E_8)$ by orthogonal complements of $A_k$ chains yields the exact Weyl-closed sublattice tower (with Cartan determinants from deleted-node minors of $C(E_8)$):
+  \begin{itemize}
+    \item $E_7 = \{x\in\Gamma_8 : \sum_{i=1}^8 x_i = 0\}$: $126$ roots, $\det C(E_7) = 2$;
+    \item $E_6 = \{x\in\Gamma_8 : x_6=x_7=x_8\}$: $72$ roots, $\det C(E_6) = 3$;
+    \item $D_5 = \{x\in\Gamma_8 : x_5=x_6=x_7=x_8\}$: $40$ roots, $\det C(D_5) = 4$;
+    \item $A_4 = \{x\in\Gamma_8 : x_4=x_5=x_6=x_7=x_8\}$: $20$ roots, $\det C(A_4) = 5$;
+    \item $D_4\oplus D_4 \subset \Gamma_8$: $48$ roots ($24+24$), plus $192 = 3\times 64$ triality-mixed roots ($48+192=240$).
+  \end{itemize}
+  \item \textbf{Milnor's 16D Isospectral Non-Isometric Tori~\cite{milnor1964}:} Because the modular space $M_8(\mathrm{SL}(2,\Z))$ is $1$-dimensional, the two distinct even unimodular lattices $\Gamma_8\oplus\Gamma_8$ and $D_{16}^+$ share the identical theta series
+  \begin{equation}
+    \Theta_{\Gamma_8\oplus\Gamma_8}(\tau) = \Theta_{D_{16}^+}(\tau) = E_4(\tau)^2 = E_8(\tau) = 1 + 480\sum_{n=1}^\infty \sigma_7(n)\,q^n,
+  \end{equation}
+  both possessing $480$ roots ($\binom{16}{2}\cdot 4 = 480 = 240+240$), yet are non-isometric because $\Delta(\Gamma_8\oplus\Gamma_8)$ splits into two orthogonal $240$-root components whereas $\Delta(D_{16})$ is irreducible; hence the flat tori $\R^{16}/(\Gamma_8\oplus\Gamma_8)$ and $\R^{16}/D_{16}^+$ are isospectral but not isometric.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Direct root filtering and exact minor determinants of $C(E_8)$ in Module~10 verify all five sublattice root counts and determinants $(2,3,4,5)$; exact polynomial multiplication verifies $E_4(\tau)^2 = E_8(\tau)$ identically through $q^{25}$.
+\end{proof}
+
+\begin{theorem}[Green--Schwarz Quartic Casimir Factorization and Zamolodchikov's Exact 8-Particle $E_8$ Spectrum]
+\label{thm:gs_zamolodchikov}
+The $E_8$ root system and Cartan matrix obey:
+\begin{enumerate}
+  \item \textbf{Exact 8-Variable Green--Schwarz Quartic Trace Identity~\cite{green1984anomaly}:} For any Cartan element $H = (h_1,\dots,h_8)\in\mathfrak{h}\subset\mathfrak{e}_8$, the adjoint trace $\Tr_{\mathbf{248}}(H^k) = \sum_{\alpha\in\Delta(E_8)}\langle\alpha,H\rangle^k$ obeys the exact polynomial identities in $\Q[h_1,\dots,h_8]$:
+  \begin{equation}
+    \Tr_{\mathbf{248}}(H^2) = 60\,\|H\|^2, \qquad
+    \Tr_{\mathbf{248}}(H^4) = 36\,\|H\|^4 = \frac{1}{100}\bigl(\Tr_{\mathbf{248}}(H^2)\bigr)^2,
+  \end{equation}
+  proving directly from the $240$ roots that $\mathfrak{e}_8$ possesses no independent degree-$4$ Casimir invariant, enabling $I_{12} = X_4\wedge X_8$ anomaly factorization for $E_8\times E_8$ ($\dim = 496$).
+  \item \textbf{Zamolodchikov's $E_8$ Mass Ratios and Exact Coincidence with the 8 Coxeter-Plane Rings~\cite{zamolodchikov1989}:} The $E_8$ Dynkin adjacency matrix $A_{\mathrm{Dynkin}} = 2I_8 - C(E_8)$ has Perron--Frobenius eigenvalue $\lambda_{\mathrm{PF}} = 2\cos(\pi/30)$, and its normalized positive Perron--Frobenius eigenvector coincides identically with both Zamolodchikov's eight integrable Ising-$E_8$ quasiparticle mass ratios $m_k/m_1$ and the normalized radii $R_k/R_1$ of the $8$ concentric $E_8$ Coxeter-plane $30$-gons (Theorem~\ref{thm:e8}, Figure~\ref{fig:gosset_zamo}b):
+  \begin{align}
+    m_1 &= 1, & m_2 &= 2\cos\!\left(\frac{\pi}{5}\right) = \phi, & m_3 &= 2\cos\!\left(\frac{\pi}{30}\right), & m_4 &= 2\phi\cos\!\left(\frac{7\pi}{30}\right), \\
+    m_5 &= 2\phi\cos\!\left(\frac{2\pi}{15}\right), & m_6 &= 2\phi\cos\!\left(\frac{\pi}{30}\right), & m_7 &= 4\phi^2\cos\!\left(\frac{7\pi}{30}\right), & m_8 &= 4\phi^2\cos\!\left(\frac{2\pi}{15}\right).
+  \end{align}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Verified in Module~10 (\texttt{src/e8\_sublattices\_\allowbreak zamolodchikov\_\allowbreak and\_moonshine.py}): exact multivariate polynomial summation over the $120$ positive-root pairs in $\Q[h_1,\dots,h_8]$ confirms $\Tr_{\mathbf{248}}(H^2)-60\|H\|^2 = 0$, $\Tr_{\mathbf{248}}(H^4)-36\|H\|^4 = 0$, and $100\Tr_{\mathbf{248}}(H^4) - \Tr_{\mathbf{248}}(H^2)^2 = 0$ identically; symmetric eigendecomposition of $2I_8-C(E_8)$ matches $\lambda_{\mathrm{PF}} = 2\cos(\pi/30)$ to $4.44\times 10^{-16}$, matches all $8$ closed-form mass ratios to $6.22\times 10^{-15}$, and matches the $8$ concentric $E_8$ Coxeter-plane ring radius ratios to $1.78\times 10^{-15}$.
+\end{proof}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../results/fig7_gosset_and_zamolodchikov.png}
+  \caption{(a) Exact $5$-level integer spectrum $\{0^1, 28^8, 48^{35}, 58^{112}, 60^{84}\}$ of the $240\times 240$ Gosset $4_{21}$ $E_8$ root-graph Laplacian $\mathcal{L}_{E_8} = 56I - A_{E_8}$ (Theorem~\ref{thm:gosset_kirchhoff}). (b) Exact coincidence ($\le 1.78\times 10^{-15}$) between Zamolodchikov's $8$ $E_8$ Perron--Frobenius mass ratios $m_k/m_1$ (with $m_2/m_1 = \phi$ observed in $\mathrm{CoNb}_2\mathrm{O}_6$~\cite{coldea2010quantum}) and the $8$ concentric $E_8$ Coxeter-plane ring radii $R_k/R_1$ (Theorem~\ref{thm:gs_zamolodchikov}).}
+  \label{fig:gosset_zamo}
+\end{figure}
+
+% ==============================================================================
+\section{Explicit 24D Turyn Leech Lattice \texorpdfstring{$\Lambda_{24}$}{Lambda24} from \texorpdfstring{$E_8^{\oplus 3}$}{E8(+)3}, Heegner 163, and Mock Theta \texorpdfstring{$f(q)$}{f(q)}}
+\label{sec:leech_heegner}
+
+We next construct the 24-dimensional Leech lattice $\Lambda_{24}$ explicitly from three copies of $\Gamma_8$ using our octonionic Fano algebra, and prove the classical Heegner and Ramanujan analytic identities from Parts~I and~VII of~\cite{csonka2026zenodo}, verified in Module~10 (\texttt{src/e8\_sublattices\_\allowbreak zamolodchikov\_\allowbreak and\_moonshine.py}).
+
+\begin{theorem}[$E_8/2E_8$ Cosets and Explicit 24D Turyn Construction of the Leech Lattice $\Lambda_{24}$]
+\label{thm:turyn_leech}
+The following 8- and 24-dimensional lattice theorems hold:
+\begin{enumerate}
+  \item \textbf{Exact $E_8/2E_8 \cong \mathbb{F}_2^8$ Orbit Partition:} The $2^8 = 256$ cosets of $\Gamma_8/2\Gamma_8$ decompose disjointly into $1$ zero coset, $120$ norm-$2$ cosets (represented by antipodal root pairs $\{\pm\alpha\}$, $120\times 2 = 240$), and $135$ norm-$4$ cosets (represented by $16$-vertex cross-polytopes, $135\times 16 = 2{,}160$).
+  \item \textbf{Octonionic Fano Norm-Doubling Operator:} Let $L_u = \sum_{a=1}^7 L_a \in \Z^{8\times 8}$ be the octonionic left-multiplication matrix of $u = e_1+\dots+e_7$ from the Fano lines $\mathcal{F}_7$ (Theorem~\ref{thm:clifford}), so $L_u^T = -L_u$ and $L_u^2 = -7I_8$. Then $T := \frac{1}{2}(-I_8 + L_u)$ satisfies
+  \begin{equation}
+    T^2 + T + 2I_8 = 0, \qquad T^T T = 2I_8, \qquad T(\Gamma_8)\subset \Gamma_8 \quad ([\Gamma_8 : T\Gamma_8] = 16),
+  \end{equation}
+  with conjugate $\bar{T} = -I_8 - T$ obeying $T\bar{T} = \bar{T}T = 2I_8$ and $T\Gamma_8 \cap \bar{T}\Gamma_8 = 2\Gamma_8$.
+  \item \textbf{Explicit $24\times 24$ Unimodular Rootless Leech Lattice $\Lambda_{24}$~\cite{conway1969,conway1999sphere}:} The Turyn lattice
+  \begin{equation}
+    \Lambda_{24} := \frac{1}{\sqrt{2}}\left\{(x,y,z)\in\Gamma_8^{\oplus 3} \;\middle|\; x\equiv y\equiv z\pmod{T\Gamma_8},\;\; x+y+z\equiv 0\pmod{\bar{T}\Gamma_8}\right\}
+  \end{equation}
+  admits an explicit $24\times 24$ Hermite Normal Form $\Z$-basis whose exact Gram matrix $G_{\Lambda_{24}}$ has all entries integer, all diagonal entries even with minimum $4$, all $24$ leading principal minors strictly positive, and $\det G_{\Lambda_{24}} = 1$. Moreover, $\Lambda_{24}$ contains \emph{no} norm-$2$ vectors (roots), uniquely identifying $\Lambda_{24}$ as the Leech lattice, with theta series
+  \begin{equation}
+    \Theta_{\Lambda_{24}}(\tau) = E_4(\tau)^3 - 720\,\Delta(\tau) = 1 + 0\,q + 196{,}560\,q^2 + 16{,}773{,}120\,q^3 + \cdots,
+  \end{equation}
+  whose $196{,}560$ kissing vectors decompose by Turyn norm-type as $720 + 11{,}520 + 184{,}320 = 196{,}560$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In Module~10 (\texttt{src/e8\_sublattices\_\allowbreak zamolodchikov\_\allowbreak and\_moonshine.py}), reducing all $240$ roots and $2{,}160$ norm-$4$ vectors modulo $2$ in the simple-root $\Z$-basis proves the exact disjoint $1+120+135=256$ coset partition. Writing $T$ and $\bar{T}$ in the integer $E_8$ basis verifies $T^2+T+2I_8=0$, $T^T G_{E_8} T = 2G_{E_8}$, and $T(\Gamma_8)\subset\Gamma_8$. Parameterizing Turyn triples via $x=\bar{T}b + Tp$, $y=\bar{T}b + Tq$, $z=\bar{T}b + T(\bar{T}t - p - q)$ yields $32$ integer generators in $\Z^{24}$ whose exact Hermite Normal Form gives a $24\times 24$ $\Z$-basis with exact even integer Gram matrix $G_{\Lambda_{24}}$, Sylvester positive-definite, $\min_i (G_{\Lambda_{24}})_{ii}=4$, and $\det G_{\Lambda_{24}} = 1$. To prove $\Lambda_{24}$ has zero roots, any vector $\frac{1}{\sqrt{2}}(x,y,z)\in\Lambda_{24}$ of squared norm $2$ requires $\|x\|^2+\|y\|^2+\|z\|^2 = 4$ in $\Gamma_8^{\oplus 3}$, forcing either norm-type $(4,0,0)$ or $(2,2,0)$ (up to permutation): in $(4,0,0)$, $x\in T\Gamma_8\cap\bar{T}\Gamma_8 = 2\Gamma_8$, whose minimal non-zero squared norm is $8>4$; in $(2,2,0)$, $x,y\in T\Gamma_8$, whose minimal non-zero squared norm is $4>2$. Both cases are impossible, proving $\min_{v\neq 0}\|v\|^2 = 4$ rigorously.
+\end{proof}
+
+\begin{theorem}[Heegner $163$, Ramanujan's 1914 $1/\pi$ Series, Nested Radical, Taxicab $1729$, and 3rd-Order Mock Theta $f(q)$]
+\label{thm:heegner_mock}
+The following classical identities from Parts~I and~VII of~\cite{csonka2026zenodo} hold to arbitrary precision:
+\begin{enumerate}
+  \item \textbf{Heegner Class-Number-1 Almost-Integer ($d=-163$):} At $\tau_{163} = \frac{1+i\sqrt{163}}{2}$ ($q = -e^{-\pi\sqrt{163}}$), $j(\tau_{163}) = -640{,}320^3$ identically (verified to relative error $\le 10^{-55}$), forcing
+  \begin{equation}
+    e^{\pi\sqrt{163}} = 640{,}320^3 + 744 - 196{,}884\,e^{-\pi\sqrt{163}} + O(e^{-2\pi\sqrt{163}}), \qquad \text{defect } \approx 7.499274\times 10^{-13}.
+  \end{equation}
+  \item \textbf{Ramanujan's 1914 Modular $1/\pi$ Series and Nested Radical:} The series
+  \begin{equation}
+    \frac{1}{\pi} = \frac{2\sqrt{2}}{9801}\sum_{k=0}^\infty \frac{(4k)!\,(1103 + 26390k)}{(k!)^4\,396^{4k}}
+  \end{equation}
+  converges at $\approx 8$ decimal digits per term, matching $1/\pi$ to $4.6\times 10^{-65}$ in just $8$ terms (Figure~\ref{fig:ram_mock}a), while $x+1 = \sqrt{1+x(x+2)}$ iterated from $x=2$ proves $\sqrt{1+2\sqrt{1+3\sqrt{1+4\sqrt{\cdots}}}} = 3$ (error $2.73\times 10^{-53}$ at depth $180$).
+  \item \textbf{Hardy--Ramanujan Taxicab $1729$ and 3rd-Order Mock Theta Function $f(q)$:} Exhaustive search confirms $1729 = 1^3+12^3 = 9^3+10^3 = 7\times 13\times 19$ is the smallest positive integer expressible as a sum of two positive cubes in two distinct ways. For Ramanujan's 3rd-order mock theta function $f(q) := \sum_{n=0}^\infty \frac{q^{n^2}}{\prod_{k=1}^n (1+q^k)^2}$, $f(q)$ increases monotonically on $[0,1)$ with exact boundary limit
+  \begin{equation}
+    \lim_{q\to 1^-} f(q) = \sum_{n=0}^\infty \frac{1}{4^n} = \frac{4}{3},
+  \end{equation}
+  whereas along the negative axis $q\to -1^+$ it exhibits rapid modular boundary growth ($f(-0.9) \approx -265.740164$; Figure~\ref{fig:ram_mock}b).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Verified to 65-digit precision in \texttt{src/e8\_sublattices\_\allowbreak zamolodchikov\_\allowbreak and\_moonshine.py}: $j(\tau_{163}) = -640{,}320^3$ holds to relative error $<10^{-55}$ and the $e^{\pi\sqrt{163}}$ defect matches $196{,}884\,e^{-\pi\sqrt{163}}$ to $4.16\times 10^{-16}$; $8$ terms of Ramanujan's $1/\pi$ series reach $4.6\times 10^{-65}$; iterating $x+1=\sqrt{1+x(x+2)}$ from $x=2$ matches $3$ to $2.73\times 10^{-53}$; and exhaustive search over $1\le a\le b\le 14$ confirms $1729$ is uniquely minimal. For the 3rd-order mock theta function on $q\in[0,1)$, every factor satisfies $1+q^k \ge 1+q^n \ge 2 q^{n/2}$ ($1\le k\le n$) by AM--GM, hence
+\[
+  0 \le \frac{q^{n^2}}{\prod_{k=1}^n(1+q^k)^2} \le \left(\frac{q^{n/2}}{1+q^n}\right)^{2n} \le \left(\frac{1}{2}\right)^{2n} = 4^{-n}.
+\]
+Hence, by the Weierstrass $M$-test with $M_n = 4^{-n}$, term-by-term passage to the limit yields $\lim_{q\to 1^-} f(q) = \sum_{n=0}^\infty 4^{-n} = \frac{4}{3}$ rigorously.
+\end{proof}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../results/fig8_epstein_heegner_and_mock_theta.png}
+  \caption{(a) Exponential convergence of Ramanujan's 1914 modular $1/\pi$ series (~8 decimal digits per term, reaching $4.6\times 10^{-65}$ in $N=8$ terms). (b) Behavior of Ramanujan's 3rd-order mock theta function $f(q)$ on $(-1,1)$, confirming exact AM--GM dominated convergence $f(q)\uparrow \frac{4}{3}$ as $q\to 1^-$ versus boundary divergence as $q\to -1^+$ (Theorem~\ref{thm:heegner_mock}).}
+  \label{fig:ram_mock}
+\end{figure}
+
+% ==============================================================================
 \section{Rodrigues Inversion, Golden-Pi Closure, Twistor/MERA Geometry, and \texorpdfstring{$E_8$}{E8} CVP}
 \label{sec:rodrigues_cvp}
 
@@ -634,55 +874,49 @@ Equating the $m^3$ and $m$ coefficients of $P(m; c_\perp, a)$ to zero yields the
 
 \subsection*{Master Computational Audit Table and Reproducibility}
 
-All sixteen theorems and six figures in this paper are reproduced deterministically by running \texttt{python3 verify\_all.py {-}{-}figures} and \texttt{python3 -m unittest discover -s tests -v} in the archived repository \url{https://github.com/e8latticesingularity/E8-IVM-7.5-Verification} (continuous integration verified on Linux/Python~3.12, 8/8 unit test suites passing in $<4\text{ s}$ with SHA-256 manifest verification). Table~\ref{tab:audit} summarizes the exact measured residuals from \path{results/verification_report.json}.
+All twenty-four theorems and eight figures in this paper are reproduced deterministically by running \texttt{python3 verify\_all.py {-}{-}figures} and \texttt{python3 -m unittest discover -s tests -v} in the archived repository \url{https://github.com/e8latticesingularity/E8-IVM-7.5-Verification} (continuous integration verified on Linux/Python~3.12, 10/10 unit test suites passing in $<5\text{ s}$ with SHA-256 manifest verification). Table~\ref{tab:audit} summarizes the exact measured residuals from \path{results/verification_report.json}.
 
 \begin{table}[H]
 \centering
-\caption{Master symbolic and numerical audit across all eight verification modules (16 formal theorems).}
+\caption{Master symbolic and numerical audit across all ten verification modules (24 formal theorems).}
 \label{tab:audit}
 \scriptsize
-\setlength{\tabcolsep}{4.5pt}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.45cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{4.35cm}@{}}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.96}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.25cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{4.25cm}@{}}
 \toprule
 \textbf{Theorem / Module} & \textbf{Key Mathematical Invariant Verified} & \textbf{Measured Value / Residual} \\
 \midrule
-Thm.~\ref{thm:e8} (Mod.~1) & $E_8$: $\det C=1$, $\|w^{30}-I_8\|_\infty$, $8\times 30$ rings; $N(4)=2160$, $\eta(T)=e^{2i\pi/24}$ & Exact $1$, $0.0$, $8\times 30$; err $1.11\times 10^{-16}$ \\
-\addlinespace[1.5pt]
+Thm.~\ref{thm:e8} (Mod.~1) & $E_8$: $\det C=1$, $\|w^{30}-I_8\|_\infty$, $8\times 30$ rings; $N(4)=2160$, $\eta(T)=e^{2i\pi/24}$ & Exact $1$, $0.0$; err $1.11\times 10^{-16}$ \\
 Thm.~\ref{thm:sduality} (Mod.~5) & $S$-duality at $\tau_\phi = i\ln\phi/(2\pi)$: $E_2, E_4, \eta, \mathrm{ch}_{V_{\Gamma_8}}$ ($400$ terms, 50 dps) & Rel.\ err $\le 2.54\times 10^{-50}$ \\
-\addlinespace[1.5pt]
 Thm.~\ref{thm:goldenpi} (Mod.~5) & Kepler $\pi_\phi=4/\sqrt{\phi}$: $\Delta_{8,\phi}=(3-\sqrt{5})/3$, $240\Delta_{8,\phi}\phi^2=160$ & Exact in $\Q(\sqrt{5})$ (\texttt{SymPy}) \\
-\addlinespace[1.5pt]
-Thm.~\ref{thm:voa} (Mod.~7) & $\mathrm{ch}_{V_{\Gamma_8}}^3=j(\tau)$ ($q^{25}$), $\mathrm{ch}(i)=12$, $j(i)=1728$, $E_2$ cancellation in $U(\beta)$ & Exact $q^{25}$; 60-dps err $\le 5.26\times 10^{-57}$ \\
-\addlinespace[1.5pt]
-Thm.~\ref{thm:ramanujan} (Mod.~7) & Ramanujan ODEs, $\tau_0=i$ perturbation ($j$ err $8.3\times 10^{-11}$), $R(e^{-2\pi})=\sqrt{\phi+2}-\phi$, $E_4^3-E_{12}$, mod $5,7,11,691$ & Exact $q^{25}$ / $n\le 350$; $R$ err $3.89\times 10^{-62}$ \\
-\addlinespace[1.5pt]
-Thm.~\ref{thm:h4} (Mod.~2) & $E_8\to H_4\oplus H_4$: $S^2=5I_8$, $\alpha^T S\alpha\in\{\pm 2\}$, four 600-cells, $W=120$ & Exact, $\|Q^TQ-I\|_\infty=3.33\times 10^{-16}$ \\
-\addlinespace[1.5pt]
+Thm.~\ref{thm:voa} (Mod.~7) & $\mathrm{ch}_{V_{\Gamma_8}}^3=j(\tau)$ ($q^{25}$), $\mathrm{ch}(i)=12$, $j(i)=1728$, $E_2$ cancellation in $U(\beta)$ & Exact $q^{25}$; 60-dps $\le 5.26\times 10^{-57}$ \\
+Thm.~\ref{thm:ramanujan} (Mod.~7) & Ramanujan ODEs, $\tau_0=i$ shift ($j$ err $8.3\times 10^{-11}$), $R(e^{-2\pi})=\sqrt{\phi+2}-\phi$, $E_4^3-E_{12}$, mod $5,7,11,691$ & Exact $q^{25}$/$n\le 350$; $R$ err $3.89\times 10^{-62}$ \\
+Thm.~\ref{thm:hamming_jacobi} (Mod.~9) & Hamming $[8,4,4]$ self-dual, MacWilliams, Construction~A $\det G_A=1$, Jacobi $\vartheta_k$ triple $\Theta_{\Gamma_8}$ & Exact; 60-dps $\le 4.64\times 10^{-60}$ \\
+Thm.~\ref{thm:epstein_viazovska} (Mod.~9) & $\xi_{E_8}(s)=\xi_{E_8}(4-s)$, $\operatorname{Res}_{s=4}=\frac{\pi^4}{6}$, Viazovska $\varphi_0$ $S$-transform \& $\psi_I$ & 60-dps err $\le 1.03\times 10^{-59}$ \\
+Thm.~\ref{thm:h4} (Mod.~2) & $E_8\to H_4\oplus H_4$: $S^2=5I_8$, $\alpha^T S\alpha\in\{\pm 2\}$, four 600-cells, $W=120$ & Exact; $\|Q^TQ-I\|_\infty=3.33\times 10^{-16}$ \\
+Thm.~\ref{thm:golden_inflation} (Mod.~9) & $\mathbf{T}_\Phi^2=\mathbf{T}_\Phi+I_8$, $\det=1$, $\mathbf{T}_\Phi(\mathcal{C}_{600}^{\mathrm{in}})=\mathcal{C}_{600}^{\mathrm{out}}$, 4D hypervolumes $5\phi, 5\phi^{-3}$ & Exact symbolic in $\Q(\sqrt{5})$ \\
 Thm.~\ref{thm:icosian} (Mod.~6) & Binary icosians $I_{120}\cong 2I$ closed, HNF $\Z$-basis $\det G_{\Icos}=1$, $240$ roots $=I_{120}\cup\phi^{-1}I_{120}$ & Closure $1.11\times 10^{-16}$, exact $\det=1$ \\
-\addlinespace[1.5pt]
 Thm.~\ref{thm:clifford} (Mod.~5) & Integer $Cl_{8,0}$, $\Gamma_9=\diag(I_8,-I_8)$, $T^3=I_8$, $T(\Delta(E_8))=\Delta(E_8)$, $128=64_+\oplus 64_-$ & Exact integer ($0$ residual) \\
-\addlinespace[1.5pt]
 Thm.~\ref{thm:fano_g2} (Mod.~6) & 21-var $G_2$ associator norm law, $\sum\|[\cdot]\|^2=112$, $|\det M_{\mathcal{F}}|=24$, $|\Aut|=168$, $[e_5,e_6,e_7]=2e_4$ & Exact symbolic ($0$ residual) \\
-\addlinespace[1.5pt]
 Thm.~\ref{thm:75} (Mod.~3) & $48$ $F_4$ roots, $h_{1/2}^{24}=I_4$ ($15^\circ$), $\mathrm{Spin}(2)$ $\tilde{h}_{1/2}=e^{i(\pi/24)\sigma_3}$ ($7.5^\circ$, ord $48$), $\kappa=15/2$ & Err $5.02\times 10^{-15}$; exact (\texttt{SymPy}) \\
-\addlinespace[1.5pt]
 Thm.~\ref{thm:laplacian} (Mod.~4) & VE charpoly, $\mathrm{IVM}_{64}$ ($V=63, E=240, K_4=64$), $O_h$ ($48$), 48-step $7.5^\circ$ isospectrality vs.\ 1-bond control & Exact $\Z[\lambda]$; drift $2.84\times 10^{-14}$ vs.\ $0.3483$ \\
-\addlinespace[1.5pt]
+Thm.~\ref{thm:gosset_kirchhoff} (Mod.~9) & $240\times 240$ Gosset $\Spec=\{0^1,28^8,48^{35},58^{112},60^{84}\}$, $\Z[x]$ 8-factor $P_{64}(x)$, Kirchhoff $\tau(\mathrm{VE}), \tau(\mathcal{G}_{64})$ & Exact $\Z[x]$ \& 49-digit prime factorization \\
 Thm.~\ref{thm:ivm_proj_cfl} (Mod.~8) & $[1,1,1]$ $63\to 49$ $A_2$ sites, $Q_6\to\Z^3$ ($64$), Maxwell $+57$, 4th-order $\ell^2/48$ dispersion, $\lambda_{\max}=8/\ell^2$ & Exact symbolic ($1.5\times$ CFL gain) \\
-\addlinespace[1.5pt]
 Thm.~\ref{thm:jitterbug} (Mod.~8) & Rigid 3D Jitterbug $V_{\mathrm{syn}}(\theta)$, peak $7.219^\circ$, icosahedral lock $V=5\sqrt{2}\phi^2$ ($30$ edges $=s$) & Exact symbolic; hull err $1.07\times 10^{-14}$ \\
-\addlinespace[1.5pt]
+Thm.~\ref{thm:sublattices_milnor} (Mod.~10) & $E_7(126), E_6(72), D_5(40), A_4(20), D_4^2(48)$; Milnor 16D $\Theta_{E_8^2}=\Theta_{D_{16}^+}=E_4^2=E_8$ & Exact counts/dets \& $q^{25}$ \\
+Thm.~\ref{thm:gs_zamolodchikov} (Mod.~10) & 8-var Green--Schwarz $100\Tr_{\mathbf{248}}(H^4)=\Tr_{\mathbf{248}}(H^2)^2$; Zamolodchikov 8 masses $=$ Coxeter rings & Exact 8-var; ring err $1.78\times 10^{-15}$ \\
+Thm.~\ref{thm:turyn_leech} (Mod.~10) & $E_8/2E_8$ ($1+120+135$), octonionic $T^2+T+2I=0$, $24\times 24$ Turyn $\Lambda_{24}$ ($\det=1$, min norm $4$, $196{,}560$) & Exact HNF $\det=1$ \& zero roots \\
+Thm.~\ref{thm:heegner_mock} (Mod.~10) & Heegner $j(\tau_{163})=-640320^3$, Ramanujan $1/\pi$ (8 terms), nested radical $3$, Taxicab $1729$, mock $f(1^-)=4/3$ & $1/\pi$ err $4.6\times 10^{-65}$; exact AM--GM \\
 Thm.~\ref{thm:rodrigues_closure} (Mod.~8) & $(I_3-S)^{-1}$ Rodrigues inversion, $\det\Xi_{\mathrm{crit}}=\phi^{-1}$, $\Tr\Xi_{\mathrm{crit}}=\sqrt{5}$, 5 Master Golden-Pi closures & Exact symbolic in $\Q(\sqrt{5})$ \\
-\addlinespace[1.5pt]
 Thm.~\ref{thm:twistor_cvp} (Mod.~8) & Pl\"ucker Klein quadric, Fibonacci MERA ($\Delta S=0$), Conway--Sloane $E_8$ CVP ($0/1000$ err, $R_{\mathrm{cov}}=1$), $\sigma(E_8)=8$ & Exact; Binet err $1.30\times 10^{-18}$ \\
-\addlinespace[1.5pt]
 Thm.~\ref{thm:brst} (Mod.~5) & $Q_{\mathrm{BRST}}^2=0\iff(c_\perp,a)=(24,1)$, $C(D_3)=C(A_3)$, $\Vol(O_1)=4\Vol(T_1)$ & Unique exact (\texttt{SymPy}) \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 % ==============================================================================
-\begin{thebibliography}{15}
+\begin{thebibliography}{21}
 
 \bibitem{csonka2026zenodo}
 Dr.~Csonka Gy\"orgy Zbigniew,
@@ -758,6 +992,36 @@ Cambridge University Press (1986).
 V.~A.~Rokhlin,
 New results in the theory of four-dimensional manifolds,
 \emph{Dokl. Akad. Nauk SSSR} \textbf{84} (1952), 221--224.
+
+\bibitem{macwilliams1977theory}
+F.~J.~MacWilliams and N.~J.~A.~Sloane,
+\emph{The Theory of Error-Correcting Codes},
+North-Holland, Amsterdam (1977).
+
+\bibitem{milnor1964}
+J.~Milnor,
+Eigenvalues of the Laplace operator on certain manifolds,
+\emph{Proc. Natl. Acad. Sci. USA} \textbf{51} (1964), 542.
+
+\bibitem{green1984anomaly}
+M.~B.~Green and J.~H.~Schwarz,
+Anomaly cancellations in supersymmetric $D=10$ gauge theory and superstring theory,
+\emph{Phys. Lett. B} \textbf{149} (1984), 117--122.
+
+\bibitem{zamolodchikov1989}
+A.~B.~Zamolodchikov,
+Integrals of motion and $S$-matrix of the (scaled) $T=T_c$ Ising model with magnetic field,
+\emph{Int. J. Mod. Phys. A} \textbf{4} (1989), 4235--4248.
+
+\bibitem{coldea2010quantum}
+R.~Coldea, D.~A.~Tennant, E.~M.~Wheeler, E.~Wawrzynska, D.~Prabhakaran, M.~Telling, K.~Habicht, P.~Smeibidl, and K.~Kiefer,
+Quantum criticality in an Ising chain: experimental evidence for emergent $E_8$ symmetry,
+\emph{Science} \textbf{327} (2010), 177--180.
+
+\bibitem{conway1969}
+J.~H.~Conway,
+A characterisation of Leech's lattice,
+\emph{Invent. Math.} \textbf{7} (1969), 137--142.
 
 \end{thebibliography}
 

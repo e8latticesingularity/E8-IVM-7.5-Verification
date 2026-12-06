@@ -613,8 +613,207 @@ def generate_fig6_voa_and_brillouin(out_dir: Path) -> Path:
     return out_path
 
 
+def generate_fig7_gosset_and_zamolodchikov(out_dir: Path) -> Path:
+    """Figure 7: 240x240 Gosset E8 root-graph Laplacian spectrum & Zamolodchikov 8-particle masses vs Coxeter rings."""
+    roots = generate_e8_roots()
+    simple_np = np.array(e8_simple_roots_exact().tolist(), dtype=np.float64)
+
+    # Panel A data: 240x240 Gosset 4_21 root-graph Laplacian exact 5-level spectrum
+    G_e8 = roots @ roots.T
+    A_e8 = (np.abs(G_e8 - 1.0) < 1e-9).astype(np.float64)
+    ev_e8 = np.round(np.linalg.eigvalsh(56.0 * np.eye(240) - A_e8)).astype(int)
+    vals_e8 = [0, 28, 48, 58, 60]
+    mults_e8 = [int(np.sum(ev_e8 == v)) for v in vals_e8]
+    irrep_lbls = [r"$\mathbf{1}$", r"$\mathbf{8}$", r"$\mathbf{35}$", r"$\mathbf{112}$", r"$\mathbf{84}$"]
+
+    # Panel B data: Zamolodchikov 8 masses vs 8 concentric E8 Coxeter-plane ring radii
+    c5 = math.cos(math.pi / 5.0)
+    zamo = np.array(
+        [
+            1.0,
+            2.0 * c5,
+            2.0 * math.cos(math.pi / 30.0),
+            4.0 * c5 * math.cos(7.0 * math.pi / 30.0),
+            4.0 * c5 * math.cos(2.0 * math.pi / 15.0),
+            4.0 * c5 * math.cos(math.pi / 30.0),
+            8.0 * (c5 ** 2) * math.cos(7.0 * math.pi / 30.0),
+            8.0 * (c5 ** 2) * math.cos(2.0 * math.pi / 15.0),
+        ],
+        dtype=np.float64,
+    )
+    w = np.eye(8)
+    for sr in simple_np:
+        w = (np.eye(8) - np.outer(sr, sr)) @ w
+    ev_w, ec_w = np.linalg.eig(w)
+    cox_ratios = None
+    for idx, ev in enumerate(ev_w):
+        if abs(np.angle(ev, deg=True) - 12.0) < 1e-6:
+            vv = ec_w[:, idx]
+            u1 = np.real(vv) / np.linalg.norm(np.real(vv))
+            u2 = np.imag(vv) / np.linalg.norm(np.imag(vv))
+            all_r = np.sort(np.linalg.norm(roots @ np.column_stack([u1, u2]), axis=1))
+            ring_means = np.array([float(np.mean(all_r[30 * k : 30 * (k + 1)])) for k in range(8)])
+            cox_ratios = ring_means / ring_means[0]
+            break
+    assert cox_ratios is not None
+
+    fig, axes = plt.subplots(1, 2, figsize=(11.6, 4.8), dpi=300)
+
+    # Panel A: Gosset 4_21 5-level spectrum (categorical spacing so 58 and 60 never overlap)
+    ax = axes[0]
+    x_pos = np.arange(len(vals_e8))
+    deg_lbls = ["deg 0\n(vacuum)", "deg 1\n(linear)", "deg 2\n(quad)", "deg 3\n(cubic)", "deg 4\n(quartic)"]
+    bars = ax.bar(x_pos, mults_e8, width=0.58, color=["#2ca02c", "#1f77b4", "#ff7f0e", "#d62728", "#9467bd"], edgecolor="k", lw=0.7)
+    for bar, m, dlbl in zip(bars, mults_e8, deg_lbls):
+        ax.text(
+            bar.get_x() + bar.get_width() / 2.0,
+            m + 2.5,
+            f"{m}\n{dlbl}",
+            ha="center",
+            va="bottom",
+            fontsize=8.0,
+            fontweight="bold",
+        )
+    ax.set_xlim(-0.6, 4.6)
+    ax.set_ylim(0, 140)
+    ax.set_xticks(x_pos)
+    ax.set_xticklabels([rf"$\lambda={v}$" for v in vals_e8])
+    ax.set_title(r"(a) $240\times 240$ Gosset $4_{21}$ Laplacian $\mathcal{L}_{E_8} = 56I - A_{E_8}$")
+    ax.set_xlabel(r"Exact Integer Eigenvalue $\lambda \in \{0, 28, 48, 58, 60\}$")
+    ax.set_ylabel("Eigenspace Multiplicity (Sum $= 240$)")
+    ax.text(
+        0.15,
+        104.0,
+        r"$\mathrm{Tr}(\mathcal{L}_{E_8}) = 240 \times 56 = 13{,}440$" + "\n" + r"$1 + 8 + 35 + 112 + 84 = 240$",
+        fontsize=8.4,
+        bbox=dict(boxstyle="round,pad=0.3", fc="white", ec="#64748b", alpha=0.95),
+    )
+
+    # Panel B: Zamolodchikov 8 masses vs 8 Coxeter-plane rings
+    ax2 = axes[1]
+    idx_m = np.arange(1, 9)
+    ax2.bar(idx_m - 0.16, zamo, width=0.32, color="#1f77b4", edgecolor="k", lw=0.5, label=r"Zamolodchikov PF Masses $m_k / m_1$")
+    ax2.bar(idx_m + 0.16, cox_ratios, width=0.32, color="#ff7f0e", edgecolor="k", lw=0.5, alpha=0.88, label=r"$E_8$ Coxeter Ring Radii $R_k / R_1$")
+    ax2.annotate(
+        r"$m_2/m_1 = \phi \approx 1.6180$" + "\n" + r"(measured in $\mathrm{CoNb}_2\mathrm{O}_6$)",
+        xy=(2.0, zamo[1]),
+        xytext=(1.05, 3.25),
+        fontsize=8.1,
+        bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="#d62728", alpha=0.95),
+        arrowprops=dict(arrowstyle="->", color="#d62728", lw=1.1),
+    )
+    ax2.text(
+        4.15,
+        4.35,
+        f"Max $|m_k/m_1 - R_k/R_1|$\n$= {float(np.max(np.abs(zamo - cox_ratios))):.2e}$",
+        fontsize=8.1,
+        bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="#1f77b4", alpha=0.95),
+    )
+    ax2.set_xticks(idx_m)
+    ax2.set_xticklabels([rf"$A_{k}$" for k in idx_m])
+    ax2.set_ylim(0, 5.55)
+    ax2.set_title(r"(b) Zamolodchikov $E_8$ Masses vs. 8 Coxeter-Plane Rings")
+    ax2.set_xlabel(r"$E_8$ Quasiparticle / Coxeter Ring Index $k$")
+    ax2.set_ylabel("Normalized Ratio (Relative to Fundamental Mode)")
+    ax2.legend(loc="upper left", framealpha=0.94, fontsize=8.0)
+
+    fig.tight_layout()
+    out_path = out_dir / "fig7_gosset_and_zamolodchikov.png"
+    fig.savefig(out_path, dpi=300)
+    plt.close(fig)
+    return out_path
+
+
+def generate_fig8_epstein_ramanujan_and_mock(out_dir: Path) -> Path:
+    """Figure 8: Ramanujan 1914 1/pi exponential convergence & 3rd-order Mock Theta f(q) phase behavior."""
+    # Panel A: Ramanujan 1914 1/pi convergence (terms k = 0..7)
+    ks = list(range(1, 9))
+    ram_errs = []
+    with mp.workdps(70):
+        s_acc = mp.mpf(0)
+        for k in range(8):
+            s_acc += mp.factorial(4 * k) * (1103 + 26390 * k) / ((mp.factorial(k) ** 4) * (mp.mpf(396) ** (4 * k)))
+            inv_pi_k = (2 * mp.sqrt(2) / 9801) * s_acc
+            ram_errs.append(max(float(abs(1 / mp.pi - inv_pi_k)), 1e-66))
+
+    # Panel B: Ramanujan 3rd-order mock theta function f(q) on q in (-0.90, 0.99)
+    q_pos = np.linspace(0.0, 0.99, 140)
+    q_neg = np.linspace(-0.88, -0.01, 120)
+
+    def eval_f_np(qv: float) -> float:
+        tot = 1.0
+        den = 1.0
+        for n in range(1, 160):
+            den *= (1.0 + qv ** n) ** 2
+            term = (qv ** (n * n)) / den
+            tot += term
+            if abs(term) < 1e-15:
+                break
+        return tot
+
+    f_pos = np.array([eval_f_np(float(q)) for q in q_pos])
+    f_neg = np.array([eval_f_np(float(q)) for q in q_neg])
+
+    fig, axes = plt.subplots(1, 2, figsize=(11.6, 4.8), dpi=300)
+
+    # Panel A: Ramanujan 1914 1/pi rapid convergence (~8 digits/term)
+    ax = axes[0]
+    ax.semilogy(ks, ram_errs, "o-", color="#1f77b4", lw=1.9, ms=6.0, markeredgecolor="k", markeredgewidth=0.5, label=r"Ramanujan 1914 Series $|1/\pi - S_N|$")
+    ax.semilogy(ks, [10.0 ** (-8.0 * k) for k in ks], "--", color="#d62728", lw=1.3, label=r"Reference Slope $10^{-8N}$ (~8 digits/term)")
+    ax.annotate(
+        f"$N=8$ terms:\nerr $= {ram_errs[-1]:.1e}$",
+        xy=(8, ram_errs[-1]),
+        xytext=(5.3, 1e-26),
+        fontsize=8.3,
+        bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="#1f77b4", alpha=0.95),
+        arrowprops=dict(arrowstyle="->", color="#1f77b4", lw=1.1, connectionstyle="arc3,rad=-0.15"),
+    )
+    ax.set_xlim(0.7, 8.4)
+    ax.set_ylim(1e-68, 1e-4)
+    ax.set_xticks(ks)
+    ax.set_title(r"(a) Ramanujan's 1914 Modular $1/\pi$ Series Convergence")
+    ax.set_xlabel(r"Number of Series Terms $N$")
+    ax.set_ylabel(r"Absolute Error $|1/\pi - S_N|$ (log scale)")
+    ax.legend(loc="lower left", framealpha=0.94, fontsize=8.2)
+
+    # Panel B: 3rd-order mock theta f(q) on (-0.88, 0.99)
+    ax2 = axes[1]
+    ax2.plot(q_pos, f_pos, color="#2ca02c", lw=2.1, label=r"$f(q)$ on $q\in[0,1)$ (monotone $\uparrow \frac{4}{3}$)")
+    ax2.plot(q_neg, np.abs(f_neg), color="#d62728", lw=1.9, label=r"$|f(q)|$ on $q\in(-1,0)$ (asymptote at $q\to -1^+$)")
+    ax2.axhline(4.0 / 3.0, color="#2ca02c", linestyle=":", lw=1.3)
+    ax2.set_yscale("log")
+    ax2.annotate(
+        r"Exact limit $f(1^-) = \sum 4^{-n} = \frac{4}{3}$",
+        xy=(0.95, 4.0 / 3.0),
+        xytext=(0.05, 5.5),
+        fontsize=8.2,
+        bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="#2ca02c", alpha=0.95),
+        arrowprops=dict(arrowstyle="->", color="#2ca02c", lw=1.0),
+    )
+    ax2.annotate(
+        r"$|f(-0.88)| \approx 114$" + "\n" + r"($|f(-0.90)| \approx 265.7$)",
+        xy=(-0.88, abs(f_neg[0])),
+        xytext=(-0.72, 22.0),
+        fontsize=8.0,
+        bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="#d62728", alpha=0.95),
+        arrowprops=dict(arrowstyle="->", color="#d62728", lw=1.0),
+    )
+    ax2.set_xlim(-0.95, 1.05)
+    ax2.set_ylim(0.05, 450.0)
+    ax2.set_title(r"(b) Ramanujan 3rd-Order Mock Theta $f(q)$ on $(-1, 1)$")
+    ax2.set_xlabel(r"Modular Nome $q \in (-1, 1)$")
+    ax2.set_ylabel(r"Magnitude $|f(q)|$ (log scale)")
+    ax2.legend(loc="upper right", framealpha=0.94, fontsize=7.8)
+
+    fig.tight_layout()
+    out_path = out_dir / "fig8_epstein_heegner_and_mock_theta.png"
+    fig.savefig(out_path, dpi=300)
+    plt.close(fig)
+    return out_path
+
+
 def generate_all_figures(out_dir: Path) -> list[Path]:
-    """Generate all six publication-grade figures into out_dir."""
+    """Generate all eight publication-grade figures into out_dir."""
     _setup_style()
     out_dir.mkdir(parents=True, exist_ok=True)
     return [
@@ -624,6 +823,8 @@ def generate_all_figures(out_dir: Path) -> list[Path]:
         generate_fig4_sduality_and_fano(out_dir),
         generate_fig5_jitterbug_and_a2_projection(out_dir),
         generate_fig6_voa_and_brillouin(out_dir),
+        generate_fig7_gosset_and_zamolodchikov(out_dir),
+        generate_fig8_epstein_ramanujan_and_mock(out_dir),
     ]
 
 

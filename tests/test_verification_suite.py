@@ -10,6 +10,10 @@ import unittest
 
 from src.e8_h4_cut_and_project import verify_e8_h4_cut_and_project
 from src.e8_root_system import verify_e8_root_system
+from src.e8_spectral_inflation_and_codes import verify_e8_spectral_inflation_and_codes
+from src.e8_sublattices_zamolodchikov_and_moonshine import (
+    verify_e8_sublattices_zamolodchikov_and_moonshine,
+)
 from src.extended_manuscript_proofs import verify_extended_manuscript_proofs
 from src.f4_7_5_rotation import verify_f4_and_7_5_rotation
 from src.fano_g2_and_icosian import verify_fano_g2_and_icosian
@@ -237,6 +241,66 @@ class TestE8IVMVerificationSuite(unittest.TestCase):
         self.assertLess(aux["twistor_and_mera"]["mera_unitary_entropy_drift"], 1e-13)
         self.assertEqual(aux["conway_sloane_e8_cvp"]["mismatches_vs_exhaustive_voronoi"], 0)
         self.assertAlmostEqual(aux["conway_sloane_e8_cvp"]["deep_hole_covering_radius"], 1.0, places=12)
+
+    def test_module9_spectral_inflation_and_codes(self) -> None:
+        r = verify_e8_spectral_inflation_and_codes()
+        self.assertTrue(r["passed"])
+
+        inf = r["golden_inflation_and_600cell"]
+        self.assertTrue(inf["T_phi_module2"]["inner_to_outer_bijection_120"])
+        self.assertTrue(inf["T_phi_manuscript_Hs"]["inner_to_outer_bijection_120"])
+        self.assertTrue(inf["hypervolume_600cell_locks"]["V_sum_eq_15_over_phi_eq_15_16_pi_phi2"])
+
+        gos = r["gosset_and_l64_kirchhoff"]
+        self.assertEqual(gos["gosset_240_laplacian_spectrum"], {0: 1, 28: 8, 48: 35, 58: 112, 60: 84})
+        self.assertTrue(gos["L64_exact_Zx_8factor_charpoly"])
+        self.assertEqual(gos["kirchhoff_tau_VE"], 56723625)
+        self.assertTrue(gos["kirchhoff_tau_G64_prime_factorization_exact"])
+
+        ham = r["hamming_construction_a_jacobi"]
+        self.assertTrue(ham["H8_self_dual_exact"])
+        self.assertTrue(ham["macwilliams_self_duality_exact"])
+        self.assertEqual(ham["construction_A_gram_det"], 1)
+        self.assertEqual(ham["construction_A_root_count"], 240)
+        self.assertLess(ham["theta_E8_jacobi_rel_err"], 1e-55)
+        self.assertLess(ham["broue_enguehard_rel_err"], 1e-55)
+
+        eps = r["epstein_zeta_and_viazovska"]
+        self.assertLess(eps["epstein_functional_eq_complex_rel_err"], 1e-55)
+        self.assertLess(eps["epstein_residue_s4_err"], 1e-55)
+        self.assertLess(eps["viazovska_phi0_S_transform_rel_err"], 1e-55)
+        self.assertLess(eps["viazovska_psi_I_identity_rel_err"], 1e-55)
+
+    def test_module10_sublattices_zamolodchikov_and_moonshine(self) -> None:
+        r = verify_e8_sublattices_zamolodchikov_and_moonshine()
+        self.assertTrue(r["passed"])
+
+        sub = r["sublattices_and_milnor_16d"]
+        self.assertEqual(sub["sublattice_root_counts"]["E7"], 126)
+        self.assertEqual(sub["sublattice_root_counts"]["E6"], 72)
+        self.assertEqual(sub["sublattice_root_counts"]["D5"], 40)
+        self.assertEqual(sub["sublattice_root_counts"]["A4"], 20)
+        self.assertTrue(sub["milnor_16d"]["E4_sq_equals_E8_q25"])
+
+        gsz = r["green_schwarz_and_zamolodchikov"]
+        self.assertTrue(gsz["green_schwarz_8var_symbolic"]["100_Tr_H4_eq_Tr_H2_sq"])
+        self.assertLess(gsz["zamolodchikov_E8_spectrum"]["max_pf_eigenvector_vs_exact_err"], 1e-13)
+        self.assertLess(gsz["zamolodchikov_E8_spectrum"]["max_coxeter_ring_ratio_vs_zamo_err"], 1e-13)
+
+        lch = r["turyn_leech_lattice_24d"]
+        self.assertEqual(lch["e8_mod_2e8_cosets"]["disjoint_total_nonzero"], 255)
+        self.assertTrue(lch["octonionic_turyn_operator_T"]["T_sq_plus_T_plus_2I_eq_0"])
+        self.assertEqual(lch["turyn_leech_24x24"]["exact_gram_det"], 1)
+        self.assertEqual(lch["turyn_leech_24x24"]["min_basis_diag_norm_sq"], 4)
+        self.assertTrue(lch["turyn_leech_24x24"]["sylvester_positive_definite"])
+        self.assertEqual(lch["turyn_leech_24x24"]["theta_leech_first_5_coeffs"][:4], [1, 0, 196560, 16773120])
+
+        ram = r["heegner_ramanujan_and_mock_theta"]
+        self.assertLess(ram["heegner_163"]["j_tau163_vs_minus_640320_cubed_rel_err"], 1e-55)
+        self.assertLess(ram["ramanujan_1914_inv_pi_8term_err"], 1e-60)
+        self.assertLess(ram["ramanujan_nested_radical_3_err"], 1e-50)
+        self.assertEqual(ram["taxicab_1729"]["smallest_double_cube"], 1729)
+        self.assertTrue(ram["mock_theta_3rd_order_f"]["monotone_bounded_by_4_thirds"])
 
 
 if __name__ == "__main__":

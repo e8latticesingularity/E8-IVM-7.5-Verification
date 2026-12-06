@@ -1,7 +1,7 @@
 {
   "title": "E8-IVM-7.5-Verification: Symbolic and Numerical Proof Archive for E8->H4(+)H4 Projections, F4/Spin(2) 7.5-Degree (pi/24) Quantization, and Discrete IVM Graph Laplacians",
   "upload_type": "software",
-  "description": "Reproducible symbolic (SymPy), 60-digit arbitrary-precision (mpmath), and numerical (NumPy/SciPy) verification suite plus compiled 21-page arXiv-style preprint PDF establishing 16 formal theorems across 8 modules: (1) E8 unimodularity, Coxeter h=30 rings, theta series N(4)=2160, and Dedekind eta T-phase exp(2i*pi/24); (2) exact Q(sqrt(5)) orthogonal cut-and-project E8 -> H4(+)H4 via S^2=5I_8 into dual regular 4D 600-cells and Acceptance Window W; (3) exact orthogonal folding E8 -> F4 (48 roots), order-24 half-Coxeter duality (15 deg), and Spin(2) chiral double-cover quantization at theta = pi/24 = 7.5 deg (order 48); (4) exact symbolic VE Laplacian charpoly, 63-vertex/240-edge/64-tetrahedron IVM spectrum, Oh=48 commutation, and 48-step 7.5 deg isospectrality with negative control; (5) 50-digit modular S-duality at tau_phi, Golden-Pi packing, octonionic Cl_{8,0}, Spin(8) triality, and BRST nilpotency (24,1); (6) exact 21-variable G2 associator calibration law, Fano incidence |det|=24 & |Aut|=168, 4+3 selection ([e5,e6,e7]=2e4), binary icosians I_120 ~= 2I, and HNF proof of weighted-trace ring isomorphism I ~= Gamma_8; (7) E8 VOA character j^(1/3), Ramanujan (E2,E4,E6) ODEs, tau_0=i Golden-Pi perturbation, Rogers-Ramanujan R(e^-2pi)=sqrt(phi+2)-phi, E4^3-E12=(432000/691)*Delta, and partition congruences mod 5,7,11; and (8) exact 3D Jitterbug kinematics & icosahedral lock, [1,1,1] A2 projection (63->49), 4th-order IVM Brillouin CFL (lambda_max=8/l^2), so(3) Rodrigues inversion, 5 Master Golden-Pi closures, Twistor/MERA geometry, Conway-Sloane O(1) E8 CVP optimality, and Rokhlin's sigma(E8)=8 obstruction.",
+  "description": "Reproducible symbolic (SymPy), 65-digit arbitrary-precision (mpmath), and numerical (NumPy/SciPy) verification suite plus compiled 28-page arXiv-style preprint PDF establishing 24 formal theorems across 10 modules: (1) E8 unimodularity, Coxeter h=30 rings, theta series N(4)=2160, and Dedekind eta T-phase exp(2i*pi/24); (2) exact Q(sqrt(5)) orthogonal cut-and-project E8 -> H4(+)H4 via S^2=5I_8 into dual regular 4D 600-cells and Acceptance Window W; (3) exact orthogonal folding E8 -> F4 (48 roots), order-24 half-Coxeter duality (15 deg), and Spin(2) chiral double-cover quantization at theta = pi/24 = 7.5 deg (order 48); (4) exact symbolic VE Laplacian charpoly, 63-vertex/240-edge/64-tetrahedron IVM spectrum, Oh=48 commutation, and 48-step 7.5 deg isospectrality with negative control; (5) 50-digit modular S-duality at tau_phi, Golden-Pi packing, octonionic Cl_{8,0}, Spin(8) triality, and BRST nilpotency (24,1); (6) exact 21-variable G2 associator calibration law, Fano incidence |det|=24 & |Aut|=168, 4+3 selection ([e5,e6,e7]=2e4), binary icosians I_120 ~= 2I, and HNF proof of weighted-trace ring isomorphism I ~= Gamma_8; (7) E8 VOA character j^(1/3), Ramanujan (E2,E4,E6) ODEs, tau_0=i Golden-Pi perturbation, Rogers-Ramanujan R(e^-2pi)=sqrt(phi+2)-phi, E4^3-E12=(432000/691)*Delta, and partition congruences mod 5,7,11; (8) exact 3D Jitterbug kinematics & icosahedral lock, [1,1,1] A2 projection (63->49), 4th-order IVM Brillouin CFL (lambda_max=8/l^2), so(3) Rodrigues inversion, 5 Master Golden-Pi closures, Twistor/MERA geometry, Conway-Sloane O(1) E8 CVP optimality, and Rokhlin's sigma(E8)=8 obstruction; (9) extended Hamming code H8 Construction A (det=1), Jacobi abstruse identity, E8 Epstein zeta functional equation & Viazovska Fourier kernels, unimodular Golden Inflation T_Phi & 600-cell hypervolumes, Gosset 4_21 Laplacian spectrum, exact Z[x] charpoly of Delta_64, and Kirchhoff Matrix-Tree prime factorizations; and (10) orthogonal E8 sublattice hierarchy, Milnor's 16D isospectral tori, 8-variable Green-Schwarz quartic Casimir factorization, Zamolodchikov's 8-particle E8 mass spectrum matching the 8 Coxeter rings, explicit 24x24 HNF Turyn Leech lattice Lambda_24 from E8^(+3), Heegner d=-163, Ramanujan 1/pi & Taxicab 1729, and mock theta f(q)->4/3.",
   "creators": [
     {
       "name": "Dr. Csonka György Zbigniew",
@@ -27,6 +27,14 @@
     "Rogers-Ramanujan",
     "Jitterbug kinematics",
     "Conway-Sloane CVP",
+    "Hamming Construction A",
+    "Viazovska magic function",
+    "Kirchhoff spanning trees",
+    "Zamolodchikov E8 spectrum",
+    "Green-Schwarz anomaly",
+    "Turyn Leech lattice",
+    "Heegner 163",
+    "mock theta function",
     "reproducible computational mathematics"
   ],
   "access_right": "open",

@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.1.0",
+  "schema_version": "1.2.0",
   "environment": {
     "python": "3.14.8",
     "numpy": "2.4.6",
@@ -716,6 +716,209 @@
           "rokhlin_mod_16_obstruction": true
         }
       }
+    },
+    "9_e8_spectral_inflation_and_codes": {
+      "module": "9_e8_spectral_inflation_and_codes",
+      "passed": true,
+      "golden_inflation_and_600cell": {
+        "passed": true,
+        "T_phi_module2": {
+          "S_sq_eq_5I": true,
+          "T_golden_poly_exact": true,
+          "det_T_eq_1": true,
+          "T_inv_eq_T_minus_I": true,
+          "preserves_E8_lattice": true,
+          "inner_to_outer_bijection_120": true,
+          "outer_lifted_to_norm4_shell": true
+        },
+        "T_phi_manuscript_Hs": {
+          "S_sq_eq_5I": true,
+          "T_golden_poly_exact": true,
+          "det_T_eq_1": true,
+          "T_inv_eq_T_minus_I": true,
+          "preserves_E8_lattice": true,
+          "inner_to_outer_bijection_120": true,
+          "outer_lifted_to_norm4_shell": true
+        },
+        "hypervolume_600cell_locks": {
+          "vol_formula_25_4_phi3_a4_exact": true,
+          "V_out_eq_5phi_eq_80_over_pi_phi2": true,
+          "V_in_eq_5_phi_m3_eq_5_pi_phi6_over_4096": true,
+          "V_sum_eq_15_over_phi_eq_15_16_pi_phi2": true,
+          "V_prod_eq_25_over_phi2": true,
+          "V_out_float": 8.090169943749475,
+          "V_in_float": 1.1803398874989486,
+          "V_sum_float": 9.270509831248424
+        }
+      },
+      "gosset_and_l64_kirchhoff": {
+        "passed": true,
+        "gosset_240_laplacian_spectrum": {
+          "0": 1,
+          "28": 8,
+          "48": 35,
+          "58": 112,
+          "60": 84
+        },
+        "gosset_max_integrality_err": 3.126388037344441e-13,
+        "L64_traces": {
+          "Tr1": 480,
+          "Tr2": 4644,
+          "Tr3": 50496
+        },
+        "L64_exact_Zx_8factor_charpoly": true,
+        "kirchhoff_tau_VE": 56723625,
+        "kirchhoff_tau_G64_str": "3708151415149374868633107667023736962492026388480",
+        "kirchhoff_tau_G64_prime_factorization_exact": true,
+        "spanning_tree_entropy_nats": 111.83461794530614,
+        "wave_cfl_omega0_tP_max": 0.5242002349428057
+      },
+      "hamming_construction_a_jacobi": {
+        "passed": true,
+        "H8_codeword_count": 16,
+        "H8_weight_enumerator_hist": {
+          "0": 1,
+          "4": 14,
+          "8": 1
+        },
+        "H8_self_dual_exact": true,
+        "macwilliams_self_duality_exact": true,
+        "construction_A_gram_det": 1,
+        "construction_A_even_posdef": true,
+        "construction_A_root_count": 240,
+        "jacobi_abstruse_err": 0.0,
+        "theta_E8_jacobi_rel_err": 5.8310843269309594e-62,
+        "broue_enguehard_rel_err": 1.1662168653861919e-61,
+        "delta_jacobi_product_rel_err": 4.6449250527653707e-60
+      },
+      "epstein_zeta_and_viazovska": {
+        "passed": true,
+        "epstein_functional_eq_complex_rel_err": 1.6440326708738285e-61,
+        "epstein_functional_eq_real_rel_err": 2.8452934190826e-61,
+        "epstein_zeta_at_0": -1.0,
+        "epstein_residue_s4_err": 2.4892061111444567e-60,
+        "golden_pi_8d_collapse_exact": true,
+        "viazovska_phi0_lead_coeff": 518400,
+        "viazovska_phi0_S_transform_rel_err": 7.680831897535769e-60,
+        "viazovska_psi_I_identity_rel_err": 1.028900701675182e-59
+      }
+    },
+    "10_e8_sublattices_zamolodchikov_and_moonshine": {
+      "module": "10_e8_sublattices_zamolodchikov_and_moonshine",
+      "passed": true,
+      "sublattices_and_milnor_16d": {
+        "passed": true,
+        "sublattice_root_counts": {
+          "E7": 126,
+          "E6": 72,
+          "D5": 40,
+          "A4": 20,
+          "D4_plus_D4": 48
+        },
+        "sublattice_cartan_dets": {
+          "det_E7": 2,
+          "det_E6": 3,
+          "det_D5": 4,
+          "det_A4": 5
+        },
+        "milnor_16d": {
+          "E4_sq_equals_E8_q25": true,
+          "E8_plus_E8_root_count": 480,
+          "D16_plus_root_count": 480,
+          "non_isometric_root_components": [
+            2,
+            1
+          ]
+        }
+      },
+      "green_schwarz_and_zamolodchikov": {
+        "passed": true,
+        "green_schwarz_8var_symbolic": {
+          "Tr_H2_eq_60_norm2": true,
+          "Tr_H4_eq_36_norm4": true,
+          "100_Tr_H4_eq_Tr_H2_sq": true
+        },
+        "zamolodchikov_E8_spectrum": {
+          "perron_frobenius_eigval_err": 4.440892098500626e-16,
+          "max_pf_eigenvector_vs_exact_err": 6.217248937900877e-15,
+          "max_coxeter_ring_ratio_vs_zamo_err": 1.7763568394002505e-15,
+          "eight_mass_ratios": [
+            1.0,
+            1.6180339887,
+            1.9890437907,
+            2.4048671724,
+            2.9562952015,
+            3.2183404585,
+            3.8911568233,
+            4.7833861168
+          ]
+        }
+      },
+      "turyn_leech_lattice_24d": {
+        "passed": true,
+        "e8_mod_2e8_cosets": {
+          "norm2_cosets": 120,
+          "norm4_cosets": 135,
+          "disjoint_total_nonzero": 255
+        },
+        "octonionic_turyn_operator_T": {
+          "T_sq_plus_T_plus_2I_eq_0": true,
+          "T_doubles_norm_exact": true,
+          "T_preserves_E8_exact": true
+        },
+        "turyn_leech_24x24": {
+          "gram_all_integer": true,
+          "gram_all_diag_even": true,
+          "min_basis_diag_norm_sq": 4,
+          "exact_gram_det": 1,
+          "sylvester_positive_definite": true,
+          "theta_leech_first_5_coeffs": [
+            1,
+            0,
+            196560,
+            16773120,
+            398034000
+          ],
+          "turyn_kissing_720_11520_184320": 196560
+        }
+      },
+      "heegner_ramanujan_and_mock_theta": {
+        "passed": true,
+        "heegner_163": {
+          "j_tau163_vs_minus_640320_cubed_rel_err": 3.015109748149009e-65,
+          "almost_integer_defect": 7.499274028018143e-13,
+          "defect_vs_196884_exp_rel_err": 4.158251666190123e-16
+        },
+        "ramanujan_1914_inv_pi_8term_err": 4.629089276057902e-65,
+        "ramanujan_nested_radical_3_err": 2.7255157062045767e-53,
+        "taxicab_1729": {
+          "smallest_double_cube": 1729,
+          "representations": [
+            [
+              1,
+              12
+            ],
+            [
+              9,
+              10
+            ]
+          ],
+          "prime_factors": {
+            "7": 1,
+            "13": 1,
+            "19": 1
+          }
+        },
+        "mock_theta_3rd_order_f": {
+          "f_0_1": 1.0827256451101481,
+          "f_0_5": 1.2404420008256403,
+          "f_0_9": 1.317989319475904,
+          "f_0_999": 1.3331851357695248,
+          "limit_as_q_to_1_minus": 1.3333333333333333,
+          "f_neg_0_9": -265.74016381915106,
+          "monotone_bounded_by_4_thirds": true
+        }
+      }
     }
   },
   "artifacts": {
@@ -727,7 +930,9 @@
       "fig3_h4_shells_and_48step_trajectory.png",
       "fig4_modular_sduality_and_fano.png",
       "fig5_jitterbug_and_ivm_a2_projection.png",
-      "fig6_voa_thermodynamics_and_brillouin.png"
+      "fig6_voa_thermodynamics_and_brillouin.png",
+      "fig7_gosset_and_zamolodchikov.png",
+      "fig8_epstein_heegner_and_mock_theta.png"
     ]
   }
 }
