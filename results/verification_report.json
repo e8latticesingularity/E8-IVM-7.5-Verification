@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.2.0",
+  "schema_version": "1.3.0",
   "environment": {
     "python": "3.14.8",
     "numpy": "2.4.6",
@@ -919,6 +919,205 @@
           "monotone_bounded_by_4_thirds": true
         }
       }
+    },
+    "11_e8_millennium_discrete_theorems": {
+      "module": "e8_millennium_discrete_theorems",
+      "riemann_mellin_hardy_bk": {
+        "xi_functional_eq_max_rel_err": 5.375036189915286e-65,
+        "mellin_theta_e8_bridge_max_rel_err": 2.526057540931441e-61,
+        "num_critical_line_zeros_verified": 20,
+        "first_zero_gamma1": 14.134725141734695,
+        "twentieth_zero_gamma20": 77.1448400688748,
+        "all_20_hardy_Z_ivt_sign_changes": true,
+        "max_abs_zeta_at_20_zeros": 1.702359087576572e-64,
+        "berry_keating_eigenfunction_exact": true,
+        "berry_keating_formal_symmetry_exact": true,
+        "open_problem_status": "Global Riemann Hypothesis for all infinitely many zeros remains an open Clay Millennium problem.",
+        "passed": true
+      },
+      "ivm64_dec_navier_stokes": {
+        "f_vector": {
+          "V": 63,
+          "E": 240,
+          "F": 256,
+          "T": 64
+        },
+        "euler_characteristic": 15,
+        "betti_numbers": {
+          "b0": 1,
+          "b1": 0,
+          "b2": 14,
+          "b3": 0
+        },
+        "coboundary_nilpotent": true,
+        "hodge_1_split": {
+          "dim_grad": 62,
+          "dim_curl": 178,
+          "dim_harmonic": 0
+        },
+        "hodge_1_orthogonal_and_complete": true,
+        "solenoidal_L1_min_eig": 0.4192076794553572,
+        "solenoidal_L1_max_eig": 8.000000000000009,
+        "advection_skew_err": 3.1170812458958252e-18,
+        "max_energy_bound_violation": 0.0,
+        "max_enstrophy_bound_violation": 0.0,
+        "final_energy_ratio": 0.38138800394841066,
+        "final_enstrophy_ratio": 0.2713297691886272,
+        "div_free_residual": 4.367893561629491e-15,
+        "open_problem_status": "3D continuum Clay Navier-Stokes global regularity on R^3 remains open.",
+        "passed": true
+      },
+      "hodge_cayley_proven_bsd": {
+        "dim_omega4_R8": 70,
+        "star8_sq_is_identity": true,
+        "dim_self_dual_omega4_plus": 35,
+        "dim_anti_self_dual_omega4_minus": 35,
+        "v_tet_freq4": 35,
+        "cayley_4form_norm2": 14,
+        "cayley_4form_self_dual": true,
+        "cayley_14_planes_calibrated": true,
+        "cayley_max_random_500_frames": 0.9705404943060092,
+        "e32_ap_modularity_exact": true,
+        "e32_L1_value": 0.6555143885730299,
+        "e32_bsd_rhs": 0.6555143885730299,
+        "e32_bsd_rel_err": 1.1866664154023837e-61,
+        "e37_Lprime_1_value": 0.3059997738340523,
+        "e37_nagell_lutz_infinite_order": true,
+        "open_problem_status": "General Hodge Conjecture and BSD for algebraic rank >= 2 remain open Clay Millennium problems.",
+        "passed": true
+      },
+      "ym_lattice_collatz_complexity": {
+        "su2_wilson_gauge_inv_err": 1.1102230246251565e-16,
+        "su2_haar_bessel_max_rel_err": 2.700462199867507e-51,
+        "su2_string_tensions": {
+          "0.5": 2.0897510765502116,
+          "1.0": 1.426309498444936,
+          "2.0": 0.8367233062315889,
+          "4.0": 0.41847851534417846
+        },
+        "all_string_tensions_positive": true,
+        "collatz_verified_up_to": 50000,
+        "collatz_27_peak": 9232,
+        "collatz_27_steps": 111,
+        "collatz_max_steps_in_range": {
+          "n": 35655,
+          "steps": 323
+        },
+        "syracuse_exact_log_drift": -0.14384103622589045,
+        "syracuse_empirical_log_drift": -0.14384102629299556,
+        "syracuse_drift_err": 9.932894895481326e-09,
+        "sat_to_subset_sum_target": 11133,
+        "sat_to_subset_sum_solutions_count": 6,
+        "sat_to_subset_sum_exact": true,
+        "open_problem_status": "4D continuum Yang-Mills mass gap, global Collatz convergence, and P vs. NP remain open.",
+        "passed": true
+      },
+      "all_passed": true,
+      "passed": true
+    },
+    "12_e8_mathematical_physics_foundations": {
+      "module": "e8_mathematical_physics_foundations",
+      "e8_sm_branching": {
+        "e6_roots_plus_cartan": 78,
+        "su3_f_roots_plus_cartan": 8,
+        "bifundamental_roots_count": 162,
+        "su3_f_weights_all_dim_27": true,
+        "e6_to_so10_27_split": {
+          "-2": 10,
+          "1": 16,
+          "4": 1
+        },
+        "so10_to_su5_16_split": {
+          "-3": 5,
+          "1": 10,
+          "5": 1
+        },
+        "sm_hypercharge_histogram": {
+          "-1/2": 2,
+          "1/3": 3,
+          "-2/3": 3,
+          "1/6": 6,
+          "1": 1,
+          "0": 1
+        },
+        "anomaly_grav_sum_Y": "0",
+        "anomaly_u1_cubed_sum_Y3": "0",
+        "anomaly_su3_sq_Y": "0",
+        "anomaly_su2_sq_Y": "0",
+        "tr_T3_sq": "2",
+        "tr_Y_sq": "10/3",
+        "tr_Q_sq": "16/3",
+        "sin2_thetaW_gut_exact": "3/8",
+        "passed": true
+      },
+      "regge_gauss_bonnet": {
+        "dihedral_sum_exact_pi": true,
+        "regge_deficit_symbolic_zero": true,
+        "cayley_menger_v_tet_exact": true,
+        "v_oct_equals_4_v_tet_exact": true,
+        "edge_incidence_profile": {
+          "1tet_0oct": 96,
+          "2tet_0oct": 12,
+          "2tet_1oct": 96,
+          "2tet_2oct": 36
+        },
+        "interior_flat_edges_count": 36,
+        "max_interior_regge_deficit": 0.0,
+        "ve_gauss_bonnet_over_pi": 3.9999999999999987,
+        "ivm64_hull_gauss_bonnet_over_pi": 3.9999999999999987,
+        "all_14_octahedra_gb_max_err": 1.3322676295501878e-15,
+        "passed": true
+      },
+      "tsirelson_berry_lqg": {
+        "tsirelson_sos_exact": true,
+        "tsirelson_chsh_eigs_exact": true,
+        "classical_lhv_ceiling": 2,
+        "quantum_tsirelson_bound": 2.8284271247461903,
+        "berry_phase_formula_exact": true,
+        "berry_equatorial_minus_pi": true,
+        "lqg_meissner_gamma": "0.23753295796592066436",
+        "lqg_meissner_residual": 0.0,
+        "lqg_ghosh_mitra_gamma": "0.27406685823282999622",
+        "lqg_ghosh_mitra_residual": 8.156630584998156e-56,
+        "lqg_domagala_lewandowski_gamma": "0.12738402314094803287",
+        "lqg_golden_fibonacci_gamma": "0.088435327991338599929",
+        "lqg_golden_fibonacci_eq_exact": true,
+        "passed": true
+      },
+      "koide_dirac_mincut_audit": {
+        "koide_45_deg_cone_exact": true,
+        "koide_foot_parametrization_exact": true,
+        "dirac_coulomb_1s_exact": true,
+        "dirac_Z_max_floor_alpha_inv": 137,
+        "dirac_1s_energy_ratio_at_Z137": 0.02292001321978366,
+        "g64_mincut_center_to_outer": 12,
+        "g64_mincut_ve_core_to_outer": 84,
+        "g64_mincut_r4_to_8corners": 24,
+        "g64_maxflow_mincut_exact": true,
+        "empirical_phenomenological_audit": {
+          "is_mathematical_proof": false,
+          "classification": "Empirical numerical comparison vs. CODATA/PDG/Planck -- NOT a physical derivation or proof",
+          "koide_charged_leptons_Q": 0.666660511465522,
+          "koide_diff_from_2_3": 6.1552011446641686e-06,
+          "alpha_inv_closed_form": 137.03599880207312,
+          "alpha_inv_codata": 137.035999084,
+          "alpha_inv_rel_diff": 2.057319790731217e-09,
+          "mp_me_lenz_6pi5": 1836.1181087116884,
+          "mp_me_codata": 1836.15267343,
+          "mp_me_lenz_rel_diff": 1.8824533935469065e-05,
+          "sin2_thetaW_formula": 0.23120708167233836,
+          "sin2_thetaW_pdg_msbar": 0.23121,
+          "sin2_thetaW_rel_diff": 1.2621978554727151e-05,
+          "cosmic_budget_240_split_pct": {
+            "baryon_12_240": 5.0,
+            "dm_64_240": 26.666666666666668,
+            "de_164_240": 68.33333333333333
+          }
+        },
+        "passed": true
+      },
+      "all_passed": true,
+      "passed": true
     }
   },
   "artifacts": {
@@ -932,7 +1131,9 @@
       "fig5_jitterbug_and_ivm_a2_projection.png",
       "fig6_voa_thermodynamics_and_brillouin.png",
       "fig7_gosset_and_zamolodchikov.png",
-      "fig8_epstein_heegner_and_mock_theta.png"
+      "fig8_epstein_heegner_and_mock_theta.png",
+      "fig9_riemann_dec_and_yang_mills.png",
+      "fig10_e8_sm_and_dirac_collatz.png"
     ]
   }
 }

@@ -9,6 +9,10 @@ from __future__ import annotations
 import unittest
 
 from src.e8_h4_cut_and_project import verify_e8_h4_cut_and_project
+from src.e8_mathematical_physics_foundations import (
+    verify_mathematical_physics_foundations,
+)
+from src.e8_millennium_discrete_theorems import verify_millennium_discrete_theorems
 from src.e8_root_system import verify_e8_root_system
 from src.e8_spectral_inflation_and_codes import verify_e8_spectral_inflation_and_codes
 from src.e8_sublattices_zamolodchikov_and_moonshine import (
@@ -301,6 +305,81 @@ class TestE8IVMVerificationSuite(unittest.TestCase):
         self.assertLess(ram["ramanujan_nested_radical_3_err"], 1e-50)
         self.assertEqual(ram["taxicab_1729"]["smallest_double_cube"], 1729)
         self.assertTrue(ram["mock_theta_3rd_order_f"]["monotone_bounded_by_4_thirds"])
+
+    def test_module11_millennium_discrete_theorems(self) -> None:
+        r = verify_millennium_discrete_theorems()
+        self.assertTrue(r["passed"])
+
+        rm = r["riemann_mellin_hardy_bk"]
+        self.assertLess(rm["xi_functional_eq_max_rel_err"], 1e-58)
+        self.assertLess(rm["mellin_theta_e8_bridge_max_rel_err"], 1e-55)
+        self.assertTrue(rm["all_20_hardy_Z_ivt_sign_changes"])
+        self.assertLess(rm["max_abs_zeta_at_20_zeros"], 1e-50)
+        self.assertTrue(rm["berry_keating_eigenfunction_exact"])
+        self.assertTrue(rm["berry_keating_formal_symmetry_exact"])
+
+        dec = r["ivm64_dec_navier_stokes"]
+        self.assertEqual(dec["f_vector"], {"V": 63, "E": 240, "F": 256, "T": 64})
+        self.assertEqual(dec["euler_characteristic"], 15)
+        self.assertEqual(dec["betti_numbers"], {"b0": 1, "b1": 0, "b2": 14, "b3": 0})
+        self.assertTrue(dec["coboundary_nilpotent"])
+        self.assertTrue(dec["hodge_1_orthogonal_and_complete"])
+        self.assertLessEqual(dec["max_energy_bound_violation"], 1e-12)
+        self.assertLessEqual(dec["max_enstrophy_bound_violation"], 1e-12)
+
+        hb = r["hodge_cayley_proven_bsd"]
+        self.assertTrue(hb["star8_sq_is_identity"])
+        self.assertEqual(hb["dim_self_dual_omega4_plus"], 35)
+        self.assertEqual(hb["cayley_4form_norm2"], 14)
+        self.assertTrue(hb["cayley_4form_self_dual"])
+        self.assertTrue(hb["cayley_14_planes_calibrated"])
+        self.assertLess(hb["e32_bsd_rel_err"], 1e-50)
+        self.assertTrue(hb["e37_nagell_lutz_infinite_order"])
+
+        yc = r["ym_lattice_collatz_complexity"]
+        self.assertLess(yc["su2_wilson_gauge_inv_err"], 1e-14)
+        self.assertLess(yc["su2_haar_bessel_max_rel_err"], 1e-45)
+        self.assertTrue(yc["all_string_tensions_positive"])
+        self.assertEqual(yc["collatz_verified_up_to"], 50000)
+        self.assertEqual(yc["collatz_27_peak"], 9232)
+        self.assertTrue(yc["sat_to_subset_sum_exact"])
+
+    def test_module12_mathematical_physics_foundations(self) -> None:
+        r = verify_mathematical_physics_foundations()
+        self.assertTrue(r["passed"])
+
+        sm = r["e8_sm_branching"]
+        self.assertEqual(sm["e6_roots_plus_cartan"], 78)
+        self.assertEqual(sm["su3_f_roots_plus_cartan"], 8)
+        self.assertTrue(sm["su3_f_weights_all_dim_27"])
+        self.assertEqual(sm["anomaly_grav_sum_Y"], "0")
+        self.assertEqual(sm["anomaly_u1_cubed_sum_Y3"], "0")
+        self.assertEqual(sm["anomaly_su3_sq_Y"], "0")
+        self.assertEqual(sm["anomaly_su2_sq_Y"], "0")
+        self.assertEqual(sm["sin2_thetaW_gut_exact"], "3/8")
+
+        rg = r["regge_gauss_bonnet"]
+        self.assertTrue(rg["dihedral_sum_exact_pi"])
+        self.assertTrue(rg["regge_deficit_symbolic_zero"])
+        self.assertEqual(rg["interior_flat_edges_count"], 36)
+        self.assertLess(rg["max_interior_regge_deficit"], 1e-15)
+        self.assertAlmostEqual(rg["ve_gauss_bonnet_over_pi"], 4.0, places=12)
+
+        tb = r["tsirelson_berry_lqg"]
+        self.assertTrue(tb["tsirelson_sos_exact"])
+        self.assertTrue(tb["tsirelson_chsh_eigs_exact"])
+        self.assertEqual(tb["classical_lhv_ceiling"], 2)
+        self.assertTrue(tb["berry_equatorial_minus_pi"])
+        self.assertTrue(tb["lqg_golden_fibonacci_eq_exact"])
+
+        kd = r["koide_dirac_mincut_audit"]
+        self.assertTrue(kd["koide_45_deg_cone_exact"])
+        self.assertTrue(kd["koide_foot_parametrization_exact"])
+        self.assertTrue(kd["dirac_coulomb_1s_exact"])
+        self.assertEqual(kd["dirac_Z_max_floor_alpha_inv"], 137)
+        self.assertEqual(kd["g64_mincut_center_to_outer"], 12)
+        self.assertTrue(kd["g64_maxflow_mincut_exact"])
+        self.assertFalse(kd["empirical_phenomenological_audit"]["is_mathematical_proof"])
 
 
 if __name__ == "__main__":

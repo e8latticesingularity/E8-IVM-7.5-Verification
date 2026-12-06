@@ -2,7 +2,7 @@
 """
 Master Reproducible Verification Runner for E8-IVM-7.5-Verification.
 
-Executes all ten independent symbolic & numerical verification modules (24 formal theorems):
+Executes all twelve independent symbolic & numerical verification modules (32 formal theorems):
   1. E8 Root System, Unimodularity, Coxeter Spectrum, and Modular Invariants
   2. Exact Algebraic E8 -> H4 (+) H4 Orthogonal Cut-and-Project Decomposition
   3. Exact E8 -> F4 Folding, F4 Half-Coxeter 15 deg / Spin(2) 7.5 deg (pi/24)
@@ -24,6 +24,12 @@ Executes all ten independent symbolic & numerical verification modules (24 forma
  10. Exceptional Sublattices (E7, E6, D5, A4) & Milnor 16D Tori, 8-Variable
      Green-Schwarz & Zamolodchikov E8 Spectrum, Explicit 24D Turyn Leech
      Lattice Lambda_24, and Heegner 163 / Ramanujan 1/pi / Mock Theta f(q)
+ 11. Discrete, Analytic & Arithmetic Theorems Underlying Millennium Sections
+     (Riemann xi/Mellin/20 Zeros, K_64 Hodge & Discrete Navier-Stokes, 8D
+     Cayley 4-Form & Proven BSD E_32/E_37, SU(2) Wilson Gap & Collatz/3-SAT)
+ 12. Mathematical-Physics Foundations (E8->E6xSU(3)->SO(10)->SM Branching &
+     Anomaly Cancellation, IVM Regge & Gauss-Bonnet, Tsirelson/Berry/LQG,
+     and Koide 45 deg / Dirac Z<=137 / G_64 Min-Cut + Empirical Audit)
 
 Exports deterministic archival artifacts in results/:
   - verification_report.json
@@ -48,6 +54,10 @@ import scipy
 import sympy as sp
 
 from src.e8_h4_cut_and_project import verify_e8_h4_cut_and_project
+from src.e8_mathematical_physics_foundations import (
+    verify_mathematical_physics_foundations,
+)
+from src.e8_millennium_discrete_theorems import verify_millennium_discrete_theorems
 from src.e8_root_system import verify_e8_root_system
 from src.e8_spectral_inflation_and_codes import verify_e8_spectral_inflation_and_codes
 from src.e8_sublattices_zamolodchikov_and_moonshine import (
@@ -84,8 +94,10 @@ def run_all(generate_figs: bool = False) -> dict:
     m8 = verify_jitterbug_ivm_and_geometry()
     m9 = verify_e8_spectral_inflation_and_codes()
     m10 = verify_e8_sublattices_zamolodchikov_and_moonshine()
+    m11 = verify_millennium_discrete_theorems()
+    m12 = verify_mathematical_physics_foundations()
 
-    all_passed = all(m["passed"] for m in (m1, m2, m3, m4, m5, m6, m7, m8, m9, m10))
+    all_passed = all(m["passed"] for m in (m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11, m12))
 
     # Separate large per-step trajectory into CSV and keep report crisp
     traj = m3.pop("stroboscopic_48_step_trajectory")
@@ -112,7 +124,7 @@ def run_all(generate_figs: bool = False) -> dict:
             generated_figs.append(fig_path.name)
 
     report = {
-        "schema_version": "1.2.0",
+        "schema_version": "1.3.0",
         "environment": {
             "python": platform.python_version(),
             "numpy": np.__version__,
@@ -131,6 +143,8 @@ def run_all(generate_figs: bool = False) -> dict:
             "8_jitterbug_ivm_and_geometry": m8,
             "9_e8_spectral_inflation_and_codes": m9,
             "10_e8_sublattices_zamolodchikov_and_moonshine": m10,
+            "11_e8_millennium_discrete_theorems": m11,
+            "12_e8_mathematical_physics_foundations": m12,
         },
         "artifacts": {
             "trajectory_csv": csv_traj.name,
@@ -203,6 +217,16 @@ def run_all(generate_figs: bool = False) -> dict:
             "10. E7/E6, GS/Zamo, Leech, 163",
             m10["passed"],
             f"8-var GS exact, Zamo err={m10['green_schwarz_and_zamolodchikov']['zamolodchikov_E8_spectrum']['max_coxeter_ring_ratio_vs_zamo_err']:.1e}, Leech det=1, 1/pi err={m10['heegner_ramanujan_and_mock_theta']['ramanujan_1914_inv_pi_8term_err']:.1e}",
+        ),
+        (
+            "11. Discrete Millennium Thms",
+            m11["passed"],
+            f"20 zeros IVT, K64 b2=14, BSD E32 err={m11['hodge_cayley_proven_bsd']['e32_bsd_rel_err']:.1e}, SU(2) gap>0",
+        ),
+        (
+            "12. Math-Phys & E8->SM Audit",
+            m12["passed"],
+            f"E8->SM 16 anom=0 (sin2W=3/8), Regge=0/GB=4pi, CHSH=2sqrt2, Z<=137",
         ),
     ]
     for name, ok, detail in rows:

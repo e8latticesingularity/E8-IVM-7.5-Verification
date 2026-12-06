@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use these verification scripts or results, please cite this software archive and the companion treatise."
 title: "E8-IVM-7.5-Verification: Symbolic and Numerical Proof Archive for E8->H4(+)H4 Projections, 7.5-Degree (pi/24) Quantization, and Discrete IVM Graph Laplacians"
 type: software
-version: 1.2.0
+version: 1.3.0
 date-released: 2026-12-06
 license-url: "https://github.com/e8latticesingularity/E8-IVM-7.5-Verification/blob/main/LICENSE"
 repository-code: "https://github.com/e8latticesingularity/E8-IVM-7.5-Verification"
