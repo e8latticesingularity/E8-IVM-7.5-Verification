@@ -43,6 +43,11 @@
       "scheme": "doi"
     },
     {
+      "identifier": "https://e8latticesingularity.com/",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
       "identifier": "https://github.com/e8latticesingularity/E8-Lattice-Singularity-The-Geometric-Architecture-of-our-Universe",
       "relation": "isSupplementTo",
       "scheme": "url"
