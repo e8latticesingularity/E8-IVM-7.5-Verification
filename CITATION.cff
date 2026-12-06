@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use these verification scripts or results, please cite this software archive and the companion treatise."
+title: "E8-IVM-7.5-Verification: Symbolic and Numerical Proof Archive for E8->H4(+)H4 Projections, 7.5-Degree (pi/24) Quantization, and Discrete IVM Graph Laplacians"
+type: software
+version: 1.0.0
+date-released: 2026-12-06
+license: MIT
+repository-code: "https://github.com/e8latticesingularity/E8-IVM-7.5-Verification"
+authors:
+  - family-names: "Csonka"
+    given-names: "György Zbigniew"
+keywords:
+  - "E8 lattice"
+  - "F4 root system"
+  - "H4 600-cell"
+  - "cut-and-project"
+  - "phason flip"
+  - "discrete graph Laplacian"
+  - "isospectrality"
+  - "computational mathematics"
+references:
+  - type: book
+    title: "The E8 Lattice Singularity: The Geometric Architecture of our Universe"
+    authors:
+      - family-names: "Csonka"
+        given-names: "György Zbigniew"
+    url: "https://zenodo.org/records/24789023"

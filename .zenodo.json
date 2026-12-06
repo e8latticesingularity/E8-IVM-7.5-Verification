@@ -1,0 +1,39 @@
+{
+  "title": "E8-IVM-7.5-Verification: Symbolic and Numerical Proof Archive for E8->H4(+)H4 Projections, F4/Spin(2) 7.5-Degree (pi/24) Quantization, and Discrete IVM Graph Laplacians",
+  "upload_type": "software",
+  "description": "Reproducible symbolic (SymPy) and high-precision numerical (NumPy/SciPy) verification suite establishing: (1) E8 unimodularity, Coxeter spectrum (h=30), theta series N(4)=2160, and Dedekind eta T-transformation phase exp(2i*pi/24); (2) exact Q(sqrt(5)) orthogonal cut-and-project E8 -> H4(+)H4 via an integer involutory matrix S (S^2 = 5I_8) into dual regular 4D 600-cells with Galois shell swap and Acceptance Window W; (3) exact orthogonal folding E8 -> F4 (48 roots), F4 outer-duality half-Coxeter automorphism of order 24 (exact 15 deg Coxeter plane rotation), and Spin(2) chiral double-cover quantization at theta = pi/24 = 7.5 deg (order 48); and (4) exact symbolic characteristic polynomial of the 13-node Vector Equilibrium Laplacian, full 63-vertex/240-edge/64-tetrahedron IVM Laplacian spectrum, exact 48-element O_h automorphism commutation, and 48-step 7.5 deg phason-flip isospectrality with negative controls.",
+  "creators": [
+    {
+      "name": "Csonka, György Zbigniew",
+      "affiliation": "Independent Researcher (E8 Lattice Singularity Project)"
+    }
+  ],
+  "keywords": [
+    "E8 lattice",
+    "H4 600-cell",
+    "F4 root system",
+    "cut-and-project",
+    "quasicrystal phason",
+    "Spin(2) double cover",
+    "isotropic vector matrix",
+    "64-tetrahedron",
+    "discrete graph Laplacian",
+    "isospectrality",
+    "Dedekind eta function",
+    "reproducible computational mathematics"
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "identifier": "https://zenodo.org/records/24789023",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/e8latticesingularity/E8-Lattice-Singularity-The-Geometric-Architecture-of-our-Universe",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

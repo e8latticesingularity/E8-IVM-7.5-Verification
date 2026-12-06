@@ -1,0 +1,383 @@
+{
+  "schema_version": "1.0.0",
+  "environment": {
+    "python": "3.14.8",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sympy": "1.14.0"
+  },
+  "all_modules_passed": true,
+  "modules": {
+    "1_e8_root_system": {
+      "module": "e8_root_system",
+      "passed": true,
+      "root_count": 240,
+      "d8_integer_roots": 112,
+      "s_plus_spinor_roots": 128,
+      "max_norm_sq_error": 0.0,
+      "inner_product_spectrum": [
+        -2,
+        -1,
+        0,
+        1,
+        2
+      ],
+      "kissing_number": 56,
+      "root_graph_edges": 6720,
+      "weyl_reflection_closed": true,
+      "cartan_det_exact": 1,
+      "cartan_leading_principal_minors": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        4,
+        1
+      ],
+      "coxeter_number": 30,
+      "coxeter_order_30_error": 0.0,
+      "coxeter_exponents": [
+        1,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29
+      ],
+      "coxeter_eigen_angles_deg": [
+        -156.0,
+        -132.0,
+        -84.0,
+        -12.0,
+        12.0,
+        84.0,
+        132.0,
+        156.0
+      ],
+      "coxeter_plane_ring_radii": [
+        0.238235,
+        0.385473,
+        0.473861,
+        0.572925,
+        0.704294,
+        0.766723,
+        0.927011,
+        1.139572
+      ],
+      "coxeter_plane_ring_counts": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "eight_concentric_30gons": true,
+      "theta_series_shells": {
+        "N(0)": 1,
+        "N(2)_enumerated": 240,
+        "N(2)_E4": 240,
+        "N(4)_enumerated": 2160,
+        "N(4)_int": 1136,
+        "N(4)_half": 1024,
+        "N(4)_E4": 2160,
+        "matches_E4": true
+      },
+      "ramanujan_tau": {
+        "1": 1,
+        "2": -24,
+        "3": 252,
+        "4": -1472,
+        "5": 4830,
+        "6": -6048
+      },
+      "dedekind_eta_T_phase": {
+        "angle_deg": 15.0,
+        "spinor_half_angle_deg": 7.5,
+        "phase_error": 1.1102230246251565e-16
+      }
+    },
+    "2_e8_h4_cut_and_project": {
+      "module": "e8_h4_cut_and_project",
+      "passed": true,
+      "symbolic_S_checks": {
+        "symmetric": true,
+        "S_sq_equals_5I": true,
+        "trace_zero": true,
+        "det_S": 625,
+        "P_par_idempotent": true,
+        "P_perp_idempotent": true,
+        "P_par_P_perp_zero": true,
+        "P_par_plus_P_perp_I": true,
+        "rank_par": 4,
+        "rank_perp": 4,
+        "R1_sq_exact_Q_sqrt5": true,
+        "R2_sq_exact_Q_sqrt5": true,
+        "exact_alphaT_S_alpha_values": [
+          -2,
+          2
+        ],
+        "exact_shell_counts": [
+          120,
+          120
+        ]
+      },
+      "so8_orthonormality_error": 3.3306690738754696e-16,
+      "so8_determinant": 0.9999999999999999,
+      "max_norm_conservation_error": 1.3322676295501878e-15,
+      "galois_shell_swap_exact": true,
+      "acceptance_window": {
+        "W_bound_sq": 0.7639320225002103,
+        "R2_sq_inside": 0.5527864045000419,
+        "R1_sq_outside": 1.4472135954999577,
+        "selected_roots": 120,
+        "matches_outer_600_cell_exact": true
+      },
+      "six_hundred_cells": {
+        "E_par_outer": {
+          "vertices": 120,
+          "edges": 720,
+          "triangles": 1200,
+          "uniform_degree_12": true,
+          "expected_radius": 1.2030019100150913,
+          "max_radius_error": 2.220446049250313e-16,
+          "edge_length": 0.7434960689203689
+        },
+        "E_par_inner": {
+          "vertices": 120,
+          "edges": 720,
+          "triangles": 1200,
+          "uniform_degree_12": true,
+          "expected_radius": 0.7434960689203689,
+          "max_radius_error": 2.220446049250313e-16,
+          "edge_length": 0.4595058410947223
+        },
+        "E_perp_outer": {
+          "vertices": 120,
+          "edges": 720,
+          "triangles": 1200,
+          "uniform_degree_12": true,
+          "expected_radius": 1.2030019100150913,
+          "max_radius_error": 4.440892098500626e-16,
+          "edge_length": 0.7434960689203689
+        },
+        "E_perp_inner": {
+          "vertices": 120,
+          "edges": 720,
+          "triangles": 1200,
+          "uniform_degree_12": true,
+          "expected_radius": 0.7434960689203689,
+          "max_radius_error": 3.3306690738754696e-16,
+          "edge_length": 0.4595058410947223
+        }
+      }
+    },
+    "3_f4_7_5_rotation": {
+      "module": "f4_7_5_rotation",
+      "passed": true,
+      "e8_to_f4_folding": {
+        "p_fold_orthonormality_error": 2.220446049250313e-16,
+        "total_roots": 48,
+        "long_roots_c24": 24,
+        "short_roots_c24_dual": 24,
+        "crystallographic_integrality_error": 1.1102230246251565e-16,
+        "weyl_reflection_closed": true,
+        "f4_cartan_det_exact": 1
+      },
+      "f4_coxeter_and_duality_quantization": {
+        "coxeter_number_h_F4": 12,
+        "w_F4_order_12_error": 0.0,
+        "w_F4_coxeter_plane_angle_deg": 30.000000000000018,
+        "T_dual_det": 1.0,
+        "T_dual_swaps_c24_and_dual": true,
+        "h_half_order": 24,
+        "h_half_order_24_error": 5.023759186428833e-15,
+        "h_half_det": 1.0,
+        "h_half_preserves_48_unit_roots": true,
+        "h_half_coxeter_plane_angle_deg": -14.999999999999954,
+        "coxeter_plane_unique_rays": 24,
+        "max_ray_spacing_error_from_15_deg": 0.0
+      },
+      "spin2_double_cover_7_5_deg_exact": {
+        "theta_vec_rad": "pi/12",
+        "theta_vec_deg": 15.0,
+        "theta_spin_rad": "pi/24",
+        "theta_spin_deg": 7.5,
+        "spin_order": 48,
+        "h_tilde_pow_24_equals_minus_I": true,
+        "h_tilde_pow_48_equals_plus_I": true,
+        "adjoint_double_cover_exact": true
+      },
+      "gear_ratio_identities": {
+        "kappa_exact": "15/2",
+        "kappa_float": 7.5,
+        "240_over_32": 7.5,
+        "120_over_48_times_3": 7.5,
+        "48_times_7_5_deg": 360.0,
+        "modulo_closure_240_mod_240": 0,
+        "all_exact": true
+      },
+      "stroboscopic_48_step_benchmark": {
+        "steps": 48,
+        "ivm_360_closure_error": 2.4492935982947064e-16,
+        "acceptance_window_constant_120_roots": true,
+        "total_phason_handoffs_48_steps": 1626,
+        "mean_tether_dist_over_cycle": 3.3323767726299662,
+        "min_unique_bearers": 59,
+        "max_unique_bearers": 63
+      }
+    },
+    "4_ivm_laplacian": {
+      "module": "ivm_laplacian",
+      "passed": true,
+      "d4_to_a3_slice": {
+        "d4_roots": 24,
+        "a3_ve_vertices": 12,
+        "a3_perimeter_edges": 24,
+        "verified": true
+      },
+      "ve_core_13": {
+        "vertices": 13,
+        "edges": 36,
+        "trace": 72,
+        "symbolic_charpoly": "lambda*(lambda - 13)*(lambda - 7)**5*(lambda - 5)**3*(lambda - 3)**3",
+        "symbolic_charpoly_exact_match": true,
+        "a1g_breathing_eigenvalue_13_exact": true,
+        "numerical_spectrum": [
+          0.0,
+          3.0,
+          3.0,
+          3.0,
+          5.0,
+          5.0,
+          5.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          13.0
+        ],
+        "max_spectral_error_vs_exact": 6.217248937900877e-15,
+        "oh_48_automorphism_exact": true
+      },
+      "ivm_64_tetrahedron": {
+        "vertices": 63,
+        "edges": 240,
+        "regular_k4_tetrahedra": 64,
+        "complete_interior_octahedra": 14,
+        "degree_histogram": {
+          "3": 8,
+          "5": 12,
+          "8": 30,
+          "12": 13
+        },
+        "trace": 480,
+        "zero_modes": 1,
+        "fiedler_algebraic_connectivity": 1.1720073041390233,
+        "max_eigenvalue": 14.55678839133615,
+        "spectrum": [
+          0.0,
+          1.1720073041,
+          1.1720073041,
+          1.1720073041,
+          1.8736604974,
+          1.8736604974,
+          1.8736604974,
+          2.2087121525,
+          3.1223794569,
+          3.4027785775,
+          3.4027785775,
+          3.4027785775,
+          3.8606962407,
+          3.8606962407,
+          3.8606962407,
+          4.0980263301,
+          4.0980263301,
+          4.3483152984,
+          4.3483152984,
+          4.3483152984,
+          5.3990075437,
+          6.208128253,
+          6.208128253,
+          6.208128253,
+          6.5656557924,
+          6.5656557924,
+          6.7912878475,
+          7.4015632532,
+          7.4015632532,
+          7.4015632532,
+          7.9848749961,
+          7.9848749961,
+          7.9848749961,
+          8.9257811815,
+          9.0,
+          9.0,
+          9.0,
+          9.0,
+          9.0,
+          9.0905345097,
+          9.0905345097,
+          9.0905345097,
+          9.2382701823,
+          9.2382701823,
+          9.2382701823,
+          10.0391051091,
+          10.5625660709,
+          10.5625660709,
+          10.5625660709,
+          10.7795294862,
+          10.7795294862,
+          11.6696447984,
+          11.6696447984,
+          11.6696447984,
+          12.773545499,
+          12.773545499,
+          12.773545499,
+          14.4134145193,
+          14.4134145193,
+          14.4134145193,
+          14.5137267089,
+          14.5567883913,
+          14.5567883913
+        ],
+        "oh_48_automorphism_exact": true
+      },
+      "isospectrality_48_steps_7_5_deg": {
+        "steps_verified": 48,
+        "angular_step_deg": 7.5,
+        "all_48_adjacency_exact": true,
+        "max_edge_length_distortion": 4.440892098500626e-16,
+        "max_eigenvalue_drift": 2.842170943040401e-14,
+        "max_heat_kernel_trace_drift": 1.0969003483296547e-13,
+        "heat_times_tested": [
+          0.01,
+          0.1,
+          0.5,
+          1.0,
+          5.0
+        ]
+      },
+      "negative_control_single_broken_edge": {
+        "max_eigenvalue_shift": 0.34829639047190053,
+        "trace_delta": -2,
+        "break_detected": true
+      }
+    }
+  },
+  "artifacts": {
+    "trajectory_csv": "stroboscopic_48_step.csv",
+    "spectrum_csv": "laplacian_64tet_spectrum.csv",
+    "figures": [
+      "fig1_e8_coxeter_and_f4_duality.png",
+      "fig2_laplacian_spectra_and_isospectrality.png",
+      "fig3_h4_shells_and_48step_trajectory.png"
+    ]
+  }
+}
