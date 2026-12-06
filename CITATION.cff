@@ -8,7 +8,8 @@ license-url: "https://github.com/e8latticesingularity/E8-IVM-7.5-Verification/bl
 repository-code: "https://github.com/e8latticesingularity/E8-IVM-7.5-Verification"
 url: "https://e8latticesingularity.com/"
 authors:
-  - family-names: "Csonka"
+  - name-particle: "Dr."
+    family-names: "Csonka"
     given-names: "György Zbigniew"
 keywords:
   - "E8 lattice"
@@ -23,7 +24,8 @@ references:
   - type: book
     title: "The E8 Lattice Singularity: The Geometric Architecture of our Universe"
     authors:
-      - family-names: "Csonka"
+      - name-particle: "Dr."
+        family-names: "Csonka"
         given-names: "György Zbigniew"
     doi: "10.5281/zenodo.24789023"
     url: "https://doi.org/10.5281/zenodo.24789023"

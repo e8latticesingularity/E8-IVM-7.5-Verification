@@ -120,4 +120,4 @@ This repository already includes `.zenodo.json` and `CITATION.cff` formatted for
 
 If you reference these verification scripts or computational proofs, please cite both this software archive (`CITATION.cff`) and the companion manuscript:
 
-- Csonka, György Zbigniew (2026). *The E8 Lattice Singularity: The Geometric Architecture of our Universe*. Zenodo. https://doi.org/10.5281/zenodo.24789023 (Concept DOI: `10.5281/zenodo.22111500`)
+- Dr. Csonka György Zbigniew (2026). *The E8 Lattice Singularity: The Geometric Architecture of our Universe*. Zenodo. https://doi.org/10.5281/zenodo.24789023 (Concept DOI: `10.5281/zenodo.22111500`)
