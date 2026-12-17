@@ -12,7 +12,7 @@
 - **YouTube Channel:** [https://www.youtube.com/@E8LatticeSingularity/playlists](https://www.youtube.com/@E8LatticeSingularity/playlists)
 - **arXiv-Style Manuscript `v20` Synced (33 Formal Theorems, 37 pages):** [paper/E8 IVM 7.5 ArXiv Manuscript v20 Synced.pdf](paper/E8%20IVM%207.5%20ArXiv%20Manuscript%20v20%20Synced.pdf) ([LaTeX source](paper/e8_ivm_7_5_arxiv_manuscript_v20_synced.tex) | [Markdown edition](paper/E8_IVM_7_5_ArXiv_v20.md))
 - **Experimental Verification Blueprint (`376.6 ueV` Phason Axion at `91.05 GHz` MADMAX & `19.603 TeV` $E_\perp$ Relic at CTAO):** [blueprints/Experimental Verification Blueprint The 376.6 ueV E8 Phason Axion at 91.05 GHz.pdf](blueprints/Experimental%20Verification%20Blueprint%20The%20376.6%20ueV%20E8%20Phason%20Axion%20at%2091.05%20GHz.pdf) ([LaTeX source](blueprints/experimental_verification_blueprint_the_376_6_uev_e8_phason_axion_at_91_05_ghz.tex) | [Markdown edition](blueprints/experimental_verification_blueprint_e8_two_component_dark_sector.md))
-- **Compiled Preprint PDF with Embedded High-Res Figures (32 Theorems, 36 pages, 10 figures):** [paper/E8_IVM_7_5_ArXiv_Preprint.pdf](paper/E8_IVM_7_5_ArXiv_Preprint.pdf) ([LaTeX source](paper/E8_IVM_7_5_ArXiv_Preprint.tex))
+- **Compiled Preprint PDF with Embedded High-Res Figures (33 Theorems, 38 pages, 10 figures):** [paper/E8_IVM_7_5_ArXiv_Preprint.pdf](paper/E8_IVM_7_5_ArXiv_Preprint.pdf) ([LaTeX source](paper/E8_IVM_7_5_ArXiv_Preprint.tex))
 - **Version 21 Addendum (Poincaré Conjecture, $E_8$ Smoothness Obstruction, & 4D Topology):** [paper/the_e8_lattice_singularity_v21_poincare_conjecture_and_e8_obstruction.md](paper/the_e8_lattice_singularity_v21_poincare_conjecture_and_e8_obstruction.md)
 
 > **Epistemic Scope & arXiv Standards:** Every check in this repository strictly separates **(A) exact algebraic, group-theoretic, and spectral theorems**—verified symbolically via SymPy and numerically to IEEE-754 precision ($\le 10^{-13}$)—from **(B) numerical dynamical projection benchmarks** and **negative-control falsification tests**. No assertions are hardcoded or mocked; every number and figure is recomputed from first principles.
@@ -115,8 +115,8 @@ E8-IVM-7.5-Verification/
 │   ├── E8 IVM 7.5 ArXiv Manuscript v20 Synced.pdf # Compiled v20-synced manuscript PDF (37 pages)
 │   ├── E8_IVM_7_5_ArXiv_v20.md                    # Markdown edition of the 33-theorem v20 manuscript
 │   ├── the_e8_lattice_singularity_v21_poincare_conjecture_and_e8_obstruction.md # v21 Addendum: Poincaré Conjecture, E8 obstruction & 4D smoothness
-│   ├── E8_IVM_7_5_ArXiv_Preprint.tex              # Legacy 32-theorem LaTeX source
-│   └── E8_IVM_7_5_ArXiv_Preprint.pdf              # Legacy 36-page PDF with embedded figures
+│   ├── E8_IVM_7_5_ArXiv_Preprint.tex              # Illustrated 33-theorem LaTeX source
+│   └── E8_IVM_7_5_ArXiv_Preprint.pdf              # Compiled 38-page PDF with 10 embedded high-res figures
 ├── blueprints/
 │   ├── experimental_verification_blueprint_e8_two_component_dark_sector.md             # MADMAX 91.05 GHz axion + CTAO 19.603 TeV relic blueprint (MD)
 │   ├── experimental_verification_blueprint_the_376_6_uev_e8_phason_axion_at_91_05_ghz.tex # Experimental verification blueprint (LaTeX)

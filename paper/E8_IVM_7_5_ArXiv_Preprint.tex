@@ -1,9 +1,10 @@
 \documentclass[11pt,a4paper]{article}
 
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
 \usepackage[margin=2.4cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Serif}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs,array,tabularx}
 \usepackage{graphicx}
@@ -17,9 +18,7 @@
   citecolor=blue!60!black,
   urlcolor=blue!60!black,
   pdftitle={Algebraic, Modular, Octonionic, Coding-Theoretic, Spectral, and Mathematical-Physics Proofs of E8 Lattice Geometry, 7.5-Degree (pi/24) Quantization, Leech Lattice Construction, and Isospectral IVM Laplacians},
-  pdfauthor={Dr. Csonka Gyorgy Zbigniew},
-  pdfsubject={E8 lattice, Hamming Construction A, Viazovska kernels, Icosian ring, H4 600-cell, F4 folding, 7.5-degree Spin(2) quantization, Fano G2 calibration, VOA character, Gosset Laplacian, Kirchhoff trees, Zamolodchikov E8 spectrum, Green-Schwarz cancellation, Turyn Leech lattice, Hardy Z(t), IVM simplicial Hodge, Spin(7) Cayley 4-form, BSD E32, SU(2) lattice Wilson gap, E8 Standard Model branching, Regge calculus, Tsirelson CHSH},
-  pdfkeywords={E8 lattice, Hamming code, Viazovska magic function, icosians, H4 600-cell, F4 root system, 7.5 degree rotation, Fano plane, G2 3-form, Cayley 4-form, discrete graph Laplacian, simplicial Hodge theory, Kirchhoff spanning trees, Zamolodchikov E8 masses, Green-Schwarz anomaly, Turyn Leech lattice, Heegner 163, Ramanujan mock theta, Hardy Z function, BSD elliptic curve, SU(2) Wilson string tension, E8 GUT anomaly cancellation, Regge calculus, Tsirelson bound}
+  pdfauthor={Dr. Csonka Gyorgy Zbigniew}
 ]{hyperref}
 
 \theoremstyle{plain}
@@ -45,6 +44,14 @@
 \newcommand{\Vol}{\operatorname{Vol}}
 \newcommand{\Aut}{\operatorname{Aut}}
 
+\newcommand{\includearxivfig}[2]{%
+  \IfFileExists{#1}{%
+    \includegraphics[width=\textwidth]{#1}%
+  }{%
+    \fbox{\parbox{0.92\textwidth}{\centering\vspace{1.0cm}\textbf{Figure Asset:} \texttt{#2}\\[4pt]\small (Automatically rendered when compiled with the companion \texttt{results/} figure archive.)\vspace{1.0cm}}}%
+  }%
+}
+
 \title{\bfseries Algebraic, Modular, Octonionic, Coding-Theoretic, Spectral, and Mathematical-Physics Proofs of $E_8$ Lattice Geometry, $7.5^\circ$ ($\pi/24$) Quantization, the Turyn Leech Lattice, and Isospectral IVM Laplacians}
 
 \author{
@@ -57,10 +64,10 @@
 \maketitle
 
 \begin{abstract}
-We present a self-contained, machine-verified mathematical compendium of thirty-two formal theorems across twelve independent modules establishing the algebraic, modular, coding-theoretic, octonionic, polytopal, kinematic, spectral, and mathematical-physics backbone of the companion monograph \emph{The $E_8$ Lattice Singularity} (Zenodo DOI \href{https://doi.org/10.5281/zenodo.24789023}{10.5281/zenodo.24789023}). Every theorem is proved analytically and verified via exact symbolic algebra (\texttt{SymPy}), 50--65-digit arithmetic (\texttt{mpmath}), and IEEE-754 linear algebra (\texttt{NumPy}/\texttt{SciPy}): $E_8$ unimodularity, $h=30$ Coxeter rings, and $\Theta_{\Gamma_8}=E_4$; $\mathrm{SL}(2,\Z)$ $S$-duality at $\tau_\phi=i\ln\phi/(2\pi)$ ($\le 2.5\times 10^{-50}$), Kepler $\pi_\phi=4/\sqrt{\phi}$ packing locks, the $E_8$ VOA character $\mathrm{ch}_{V_{\Gamma_8}}=j^{1/3}$, Ramanujan ODEs, Rogers--Ramanujan $R(e^{-2\pi})=\sqrt{\phi+2}-\phi$ ($\le 3.9\times 10^{-62}$), and partition congruences mod $5,7,11,691$; Hamming $[8,4,4]$ Construction~A, Jacobi theta identities, $E_8$ Epstein zeta symmetry $\xi_{E_8}(s)=\xi_{E_8}(4-s)$, and Viazovska's Fourier kernels ($\varphi_0,\psi_I$, err $\le 10^{-59}$); exact integer $E_8\to H_4^\parallel\oplus H_4^\perp$ cut-and-project, unimodular Golden inflation $\mathbf{T}_\Phi$, and HNF proof of $\Icos\cong\Gamma_8$; integer $Cl_{8,0}$, $\mathrm{Spin}(8)$ triality, 21-variable $G_2$ calibration, $|\Aut(\mathrm{PG}(2,2))|=168$, and $[e_5,e_6,e_7]=2e_4$; $E_8\to F_4$ folding and order-48 $\mathrm{Spin}(2)$ $7.5^\circ=\pi/24$ quantization; Gosset $240\times 240$ and $\Z[x]$-factored $\Delta_{64}$ spectra, 49-digit Kirchhoff trees, 48-step $7.5^\circ$ isospectrality, $[1,1,1]$ $A_2$ projection, IVM Brillouin CFL ($\lambda_{\max}=8/\ell^2$), and rigid Jitterbug lock ($V=5\sqrt{2}\phi^2$); $E_7/E_6/D_5/A_4$ sublattices, Milnor 16D tori, 8-variable Green--Schwarz factorization, Zamolodchikov's 8 $E_8$ masses matching all 8 Coxeter rings ($\le 1.8\times 10^{-15}$), a 24D Turyn Leech lattice $\Lambda_{24}$ ($\det=1$, rootless), Heegner $163$, Ramanujan $1/\pi$ ($\le 4.6\times 10^{-65}$), mock theta $f(1^-)=4/3$, Rodrigues inversion, Twistor/MERA, $E_8$ CVP, and BRST $(24,1)$; discrete/analytic theorems underlying the Millennium sections---Riemann $\xi(s)=\xi(1-s)$, Mellin--$\Theta_{\Gamma_8}$ bridge, Hardy $Z(t)$ proof of 20 critical-line zeros, simplicial $\mathcal{K}_{64}$ homology ($\beta_2=14$) with global discrete Navier--Stokes enstrophy bounds, 8D Hodge $\star_8$ and $\mathrm{Spin}(7)$ Cayley calibration, proven BSD for $E_{32}$ ($j=1728$, err $1.2\times 10^{-61}$) and $E_{37}$, $\mathrm{SU}(2)$ Wilson string tension $\sigma(\beta)>0$, Collatz drift, and 3-SAT $\le_p$ Subset-Sum---plus root-level $E_8\supset\mathrm{SM}$ anomaly cancellation ($\sin^2\theta_W^{\mathrm{GUT}}=\frac{3}{8}$), flat IVM Regge calculus and Gauss--Bonnet $=4\pi$, Tsirelson CHSH $2\sqrt{2}$, Berry phase $-\pi$, exact LQG roots, Koide $45^\circ$, Dirac $Z\le 137$, and $\mathcal{G}_{64}$ min-cut scaling. Explicit remarks strictly separate proved theorems from open Clay Millennium problems and non-proof empirical comparisons.
+We present a self-contained, machine-verified mathematical compendium of thirty-three formal theorems across twelve independent modules establishing the algebraic, modular, coding-theoretic, octonionic, polytopal, kinematic, spectral, and mathematical-physics backbone of the companion monograph \emph{The $E_8$ Lattice Singularity} (Zenodo DOI \href{https://doi.org/10.5281/zenodo.24789023}{10.5281/zenodo.24789023}). Every theorem is proved analytically and verified via exact symbolic algebra (\texttt{SymPy}), 50--65-digit arithmetic (\texttt{mpmath}), and IEEE-754 linear algebra (\texttt{NumPy}/\texttt{SciPy}): $E_8$ unimodularity, $h=30$ Coxeter rings, and $\Theta_{\Gamma_8}=E_4$; $\mathrm{SL}(2,\Z)$ $S$-duality at $\tau_\phi=i\ln\phi/(2\pi)$ ($\le 2.5\times 10^{-50}$), Kepler $\pi_\phi=4/\sqrt{\phi}$ packing locks, the $E_8$ VOA character $\mathrm{ch}_{V_{\Gamma_8}}=j^{1/3}$, Ramanujan ODEs, Rogers--Ramanujan $R(e^{-2\pi})=\sqrt{\phi+2}-\phi$ ($\le 3.9\times 10^{-62}$), and partition congruences mod $5,7,11,691$; Hamming $[8,4,4]$ Construction~A, Jacobi theta identities, $E_8$ Epstein zeta symmetry $\xi_{E_8}(s)=\xi_{E_8}(4-s)$, and Viazovska's Fourier kernels ($\varphi_0,\psi_I$, err $\le 10^{-59}$); exact integer $E_8\to H_4^\parallel\oplus H_4^\perp$ cut-and-project, unimodular Golden inflation $\mathbf{T}_\Phi$, and HNF proof of $\Icos\cong\Gamma_8$; integer $Cl_{8,0}$, $\mathrm{Spin}(8)$ triality, 21-variable $G_2$ calibration, $|\Aut(\mathrm{PG}(2,2))|=168$, and $[e_5,e_6,e_7]=2e_4$; $E_8\to F_4$ folding and order-48 $\mathrm{Spin}(2)$ $7.5^\circ=\pi/24$ quantization; Gosset $240\times 240$ and $\Z[x]$-factored $\Delta_{64}$ spectra, 49-digit Kirchhoff trees, 48-step $7.5^\circ$ isospectrality, $[1,1,1]$ $A_2$ projection, IVM Brillouin CFL ($\lambda_{\max}=8/\ell^2$), and rigid Jitterbug lock ($V=5\sqrt{2}\phi^2$); $E_7/E_6/D_5/A_4$ sublattices, Milnor 16D tori, 8-variable Green--Schwarz factorization, Zamolodchikov's 8 $E_8$ masses matching all 8 Coxeter rings ($\le 1.8\times 10^{-15}$), a 24D Turyn Leech lattice $\Lambda_{24}$ ($\det=1$, rootless), Heegner $163$, Ramanujan $1/\pi$ ($\le 4.6\times 10^{-65}$), mock theta $f(1^-)=4/3$, Rodrigues inversion, Twistor/MERA, $E_8$ CVP, and BRST $(24,1)$; discrete/analytic theorems underlying the Millennium sections---Riemann $\xi(s)=\xi(1-s)$, Mellin--$\Theta_{\Gamma_8}$ bridge, Hardy $Z(t)$ proof of 20 critical-line zeros, simplicial $\mathcal{K}_{64}$ homology ($\beta_2=14$) with global discrete Navier--Stokes enstrophy bounds, 8D Hodge $\star_8$ and $\mathrm{Spin}(7)$ Cayley calibration, proven BSD for $E_{32}$ ($j=1728$, err $1.2\times 10^{-61}$) and $E_{37}$, $\mathrm{SU}(2)$ Wilson string tension $\sigma(\beta)>0$, Collatz drift, and 3-SAT $\le_p$ Subset-Sum---plus root-level $E_8\supset\mathrm{SM}$ anomaly cancellation ($\sin^2\theta_W^{\mathrm{GUT}}=\frac{3}{8}$), flat IVM Regge calculus and Gauss--Bonnet $=4\pi$, Tsirelson CHSH $2\sqrt{2}$, Berry phase $-\pi$, exact LQG roots, Koide $45^\circ$, Dirac $Z\le 137$, $\mathcal{G}_{64}$ min-cut scaling, and Golden-Pi Hawking radiation Smarr invariance with the two-tier $1729\to 144$ black hole floor. Explicit remarks strictly separate proved theorems from open Clay Millennium problems and non-proof empirical comparisons.
 \end{abstract}
 
-\noindent\textbf{Keywords:} $E_8$ lattice; Viazovska kernels; icosians; $H_4$ 600-cell; $7.5^\circ$ ($\pi/24$) quantization; Fano $G_2$ \& Cayley forms; simplicial Hodge homology; Kirchhoff trees; Zamolodchikov $E_8$; Turyn Leech lattice; Hardy $Z(t)$; BSD $E_{32}$; $\mathrm{SU}(2)$ lattice gap; $E_8\supset\mathrm{SM}$; Regge calculus; Tsirelson CHSH.
+\noindent\textbf{Keywords:} $E_8$ lattice; Viazovska kernels; icosians; $H_4$ 600-cell; $7.5^\circ$ ($\pi/24$) quantization; Fano $G_2$ \& Cayley forms; simplicial Hodge homology; Kirchhoff trees; Zamolodchikov $E_8$; Turyn Leech lattice; Hardy $Z(t)$; BSD $E_{32}$; $\mathrm{SU}(2)$ lattice gap; $E_8\supset\mathrm{SM}$; Regge calculus; Tsirelson CHSH; Hawking radiation.
 
 \noindent\textbf{MSC 2020:} 17B25, 52C23, 11F11, 11G40, 11M06, 05C50, 20F55, 15A66, 17A35, 53C38, 81T25, 83C27, 94B05.
 
@@ -76,8 +83,8 @@ A central structural problem in quasicrystalline geometry and higher-dimensional
 
 The objective of this paper is to isolate and formally prove the \emph{strictly mathematical} backbone of that entire architecture at arXiv peer-review standard, pairing every theorem with an open-source, deterministic, zero-mock computational verification script in the companion GitHub--Zenodo software archive~\cite{csonka2026code}. To maintain strict scientific hygiene, we enforce a sharp boundary between two classes of statements:
 \begin{enumerate}
-  \item \textbf{Exact Theorems (Theorems~\ref{thm:e8}--\ref{thm:koide_dirac_mincut}, 32 theorems across 12 modules):} Algebraic, coding, number-theoretic, arithmetic-geometric, Lie-theoretic, calibrated-geometric, kinematic, combinatorial, spectral, lattice-gauge, and quantum-information identities proved analytically below and verified symbolically via \texttt{SymPy} (exact integer, rational, $\Q(\sqrt{5})$, or multivariate polynomial arithmetic), to 50--65 decimal digits via \texttt{mpmath}, or to IEEE-754 machine epsilon ($\le 10^{-13}$) via \texttt{NumPy}/\texttt{SciPy}.
-  \item \textbf{Audit Remarks, Open-Problem Boundaries, and Non-Proof Empirical Comparisons:} Remarks~\ref{rem:alpha8}, \ref{rem:perturbation}, and \ref{rem:icosian_trace} document three subtle mathematical slips in the printed source monograph detected and corrected during automated verification. Remark~\ref{rem:stroboscopic} documents the 48-step coupled 8D--3D projection benchmark, and Theorem~\ref{thm:laplacian} includes a single-broken-edge negative control. Remark~\ref{rem:open_millennium} draws a strict boundary separating the proved discrete, finite-range, and classical theorems of Section~\ref{sec:millennium_foundations} from the unsolved Clay Millennium Prize problems (which remain open). Finally, Remark~\ref{rem:empirical_audit} and Table~\ref{tab:empirical} transparently audit closed-form physical-constant comparisons from the monograph against CODATA/PDG/Planck data while explicitly classifying them as empirical numerical benchmarks rather than first-principles proofs.
+  \item \textbf{Exact Theorems (Theorems~\ref{thm:e8}--\ref{thm:hawking_two_tier}, 33 theorems across 12 modules):} Algebraic, coding, number-theoretic, arithmetic-geometric, Lie-theoretic, calibrated-geometric, kinematic, combinatorial, spectral, lattice-gauge, and quantum-information identities proved analytically below and verified symbolically via \texttt{SymPy} (exact integer, rational, $\Q(\sqrt{5})$, or multivariate polynomial arithmetic), to 50--65 decimal digits via \texttt{mpmath}, or to IEEE-754 machine epsilon ($\le 10^{-13}$) via \texttt{NumPy}/\texttt{SciPy}.
+  \item \textbf{Audit Remarks, Open-Problem Boundaries, and Non-Proof Empirical Comparisons:} Remarks~\ref{rem:alpha8}, \ref{rem:perturbation}, and \ref{rem:icosian_trace} document three subtle mathematical slips in the earlier printed source monograph detected and corrected during automated verification (and resolved in the \texttt{v20} edition). Remark~\ref{rem:stroboscopic} documents the 48-step coupled 8D--3D projection benchmark, and Theorem~\ref{thm:laplacian} includes a single-broken-edge negative control. Remark~\ref{rem:open_millennium} draws a strict boundary separating the proved discrete, finite-range, and classical theorems of Section~\ref{sec:millennium_foundations} from the unsolved Clay Millennium Prize problems (which remain open). Finally, Remark~\ref{rem:empirical_audit} and Table~\ref{tab:empirical} transparently audit closed-form physical-constant comparisons from the monograph against CODATA/PDG/Planck data while explicitly classifying them as empirical numerical benchmarks rather than first-principles proofs.
 \end{enumerate}
 
 % ==============================================================================
@@ -109,7 +116,7 @@ For (1), integer vectors of squared norm $2$ have two entries $\pm 1$ and six ze
 
 \begin{remark}[Audit Correction 1: Chirality Consistency of $\alpha_8$]
 \label{rem:alpha8}
-In the companion treatise's printed listing of simple roots (Section~1.2 of~\cite{csonka2026zenodo}), $\alpha_8$ was written with a $+\frac{1}{2}$ final entry ($7$ minus signs, lying in the opposite-chirality coset $S^-$). Automated verification detected this immediately because reflecting across an $S^-$ root does not preserve $D_8^+$. Replacing the final entry by $-\frac{1}{2}$ ($8$ minus signs) restores $\alpha_8\in S^+$, preserves all $240$ roots under $w$, and recovers the exact $8\times 30$-gon Coxeter projection.
+In the companion treatise's earlier printed listing of simple roots (Section~1.2 of~\cite{csonka2026zenodo}), $\alpha_8$ was written with a $+\frac{1}{2}$ final entry ($7$ minus signs, lying in the opposite-chirality coset $S^-$). Automated verification detected this immediately because reflecting across an $S^-$ root does not preserve $D_8^+$. Replacing the final entry by $-\frac{1}{2}$ ($8$ minus signs) restores $\alpha_8\in S^+$, preserves all $240$ roots under $w$, and recovers the exact $8\times 30$-gon Coxeter projection (resolved in the \texttt{v20} edition of~\cite{csonka2026zenodo}).
 \end{remark}
 
 % ==============================================================================
@@ -247,7 +254,7 @@ Items (1) and (4) are verified identically in exact rational $q$-series through 
 
 \begin{remark}[Audit Correction 2: Logarithmic vs.\ Linear $O(\delta_\phi^2)$ Terms at $\tau_0=i$]
 \label{rem:perturbation}
-In Section~7.1 (Subsection~9.3) of~\cite{csonka2026zenodo}, the quadratic coefficients $\frac{9-\pi^2 E_4(i)}{144}\delta_\phi^2$ and $\frac{9-\pi^2 E_4(i)}{6}\delta_\phi^2$ were printed directly for the linear relative shifts $\frac{\eta(q_\phi)-\eta(i)}{\eta(i)}$ and $\frac{\Delta(q_\phi)-\Delta(i)}{\Delta(i)}$, omitting the exponential quadratic term $+\frac{1}{2}(D\ln f)^2\Delta(\ln q)^2$. Those coefficients are exact for $\ln(\eta(q_\phi)/\eta(i))$ and $\ln(\Delta(q_\phi)/\Delta(i))$; for the linear relative ratios, exponentiating adds $+\frac{1}{32}\delta_\phi^2$ and $+18\delta_\phi^2$, giving $\frac{27-2\pi^2 E_4(i)}{288}\delta_\phi^2$ and $\frac{117-\pi^2 E_4(i)}{6}\delta_\phi^2$, which improves accuracy by three orders of magnitude (from $2.88\times 10^{-8}\to 7.54\times 10^{-11}$ for $\eta$ and $1.66\times 10^{-5}\to 2.55\times 10^{-8}$ for $\Delta$).
+In Section~7.1 (Subsection~9.3) of~\cite{csonka2026zenodo}, the quadratic coefficients $\frac{9-\pi^2 E_4(i)}{144}\delta_\phi^2$ and $\frac{9-\pi^2 E_4(i)}{6}\delta_\phi^2$ were printed directly for the linear relative shifts $\frac{\eta(q_\phi)-\eta(i)}{\eta(i)}$ and $\frac{\Delta(q_\phi)-\Delta(i)}{\Delta(i)}$, omitting the exponential quadratic term $+\frac{1}{2}(D\ln f)^2\Delta(\ln q)^2$. Those coefficients are exact for $\ln(\eta(q_\phi)/\eta(i))$ and $\ln(\Delta(q_\phi)/\Delta(i))$; for the linear relative ratios, exponentiating adds $+\frac{1}{32}\delta_\phi^2$ and $+18\delta_\phi^2$, giving $\frac{27-2\pi^2 E_4(i)}{288}\delta_\phi^2$ and $\frac{117-\pi^2 E_4(i)}{6}\delta_\phi^2$, which improves accuracy by three orders of magnitude (from $2.88\times 10^{-8}\to 7.54\times 10^{-11}$ for $\eta$ and $1.66\times 10^{-5}\to 2.55\times 10^{-8}$ for $\Delta$; resolved in the \texttt{v20} edition of~\cite{csonka2026zenodo}).
 \end{remark}
 
 % ==============================================================================
@@ -398,7 +405,7 @@ Constructed and verified symbolically in Module~6 (\path{src/fano_g2_and_icosian
 
 \begin{remark}[Audit Correction 3: Weighted vs.\ Unweighted Trace on the Icosian Ring $\Icos$]
 \label{rem:icosian_trace}
-Theorem~2.1 of~\cite{csonka2026zenodo} wrote the unweighted trace $\operatorname{tr}_{\Q(\sqrt{5})/\Q}(\operatorname{Re}(x\bar{y}))$, which gives squared norm $2$ on $I_{120}$ but squared norm $\phi^{-2}+\phi^2 = 3$ (odd, non-$E_8$) on $\phi^{-1}I_{120}$. Including the positive Galois weight $1+\frac{1}{\sqrt{5}} = \frac{2\phi^2}{\phi+2}$ (equivalently $a+b\sqrt{5}\mapsto 2(a+b)$ as in Conway--Sloane~\cite{conway1999sphere}) restores squared norm $2$ on both $I_{120}$ and $\phi^{-1}I_{120}$, Gram determinant $1$, and exact consistency with the 600-cell radii $R_1, R_2$ of Theorem~\ref{thm:h4}.
+Theorem~2.1 of~\cite{csonka2026zenodo} wrote the unweighted trace $\operatorname{tr}_{\Q(\sqrt{5})/\Q}(\operatorname{Re}(x\bar{y}))$, which gives squared norm $2$ on $I_{120}$ but squared norm $\phi^{-2}+\phi^2 = 3$ (odd, non-$E_8$) on $\phi^{-1}I_{120}$. Including the positive Galois weight $1+\frac{1}{\sqrt{5}} = \frac{2\phi^2}{\phi+2}$ (equivalently $a+b\sqrt{5}\mapsto 2(a+b)$ as in Conway--Sloane~\cite{conway1999sphere}) restores squared norm $2$ on both $I_{120}$ and $\phi^{-1}I_{120}$, Gram determinant $1$, and exact consistency with the 600-cell radii $R_1, R_2$ of Theorem~\ref{thm:h4} (resolved in the \texttt{v20} edition of~\cite{csonka2026zenodo}).
 \end{remark}
 
 % ==============================================================================
@@ -463,7 +470,7 @@ Verified symbolically in Module~6 (\path{src/fano_g2_and_icosian.py}): exhaustiv
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{../results/fig4_modular_sduality_and_fano.png}
+  \includearxivfig{results/fig4_modular_sduality_and_fano.png}{results/fig4\_modular\_sduality\_and\_fano.png}
   \caption{(a) Exponential convergence of direct $q$-series truncation at $q_\phi = \phi^{-1}$ against the exact $\mathrm{SL}(2,\Z)$ $S$-dual closed forms of Theorem~\ref{thm:sduality}, reaching relative accuracy $\le 2.54\times 10^{-50}$ by $N=300$. (b) The seven oriented lines of the Fano plane $\mathrm{PG}(2,2)$ generating the exact integer $16\times 16$ Clifford algebra $Cl_{8,0}$ (Theorem~\ref{thm:clifford}) and the $G_2$ associative calibration 3-form $\varphi$ (Theorem~\ref{thm:fano_g2}).}
   \label{fig:sdual_fano}
 \end{figure}
@@ -510,7 +517,7 @@ Every claim is proved directly in \path{src/f4_7_5_rotation.py}. For (1), projec
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{../results/fig1_e8_coxeter_and_f4_duality.png}
+  \includearxivfig{results/fig1_e8_coxeter_and_f4_duality.png}{results/fig1\_e8\_coxeter\_and\_f4\_duality.png}
   \caption{(a) Projection of the $240$ roots of $E_8$ onto the $m=1$ Coxeter eigenplane ($h=30$), forming $8$ concentric regular $30$-gons. (b) Projection of the $48$ roots of $F_4\subset E_8$ onto the $F_4$ Coxeter plane along $24$ uniformly spaced $15^\circ = \pi/12$ rays, with the chiral $\mathrm{Spin}(2)$ double-cover half-angle $\theta_{\mathrm{spin}} = \pi/24 = 7.5^\circ$ (order $48$).}
   \label{fig:coxeter}
 \end{figure}
@@ -522,7 +529,7 @@ As a reproducible dynamical diagnostic (distinct from the exact Lie-theoretic pr
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{../results/fig3_h4_shells_and_48step_trajectory.png}
+  \includearxivfig{results/fig3_h4_shells_and_48step_trajectory.png}{results/fig3\_h4\_shells\_and\_48step\_trajectory.png}
   \caption{(a) Exact $E_8\to H_4^\parallel\oplus H_4^\perp$ Galois shell swap along $\|\Pi^\parallel\|^2 + \|\Pi^\perp\|^2 = 2$, showing exact selection of the $120$ outer 600-cell roots by the Acceptance Window $W = \{\|\Pi^\perp\|^2 \le 2/\phi^2\}$. (b) 48-step coupled stroboscopic trajectory ($\Delta\theta_{8\mathrm{D}}=1^\circ$, $\Delta\theta_{3\mathrm{D}}=7.5^\circ$) showing constant $120/240$ window membership, per-step bearer handoffs, and mean nearest-root tether distance.}
   \label{fig:h4_traj}
 \end{figure}
@@ -587,7 +594,7 @@ Verified in Module~9 (\path{src/e8_spectral_inflation_and_codes.py}): diagonaliz
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{../results/fig2_laplacian_spectra_and_isospectrality.png}
+  \includearxivfig{results/fig2_laplacian_spectra_and_isospectrality.png}{results/fig2\_laplacian\_spectra\_and\_isospectrality.png}
   \caption{(a) Complete discrete graph Laplacian spectra of the $63$-vertex, $240$-edge $64$-tetrahedron complex $\Delta_{64}$ ($\Tr=480$) and the $13$-node Vector Equilibrium core $\Delta_{\mathrm{VE}}$ ($\{0^1,3^3,5^3,7^5,13^1\}$, $\Tr=72$), compared against a single-broken-edge control. (b) Log-scale spectral and heat-kernel deviation across all $48$ rotation steps ($\theta_k = k\cdot 7.5^\circ$), confirming invariance to $\le 2.84\times 10^{-14}$ versus the $0.3483$ shift of the broken-bond negative control.}
   \label{fig:laplacian}
 \end{figure}
@@ -617,7 +624,7 @@ Verified symbolically and combinatorially in Module~8 (\path{src/jitterbug_ivm_a
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{../results/fig6_voa_thermodynamics_and_brillouin.png}
+  \includearxivfig{results/fig6_voa_thermodynamics_and_brillouin.png}{results/fig6\_voa\_thermodynamics\_and\_brillouin.png}
   \caption{(a) $E_8$ VOA character $\mathrm{ch}_{V_{\Gamma_8}}(i\beta/(2\pi)) = j^{1/3}$ and exact quasi-modular-free internal energy $U(\beta) = -\frac{1}{3}E_6/E_4$ (Theorem~\ref{thm:voa}), exhibiting its unique self-dual minimum $\mathrm{ch}=12$, $U=0$ at $\tau=i$ ($\beta=2\pi$) and Casimir limit $U(\infty)=-1/3$. (b) 3D Brillouin-zone Laplacian dispersion $\ell^2\lambda_{\mathrm{IVM}}(\mathbf{k})$ vs.\ the 6-neighbor Cartesian stencil along $\Gamma\to X\to W\to L\to\Gamma$ (Theorem~\ref{thm:ivm_proj_cfl}), verifying the sharp IVM ceiling $\lambda_{\max}=8/\ell^2$ ($1.5\times$ viscous CFL gain).}
   \label{fig:voa_brillouin}
 \end{figure}
@@ -665,7 +672,7 @@ All identities are proved symbolically in \path{src/jitterbug_ivm_and_geometry.p
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{../results/fig5_jitterbug_and_ivm_a2_projection.png}
+  \includearxivfig{results/fig5_jitterbug_and_ivm_a2_projection.png}{results/fig5\_jitterbug\_and\_ivm\_a2\_projection.png}
   \caption{(a) Exact continuous 3D Jitterbug Synergetic volume $V_{\mathrm{syn}}(\theta)$ and normalized circumradius $R(\theta)/s$ across $\theta\in[0^\circ,60^\circ]$ (Theorem~\ref{thm:jitterbug}), highlighting the pre-contraction volumetric peak at $7.22^\circ$ (adjacent to the $7.5^\circ$ quantum) and the exact Golden-Pi icosahedral phase-lock at $22.24^\circ$ ($V=5\sqrt{2}\phi^2$). (b) Exact $[1,1,1]$ isometric projection of the $63$-vertex $\mathrm{IVM}_{64}$ onto $49$ distinct $A_2$ hexagonal sites colored by 3D stacking multiplicity (Theorem~\ref{thm:ivm_proj_cfl}).}
   \label{fig:jitterbug_a2}
 \end{figure}
@@ -724,7 +731,7 @@ Verified in Module~10 (\texttt{src/e8\_sublattices\_\allowbreak zamolodchikov\_\
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{../results/fig7_gosset_and_zamolodchikov.png}
+  \includearxivfig{results/fig7_gosset_and_zamolodchikov.png}{results/fig7\_gosset\_and\_zamolodchikov.png}
   \caption{(a) Exact $5$-level integer spectrum $\{0^1, 28^8, 48^{35}, 58^{112}, 60^{84}\}$ of the $240\times 240$ Gosset $4_{21}$ $E_8$ root-graph Laplacian $\mathcal{L}_{E_8} = 56I - A_{E_8}$ (Theorem~\ref{thm:gosset_kirchhoff}). (b) Exact coincidence ($\le 1.78\times 10^{-15}$) between Zamolodchikov's $8$ $E_8$ Perron--Frobenius mass ratios $m_k/m_1$ (with $m_2/m_1 = \phi$ observed in $\mathrm{CoNb}_2\mathrm{O}_6$~\cite{coldea2010quantum}) and the $8$ concentric $E_8$ Coxeter-plane ring radii $R_k/R_1$ (Theorem~\ref{thm:gs_zamolodchikov}).}
   \label{fig:gosset_zamo}
 \end{figure}
@@ -792,8 +799,8 @@ Hence, by the Weierstrass $M$-test with $M_n = 4^{-n}$, term-by-term passage to 
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{../results/fig8_epstein_heegner_and_mock_theta.png}
-  \caption{(a) Exponential convergence of Ramanujan's 1914 modular $1/\pi$ series (~8 decimal digits per term, reaching $4.6\times 10^{-65}$ in $N=8$ terms). (b) Behavior of Ramanujan's 3rd-order mock theta function $f(q)$ on $(-1,1)$, confirming exact AM--GM dominated convergence $f(q)\uparrow \frac{4}{3}$ as $q\to 1^-$ versus boundary divergence as $q\to -1^+$ (Theorem~\ref{thm:heegner_mock}).}
+  \includearxivfig{results/fig8_epstein_heegner_and_mock_theta.png}{results/fig8\_epstein\_heegner\_and\_mock\_theta.png}
+  \caption{(a) Exponential convergence of Ramanujan's 1914 modular $1/\pi$ series ($\sim 8$ decimal digits per term, reaching $4.6\times 10^{-65}$ in $N=8$ terms). (b) Behavior of Ramanujan's 3rd-order mock theta function $f(q)$ on $(-1,1)$, confirming exact AM--GM dominated convergence $f(q)\uparrow \frac{4}{3}$ as $q\to 1^-$ versus boundary divergence as $q\to -1^+$ (Theorem~\ref{thm:heegner_mock}).}
   \label{fig:ram_mock}
 \end{figure}
 
@@ -954,7 +961,7 @@ Verified in Module~11: random $\mathrm{SU}(2)$ gauge transforms preserve all fou
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{../results/fig9_riemann_dec_and_yang_mills.png}
+  \includearxivfig{results/fig9_riemann_dec_and_yang_mills.png}{results/fig9\_riemann\_dec\_and\_yang\_mills.png}
   \caption{(a) Real-valued Hardy function $Z(t)=e^{i\vartheta(t)}\zeta(\frac{1}{2}+it)$ across $t\in[0,80]$ with all $20$ IVT-bracketed critical-line zeros marked on $\operatorname{Re}(s)=\frac{1}{2}$ ($|\zeta|<1.7\times 10^{-64}$, Theorem~\ref{thm:riemann_mellin_hardy}). (b) Exact $\mathrm{SU}(2)$ Peter--Weyl Haar single-plaquette expectation $I_2(\beta)/I_1(\beta)$ and strictly positive strong-coupling string tension $\sigma(\beta)=-\ln(I_2/I_1)>0$ (Theorem~\ref{thm:ym_collatz_complexity}).}
   \label{fig:riemann_ym}
 \end{figure}
@@ -965,10 +972,10 @@ Theorems~\ref{thm:riemann_mellin_hardy}--\ref{thm:ym_collatz_complexity} prove e
 \end{remark}
 
 % ==============================================================================
-\section{Mathematical-Physics Foundations: \texorpdfstring{$E_8\supset\mathrm{SM}$}{E8 > SM}, Regge Calculus, Quantum Bounds, and Audit}
+\section{Mathematical-Physics Foundations: \texorpdfstring{$E_8\supset\mathrm{SM}$}{E8 > SM}, Regge Calculus, Quantum Bounds, Hawking Radiation, and Audit}
 \label{sec:math_phys}
 
-We next establish four exact mathematical-physics theorems underlying the particle-physics, discrete-gravity, quantum-information, and holographic sections of~\cite{csonka2026zenodo}, verified in Module~12 (\path{src/e8_mathematical_physics_foundations.py}), followed by a strictly separated non-proof empirical audit of closed-form physical-constant comparisons (Remark~\ref{rem:empirical_audit}, Table~\ref{tab:empirical}).
+We next establish five exact mathematical-physics theorems underlying the particle-physics, discrete-gravity, quantum-information, holographic, and Hawking-evaporation sections of~\cite{csonka2026zenodo}, verified in Module~12 (\path{src/e8_mathematical_physics_foundations.py}), followed by a strictly separated non-proof empirical audit of closed-form physical-constant comparisons (Remark~\ref{rem:empirical_audit}, Table~\ref{tab:empirical}).
 
 \begin{theorem}[Root-Level $E_8\supset E_6\times\mathrm{SU}(3)\supset\mathrm{SO}(10)\supset\mathrm{SM}$ Branching, Anomaly Cancellation, and $\sin^2\theta_W^{\mathrm{GUT}}=\frac{3}{8}$]
 \label{thm:e8_sm_branching}
@@ -1036,9 +1043,39 @@ The following exact geometric, relativistic-spectral, and combinatorial identiti
 Verified symbolically in \texttt{SymPy} ($Q\cos^2\theta - \frac{1}{3} = 0$, Foot's $Q=\frac{2}{3}$, and exact Dirac algebraic simplification) and via exact integer Edmonds--Karp max-flow with independent cut-edge recounting in Module~12.
 \end{proof}
 
+\begin{theorem}[Golden-Pi Horizon Facet Calibration, Smarr-Invariant Hawking Scaling, Page Ratio Invariance, and Two-Tier $1729\to 144$ Black Hole Floor]
+\label{thm:hawking_two_tier}
+Assigning one Fibonacci-anyon entanglement bond $\Delta S = \ln\phi$ (Theorem~\ref{thm:twistor_cvp}) to each equilateral triangular IVM facet of area $A_{\mathrm{facet}} = \frac{\sqrt{3}}{4}\ell_{\mathrm{IVM}}^2$ within the Bekenstein--Hawking area law $S = A/(4\ell_P^2)$ yields the following exact algebraic identities (Part~VI, Discovery~14 of the \texttt{v20} edition of~\cite{csonka2026zenodo}):
+\begin{enumerate}
+  \item \textbf{Zero-Parameter Horizon Facet Length:} Equating $A_{\mathrm{facet}}/(4\ell_P^2) = \ln\phi$ locks the facet edge length uniquely to
+  \begin{equation}
+    \frac{\ell_{\mathrm{IVM}}}{\ell_P} = \sqrt{\frac{16\ln\phi}{\sqrt{3}}} \approx 2.108375.
+  \end{equation}
+  \item \textbf{Smarr-Invariant Fixed-$\hbar$ vs.\ Fixed-$h$ Hawking Scaling:} Under $\pi\to\pi_\phi = 4/\sqrt{\phi}$, both scaling conventions preserve the Smarr identity $k_B T_{H,\phi} S_\phi = \frac{1}{2} M c^2$ identically:
+  \begin{align}
+    T_{H,\phi}^{(\text{fixed-}\hbar)} &= \frac{\hbar c^3}{8\pi_\phi G M k_B} = \frac{\pi}{\pi_\phi}\,T_H \quad (-0.09581\%), \\
+    T_{H,\phi}^{(\text{fixed-}h)} &= \frac{\hbar_\phi c^3}{8\pi_\phi G M k_B} = \frac{\phi\,h c^3}{256\,G M k_B} = \left(\frac{\pi}{\pi_\phi}\right)^2 T_H \quad (-0.1915\%),
+  \end{align}
+  where $\hbar_\phi = \frac{h\sqrt{\phi}}{8}$ yields the exact $\mathrm{Cl}_{8,0}$ spinor denominator $256 = 2^8$.
+  \item \textbf{Golden-Pi-Invariant Unitary Page Ratio:} Under the unitary Page curve $S_{\mathrm{rad}}(t) = \min[\beta_{\mathrm{gb}}(S_0 - S_{\mathrm{BH},\phi}(t)),\, S_{\mathrm{BH},\phi}(t)]$ with $M(t) = M_0(1 - t/\tau_{\mathrm{evap},\phi})^{1/3}$, the dimensionless Page time cancels all $\pi_\phi/\pi$ factors identically:
+  \begin{equation}
+    \frac{t_{\mathrm{Page}}}{\tau_{\mathrm{evap},\phi}} = 1 - \left(\frac{\beta_{\mathrm{gb}}}{1+\beta_{\mathrm{gb}}}\right)^{3/2} = 0.53810 \qquad (\beta_{\mathrm{gb}} = 1.4847).
+  \end{equation}
+  \item \textbf{Two-Tier Discrete Evaporation Floor ($1729 \to 144$):} Under $N_\triangle(M) = \frac{16}{\sqrt{\phi}\ln\phi}(M/m_P)^2$, Ramanujan's taxicab number $N_\triangle = 1729$ (Theorem~\ref{thm:heegner_mock}) and the minimal $64$-tetrahedron exterior shell $N_\triangle = 144$ fix the exact mass and entropy endpoints:
+  \begin{align}
+    M_{1729} &= \sqrt{\frac{1729}{144}}\,M_{\mathrm{IVM},144} = 8.13303\,m_P, & S_{1729} &= 1729\ln\phi \approx 1{,}200.3\text{ bits}, \\
+    M_{\mathrm{IVM},144} &= 3\,\phi^{1/4}\sqrt{\ln\phi}\,m_P = 2.34713\,m_P, & S_{144} &= 144\ln\phi \approx 99.971\text{ bits}.
+  \end{align}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Items (1)--(4) follow directly by algebraic substitution of $\pi_\phi = 4/\sqrt{\phi}$ and $\hbar_\phi = h/(2\pi_\phi) = h\sqrt{\phi}/8$: for (2), $k_B T_{H,\phi}^{(\text{fixed-}\hbar)} S_\phi = \bigl(\frac{\hbar c^3}{8\pi_\phi G M}\bigr)\bigl(\frac{4\pi_\phi G M^2}{\hbar c}\bigr) = \frac{1}{2}Mc^2$, and similarly $k_B T_{H,\phi}^{(\text{fixed-}h)} S_\phi^{(\text{fixed-}h)} = \bigl(\frac{\hbar_\phi c^3}{8\pi_\phi G M}\bigr)\bigl(\frac{4\pi_\phi G M^2}{\hbar_\phi c}\bigr) = \frac{1}{2}Mc^2$. For (3), equating $\beta_{\mathrm{gb}}(1 - (1-x)^{2/3}) = (1-x)^{2/3}$ yields $(1-x)^{2/3} = \beta_{\mathrm{gb}}/(1+\beta_{\mathrm{gb}})$ independently of $\pi_\phi$. For (4), inverting $N_\triangle(M) = 144$ gives $M_{\mathrm{IVM},144}/m_P = \sqrt{9\sqrt{\phi}\ln\phi} = 3\phi^{1/4}\sqrt{\ln\phi} \approx 2.34713$, and scaling by $\sqrt{1729/144}$ gives $M_{1729}/m_P \approx 8.13303$.
+\end{proof}
+
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{../results/fig10_e8_sm_and_dirac_collatz.png}
+  \includearxivfig{results/fig10_e8_sm_and_dirac_collatz.png}{results/fig10\_e8\_sm\_and\_dirac\_collatz.png}
   \caption{(a) Exact root-level $E_8\supset\mathrm{SO}(10)\supset\mathrm{SM}$ $\mathbf{16}$-multiplet multiplicities and hypercharge anomaly cancellation ($\sum Y = \sum Y^3 = 0$, $\sin^2\theta_W^{\mathrm{GUT}}=\frac{3}{8}$, Theorem~\ref{thm:e8_sm_branching}). (b) Exact Dirac--Coulomb ground-state energy $E_{1s}/(mc^2)=\sqrt{1-(Z\alpha)^2}$ terminating at $Z_{\max}=137$ (Theorem~\ref{thm:koide_dirac_mincut}), with inset showing the non-monotonic Collatz $n=27\to 9{,}232$ trajectory witness (Theorem~\ref{thm:ym_collatz_complexity}).}
   \label{fig:e8_sm_dirac}
 \end{figure}
@@ -1070,11 +1107,11 @@ Cosmic split ($\Omega_b,\Omega_{\mathrm{DM}},\Omega_\Lambda$) & $(12, 64, 164)/2
 \section{Master Computational Audit Table and Reproducibility}
 \label{sec:audit}
 
-All thirty-two formal theorems and ten publication-grade figures in this paper are reproduced deterministically by running \texttt{python3 verify\_all.py {-}{-}figures} and \texttt{python3 -m unittest discover -s tests -v} in the archived repository \url{https://github.com/e8latticesingularity/E8-IVM-7.5-Verification} (continuous integration verified on Linux/Python~3.12, 12/12 unit test suites passing in $<6\text{ s}$ with SHA-256 manifest verification). Table~\ref{tab:audit} summarizes the exact measured residuals from \path{results/verification_report.json}.
+All thirty-three formal theorems and ten publication-grade figures in this paper are reproduced deterministically by running \texttt{python3 verify\_all.py {-}{-}figures} and \texttt{python3 -m unittest discover -s tests -v} in the archived repository \url{https://github.com/e8latticesingularity/E8-IVM-7.5-Verification} (continuous integration verified on Linux/Python~3.12, 12/12 unit test suites passing in $<6\text{ s}$ with SHA-256 manifest verification). Table~\ref{tab:audit} summarizes the exact measured residuals from \path{results/verification_report.json}.
 
 \begin{table}[H]
 \centering
-\caption{Master symbolic and numerical audit across all twelve verification modules (32 formal theorems).}
+\caption{Master symbolic and numerical audit across all twelve verification modules (33 formal theorems).}
 \label{tab:audit}
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
@@ -1115,6 +1152,7 @@ Thm.~\ref{thm:e8_sm_branching} (Mod.~12) & Root-level $E_8\supset E_6\times\math
 Thm.~\ref{thm:regge_gauss_bonnet} (Mod.~12) & $\arccos(\frac{1}{3})+\arccos(-\frac{1}{3})=\pi$, $36$ zero-deficit $\mathrm{IVM}_{64}$ hinges, $V_{\mathrm{oct}}=4V_{\mathrm{tet}}$, Gauss--Bonnet $=4\pi$ & Exact symbolic; GB err $\le 1.3\times 10^{-15}$ \\
 Thm.~\ref{thm:tsirelson_berry_lqg} (Mod.~12) & Tsirelson CHSH SOS ($2\sqrt{2}$ vs.\ $2$), Berry phase $-\pi$, LQG roots $\gamma_M,\gamma_{\mathrm{GM}},\gamma_{\mathrm{DL}},\gamma_\phi$ & Exact SOS; LQG err $\le 8.2\times 10^{-56}$ \\
 Thm.~\ref{thm:koide_dirac_mincut} (Mod.~12) & Koide $Q=\frac{2}{3}\iff 45^\circ$, Dirac $1s_{1/2}$ $Z_{\max}=137$, $\mathcal{G}_{64}$ exact max-flow/min-cut ($12, 84, 24$) & Exact symbolic \& Edmonds--Karp \\
+Thm.~\ref{thm:hawking_two_tier} (Mod.~12) & $\ell_{\mathrm{IVM}}/\ell_P = 2.108375$, Smarr invariance (fixed-$\hbar$/fixed-$h$ $256$), $t_{\mathrm{Page}}/\tau = 0.53810$, $1729\to 144$ floor & Exact algebraic (\texttt{v20} sync) \\
 \bottomrule
 \end{tabularx}
 \end{table}
