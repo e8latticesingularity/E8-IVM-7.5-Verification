@@ -3,7 +3,7 @@ message: "If you use these verification scripts or results, please cite this sof
 title: "E8-IVM-7.5-Verification: Symbolic and Numerical Proof Archive for E8->H4(+)H4 Projections, 7.5-Degree (pi/24) Quantization, and Discrete IVM Graph Laplacians"
 type: software
 version: 2.0.0
-date-released: 2026-12-11
+date-released: 2026-12-18
 license-url: "https://github.com/e8latticesingularity/E8-IVM-7.5-Verification/blob/main/LICENSE"
 repository-code: "https://github.com/e8latticesingularity/E8-IVM-7.5-Verification"
 url: "https://e8latticesingularity.com/"
@@ -27,5 +27,5 @@ references:
       - name-particle: "Dr."
         family-names: "Csonka"
         given-names: "György Zbigniew"
-    doi: "10.5281/zenodo.25076467"
-    url: "https://doi.org/10.5281/zenodo.25076467"
+    doi: "10.5281/zenodo.25395256"
+    url: "https://doi.org/10.5281/zenodo.25395256"
