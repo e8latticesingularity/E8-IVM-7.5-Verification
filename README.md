@@ -1,21 +1,34 @@
 # E8-IVM-7.5-Verification
 
 [![Verification CI](https://github.com/e8latticesingularity/E8-IVM-7.5-Verification/actions/workflows/verify.yml/badge.svg)](https://github.com/e8latticesingularity/E8-IVM-7.5-Verification/actions/workflows/verify.yml)
+[![Lean 4 Kernel Verified](https://img.shields.io/badge/Lean_4_+_Mathlib4-1%2C314_Theorems_Verified-7c3aed.svg)](lean/README.md)
 [![Official Website](https://img.shields.io/badge/Website-e8latticesingularity.com-0ea5e9.svg)](https://e8latticesingularity.com/)
 [![YouTube Channel](https://img.shields.io/badge/YouTube-@E8LatticeSingularity-ff0000.svg?logo=youtube&logoColor=white)](https://www.youtube.com/@E8LatticeSingularity/playlists)
 [![Companion Manuscript DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25395256.svg)](https://doi.org/10.5281/zenodo.25395256)
 [![License: E8-PEL](https://img.shields.io/badge/License-E8--PEL-blue.svg)](LICENSE)
 
-**Reproducible Symbolic & Numerical Proof Archive, 37-Page `v20`-Synced arXiv-Style Manuscript PDF (33 Formal Theorems across 12 Modules), & Two-Component Dark-Sector Experimental Verification Blueprints** for the $E_8 \to H_4^\parallel \oplus H_4^\perp$ cut-and-project geometry, the binary icosian ring $\mathbb{I} \cong \Gamma_8$, Construction A from the extended Hamming code $H_8$, $E_8$ Epstein zeta & Viazovska's sphere-packing Fourier kernels, the unimodular Golden Inflation automorphism $\mathbf{T}_\Phi$, the $E_8 \to F_4$ / $\mathrm{Spin}(2)$ **$7.5^\circ$ ($\frac{\pi}{24}$) quantization**, the **Discrete Graph Laplacian ($\Delta_{\mathrm{VE}}, \Delta_{64}$, Gosset $4_{21}$) eigenvalue, Kirchhoff spanning-tree & isospectrality checks**, octonionic $Cl_{8,0}$ & $G_2$ Fano calibration, $E_8$ VOA character $j(\tau)^{1/3}$ & Ramanujan modular equations, continuous 3D Jitterbug kinematics, IVM Brillouin CFL stability, Rodrigues inversion, Twistor/MERA geometry, Conway--Sloane $O(1)$ $E_8$ CVP, BRST nilpotency, Milnor's 16D isospectral tori, Green--Schwarz anomaly factorization, Zamolodchikov's 8-particle $E_8$ mass spectrum, the Turyn Leech lattice $\Lambda_{24}$ from $E_8^{\oplus 3}$, Heegner $d=-163$, Ramanujan's mock theta function $f(q)$, discrete/analytic foundations of the Millennium-problem chapters (Hardy $Z(t)$ 20 critical-line zeros, simplicial $\mathcal{K}_{64}$ Hodge homology $\beta_2=14$ & discrete Navier--Stokes regularity, $\mathrm{Spin}(7)$ Cayley 4-form, proven BSD for $E_{32}$ & $E_{37}$, $\mathrm{SU}(2)$ lattice Wilson string tension, Syracuse--Collatz drift & 3-SAT $\le_p$ Subset-Sum), and mathematical-physics foundations (root-level $E_8 \supset \mathrm{SM}$ anomaly cancellation & $\sin^2\theta_W^{\mathrm{GUT}}=\frac{3}{8}$, flat IVM Regge calculus & Gauss--Bonnet $=4\pi$, Tsirelson CHSH $2\sqrt{2}$, Berry phase $-\pi$, exact LQG horizon roots, Koide $45^\circ$, Dirac $Z\le 137$, $\mathcal{G}_{64}$ max-flow/min-cut, & Golden-Pi Hawking radiation Smarr invariance with the two-tier $1729 \to 144$ black hole floor) accompanying [*The E8 Lattice Singularity: The Geometric Architecture of our Universe* (`v21`)](https://doi.org/10.5281/zenodo.25395256) (Dr. Csonka György Zbigniew).
+**Lean 4 (`v4.37.1`) + Mathlib4 Formal Kernel Proof Suite (1,314 Machine-Verified Theorems across 22 Modules & 7 Exact Integer Certificates), Reproducible Symbolic & Numerical Proof Archive, 37-Page `v20`-Synced arXiv-Style Manuscript PDF (33 Formal Theorems across 12 Modules), & Two-Component Dark-Sector Experimental Verification Blueprints** for the $E_8 \to H_4^\parallel \oplus H_4^\perp$ cut-and-project geometry, the binary icosian ring $\mathbb{I} \cong \Gamma_8$, Construction A from the extended Hamming code $H_8$, $E_8$ Epstein zeta & Viazovska's sphere-packing Fourier kernels, the unimodular Golden Inflation automorphism $\mathbf{T}_\Phi$, the $E_8 \to F_4$ / $\mathrm{Spin}(2)$ **$7.5^\circ$ ($\frac{\pi}{24}$) quantization**, the **Discrete Graph Laplacian ($\Delta_{\mathrm{VE}}, \Delta_{64}$, Gosset $4_{21}$) eigenvalue, Kirchhoff spanning-tree & isospectrality checks**, octonionic $Cl_{8,0}$ & $G_2$ Fano calibration, $E_8$ VOA character $j(\tau)^{1/3}$ & Ramanujan modular equations, continuous 3D Jitterbug kinematics, IVM Brillouin CFL stability, Rodrigues inversion, Twistor/MERA geometry, Conway--Sloane $O(1)$ $E_8$ CVP, BRST nilpotency, Milnor's 16D isospectral tori, Green--Schwarz anomaly factorization, Zamolodchikov's 8-particle $E_8$ mass spectrum, the Turyn Leech lattice $\Lambda_{24}$ from $E_8^{\oplus 3}$, Heegner $d=-163$, Ramanujan's mock theta function $f(q)$, discrete/analytic foundations of the Millennium-problem chapters (Hardy $Z(t)$ 20 critical-line zeros, simplicial $\mathcal{K}_{64}$ Hodge homology $\beta_2=14$ & discrete Navier--Stokes regularity, $\mathrm{Spin}(7)$ Cayley 4-form, proven BSD for $E_{32}$ & $E_{37}$, $\mathrm{SU}(2)$ lattice Wilson string tension, Syracuse--Collatz drift & 3-SAT $\le_p$ Subset-Sum), and mathematical-physics foundations (root-level $E_8 \supset \mathrm{SM}$ anomaly cancellation & $\sin^2\theta_W^{\mathrm{GUT}}=\frac{3}{8}$, flat IVM Regge calculus & Gauss--Bonnet $=4\pi$, Tsirelson CHSH $2\sqrt{2}$, Berry phase $-\pi$, exact LQG horizon roots, Koide $45^\circ$, Dirac $Z\le 137$, $\mathcal{G}_{64}$ max-flow/min-cut, & Golden-Pi Hawking radiation Smarr invariance with the two-tier $1729 \to 144$ black hole floor) accompanying [*The E8 Lattice Singularity: The Geometric Architecture of our Universe* (`v21`)](https://doi.org/10.5281/zenodo.25395256) (Dr. Csonka György Zbigniew).
 
 - **Official Webpage:** [https://e8latticesingularity.com/](https://e8latticesingularity.com/)
 - **YouTube Channel:** [https://www.youtube.com/@E8LatticeSingularity/playlists](https://www.youtube.com/@E8LatticeSingularity/playlists)
+- **Lean 4 + Mathlib4 Formal Kernel Proofs (1,314 Verified Theorems, 22 Modules, 7 Exact Certificates, Zero `sorry` / `native_decide` / Custom Axioms):** [lean/](lean/README.md) ([Compile-Time Kernel Axiom Auditor](lean/E8IVM/AxiomAudit.lean))
 - **arXiv-Style Manuscript `v20` Synced (33 Formal Theorems, 37 pages):** [paper/E8 IVM 7.5 ArXiv Manuscript v20 Synced.pdf](paper/E8%20IVM%207.5%20ArXiv%20Manuscript%20v20%20Synced.pdf) ([LaTeX source](paper/e8_ivm_7_5_arxiv_manuscript_v20_synced.tex) | [Markdown edition](paper/E8_IVM_7_5_ArXiv_v20.md))
 - **Experimental Verification Blueprint (`376.6 ueV` Phason Axion at `91.05 GHz` MADMAX & `19.603 TeV` $E_\perp$ Relic at CTAO):** [blueprints/Experimental Verification Blueprint The 376.6 ueV E8 Phason Axion at 91.05 GHz.pdf](blueprints/Experimental%20Verification%20Blueprint%20The%20376.6%20ueV%20E8%20Phason%20Axion%20at%2091.05%20GHz.pdf) ([LaTeX source](blueprints/experimental_verification_blueprint_the_376_6_uev_e8_phason_axion_at_91_05_ghz.tex) | [Markdown edition](blueprints/experimental_verification_blueprint_e8_two_component_dark_sector.md))
 - **Compiled Preprint PDF with Embedded High-Res Figures (33 Theorems, 38 pages, 10 figures):** [paper/E8_IVM_7_5_ArXiv_Preprint.pdf](paper/E8_IVM_7_5_ArXiv_Preprint.pdf) ([LaTeX source](paper/E8_IVM_7_5_ArXiv_Preprint.tex))
 - **Version 21 Addendum (Poincaré Conjecture, $E_8$ Smoothness Obstruction, & 4D Topology):** [paper/the_e8_lattice_singularity_v21_poincare_conjecture_and_e8_obstruction.md](paper/the_e8_lattice_singularity_v21_poincare_conjecture_and_e8_obstruction.md)
 
 > **Epistemic Scope & arXiv Standards:** Every check in this repository strictly separates **(A) exact algebraic, group-theoretic, and spectral theorems**—verified symbolically via SymPy and numerically to IEEE-754 precision ($\le 10^{-13}$)—from **(B) numerical dynamical projection benchmarks** and **negative-control falsification tests**. No assertions are hardcoded or mocked; every number and figure is recomputed from first principles.
+
+---
+
+## Lean 4 + Mathlib4 Formal Kernel Verification (`lean/`)
+
+The [`lean/`](lean/README.md) directory provides a complete, standalone **Lean 4 (`v4.37.1`) + Mathlib4 (`v4.37.1`)** formalization containing **1,314 kernel-verified theorems** across **22 modules** (`Module01`–`Module22` + `Foundations.lean`) and **7 deterministic exact integer certificates** (`CertIcosianHamming`, `CertLeech24`, `CertIVMSpectra`, `CertL64Charpoly`, `CertL64Kirchhoff`, `CertSimplicialHodge`, `CertE8Chevalley240`):
+
+- **Complete Mathematical Coverage:** Covers all 33 formal preprint theorems (`Module01`–`Module12`), the `v21` 4D smoothness and Poincaré homology sphere obstructions (`Module13`), and every remaining machine-provable mathematical and mathematical-physics theorem across Parts I–IX, Appendices A–H, Discoveries `D1–D126`, and both experimental blueprints (`Module14`–`Module22`), including the full 248-dimensional $\mathfrak{e}_8$ Chevalley `LieRing` / `LieAlgebra R` over any commutative ring `R`, universal Conway–Sloane $\rho(E_8)=1$, 24D rootless Leech lattice $\Lambda_{24}$, exact $H^*(\mathcal{K}_{64};\mathbb{Z})$, CPTP Kraus No-Signaling, Peres–Mermin Kochen–Specker, Fano Octonions & Moufang laws, order-3 $\operatorname{Spin}(8)$ Triality on 240 roots, 240-root charge-trace sum rules, Rogers–Ramanujan & Watson 5th-order mock theta identities, Lawvere/Gödel diagonalization, Pisano period $\pi(9)=24$, and the universal `D126` Galois Bridge invariant.
+- **Strict Kernel Trust Policy:** Compile-time verification via [`lean/E8IVM/AxiomAudit.lean`](lean/E8IVM/AxiomAudit.lean) runs `Lean.collectAxioms` over every constant in `E8IVM.*` and fails the build unless every theorem uses **only** standard Lean kernel axioms `{propext, Classical.choice, Quot.sound}` — mechanically guaranteeing **zero `sorry` (`sorryAx`), zero `native_decide` (`Lean.ofReduceBool`), and zero custom `axiom` declarations**.
+- **Epistemic Boundary:** Empirical CODATA/PDG/Planck/Gaia/NuFIT measurements, open Clay Millennium / global Collatz / Twin Prime / Goldbach conjectures, and the treatise's three explicitly flagged open foundational problems (dynamical selection of $\Lambda_{\text{eff}}/M_P^2$, VOA ground-state proof of $\varphi = 2/9\text{ rad}$, and the non-perturbative 4D quantum Regge measure) are strictly separated and never asserted as Lean theorems.
+- **Full 22-Module Table & Certificate Index:** See [`lean/README.md`](lean/README.md).
 
 ---
 
@@ -87,6 +100,11 @@ python3 -m unittest discover -s tests -v
 
 # 3. Verify archival artifact checksums
 (cd results && sha256sum -c sha256_manifest.txt)
+
+# 4. Build & audit the 22-module Lean 4 + Mathlib4 formal proof suite (1,314 theorems)
+cd lean
+lake exe cache get
+lake build && lake build E8IVM.AxiomAudit && lake exe e8_ivm_audit
 ```
 
 ---
@@ -96,6 +114,19 @@ python3 -m unittest discover -s tests -v
 ```text
 E8-IVM-7.5-Verification/
 ├── verify_all.py                        # Single-command reproducible verification runner
+├── lean/                                # Lean 4 (v4.37.1) + Mathlib4 kernel proof suite (1,314 theorems)
+│   ├── README.md                        # Complete 22-module table, 7 certificates & epistemic scope
+│   ├── lean-toolchain                   # Pinned toolchain: leanprover/lean4:v4.37.1
+│   ├── lakefile.lean                    # Lake project definition (E8IVM lib + e8_ivm_audit exe)
+│   ├── lake-manifest.json               # Exact Mathlib4 dependency lockfile
+│   ├── E8IVM.lean                       # Root library importing Foundations, 7 Certs & Module01..Module22
+│   ├── Main.lean                        # CLI audit summary executable (lake exe e8_ivm_audit)
+│   ├── E8IVM/
+│   │   ├── Foundations.lean             # Matrix, QSqrt5/QSqrt2, Quat, Octonion & q-series infrastructure
+│   │   ├── AxiomAudit.lean              # Compile-time MetaM kernel axiom auditor ({propext, choice, Quot})
+│   │   ├── Module01..Module22_*.lean    # 22 machine-checked theorem modules (1,314 verified theorems)
+│   │   └── Certificates/Cert*.lean      # 7 deterministic exact integer certificates (incl. Chevalley 240)
+│   └── scripts/gen_certificates.py      # Deterministic exact integer certificate generator
 ├── src/
 │   ├── e8_root_system.py                # Module 1: E8 roots, Cartan det=1, Coxeter h=30, E_4 & Dedekind eta
 │   ├── e8_h4_cut_and_project.py         # Module 2: Exact integer S (S^2=5I), dual 600-cells, Acceptance Window W

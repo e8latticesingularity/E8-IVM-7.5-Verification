@@ -1,0 +1,35 @@
+/-
+Root library entry point for the Lean 4 + Mathlib4 formalization of
+"The E_8 Lattice Singularity" (Preprint Theorems 1-33, v21 Smoothness/Poincaré Addendum,
+Full-Book Parts I-IX / Appendices A-H / Discoveries D1-D126, and Experimental Blueprints).
+-/
+import E8IVM.Foundations
+import E8IVM.Certificates.CertIcosianHamming
+import E8IVM.Certificates.CertLeech24
+import E8IVM.Certificates.CertIVMSpectra
+import E8IVM.Certificates.CertL64Charpoly
+import E8IVM.Certificates.CertL64Kirchhoff
+import E8IVM.Certificates.CertSimplicialHodge
+import E8IVM.Certificates.CertE8Chevalley240
+import E8IVM.Module01_E8RootSystem
+import E8IVM.Module02_H4CutAndProject
+import E8IVM.Module03_F4And75Rotation
+import E8IVM.Module04_IVMLaplacian
+import E8IVM.Module05_GoldenPiCliffordBRST
+import E8IVM.Module06_FanoG2AndIcosians
+import E8IVM.Module07_VOARamanujanModular
+import E8IVM.Module08_JitterbugTwistorCVP
+import E8IVM.Module09_GoldenInflationHammingEpstein
+import E8IVM.Module10_SublatticesLeechMoonshine
+import E8IVM.Module11_MillenniumDiscreteFoundations
+import E8IVM.Module12_MathPhysicsAndHawking
+import E8IVM.Module13_V21PoincareObstruction
+import E8IVM.Module14_E8LieAlgebraChevalley
+import E8IVM.Module15_ChiralityYukawaAndQuantumFoundations
+import E8IVM.Module16_PageCurveChrononsAndHiddenForces
+import E8IVM.Module17_Lisi248AtlasAndMassOperators
+import E8IVM.Module18_AxionLeptogenesisInflationAndBlueprints
+import E8IVM.Module19_CosmicOvoidEinastoAndAstrophysics
+import E8IVM.Module20_RamanujanMockThetaAndLogicFoundations
+import E8IVM.Module21_BiophysicsWeylVocabularyAndTesla369
+import E8IVM.Module22_PropulsionMetricSlipAndMasterLedger

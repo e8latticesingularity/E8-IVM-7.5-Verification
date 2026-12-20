@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use these verification scripts or results, please cite this software archive and the companion treatise."
-title: "E8-IVM-7.5-Verification: Symbolic and Numerical Proof Archive for E8->H4(+)H4 Projections, 7.5-Degree (pi/24) Quantization, and Discrete IVM Graph Laplacians"
+title: "E8-IVM-7.5-Verification: Lean 4 + Mathlib4 Formal Kernel Proofs (1,314 Theorems) and Symbolic/Numerical Proof Archive for E8->H4(+)H4 Projections, 7.5-Degree (pi/24) Quantization, and Discrete IVM Graph Laplacians"
 type: software
-version: 2.0.0
-date-released: 2026-12-18
+version: 2.1.0
+date-released: 2026-12-20
 license-url: "https://github.com/e8latticesingularity/E8-IVM-7.5-Verification/blob/main/LICENSE"
 repository-code: "https://github.com/e8latticesingularity/E8-IVM-7.5-Verification"
 url: "https://e8latticesingularity.com/"
@@ -20,6 +20,9 @@ keywords:
   - "discrete graph Laplacian"
   - "isospectrality"
   - "computational mathematics"
+  - "Lean 4"
+  - "Mathlib4"
+  - "formal verification"
 references:
   - type: book
     title: "The E8 Lattice Singularity: The Geometric Architecture of our Universe"
