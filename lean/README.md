@@ -33,6 +33,7 @@ lake exe cache get          # Downloads precompiled Mathlib4 v4.37.1 .olean cach
 lake build                  # Compiles all 22 modules + exact certificates
 lake build E8IVM.AxiomAudit # Runs compile-time MetaM kernel axiom audit over E8IVM.*
 lake exe e8_ivm_audit       # Prints 22-module verification summary
+lean E8ParticleSpectrum.lean # Verifies standalone 55-theorem v24 particle spectrum module (zero Mathlib)
 ```
 
 ## Complete 22-Module Architecture
@@ -74,3 +75,10 @@ All exact integer certificates are deterministically generated and verified insi
 - `CertL64Kirchhoff.lean` — Exact $62\times 62$ lower-triangular congruence certifying the 49-digit Kirchhoff tree count $\tau(\mathcal{G}_{64})$.
 - `CertSimplicialHodge.lean` — Sparse $\{-1,0,+1\}$ coboundaries $d_0, d_1, d_2$ and integral chain-homotopy operators ($D_1=D_2=D_3=1$) certifying $H^*(\mathcal{K}_{64};\mathbb{Z}) \cong (\mathbb{Z},0,\mathbb{Z}^{14},0)$.
 - `CertE8Chevalley240.lean` — All 240 $E_8$ roots in the simple-root $\mathbb{Z}^8$ basis, negation involution, $8\times 8$ simple-to-doubled basis matrix $M_S$ ($M_S^T M_S = 4 C_{E_8}$), and 240-root bijection `perm240_arr`.
+
+## Standalone Core Lean 4 Module (`E8ParticleSpectrum.lean` — 55 Theorems)
+
+Alongside the 22-module Mathlib4 suite (`E8IVM.*`), [`E8ParticleSpectrum.lean`](E8ParticleSpectrum.lean) is a standalone, **zero-Mathlib core Lean 4 (`v4.37.1`)** formalization accompanying [`../paper/e8_248_particle_mass_ledger.pdf`](../paper/e8_248_particle_mass_ledger.pdf) (`v24`):
+
+- **55 kernel-verified theorems across 14 sections:** explicit 240 $E_8$ roots & Cartan unimodularity, Distler–Garibaldi-safe $E_8 \supset SU(3)_F \times E_6$ 248-state closure, vanishing of all 10 chiral gauge/gravitational anomalies on $\mathbf{27} = \mathbf{16} \oplus \mathbf{10} \oplus \mathbf{1}$, universal symbolic $\operatorname{Spin}(8)$ triality / Koide $Q = 2/3$ (`grind`) & PDG 2026 $m_\tau$ bracket, modular Yukawas & $Z'_\psi$ widths, 2-loop Machacek–Vaughn Casimir symmetry & proton-decay scaling, CKM/PMNS weights, Davidson–Ibarra leptogenesis, $E_6$ $\mathbb{Z}_2$ matter parity & LZ $248\text{ keV}$ kinematics, 3-loop QED Koide running caveat, $E_8$ Coxeter element $\Phi_{30}(W)=0$ & 8-ring isotropy, precision EW / $\Lambda_{\text{QCD}}$ / external graviton complement ($248+2=250$), and explicit $\text{IVM}_{64}$ simplicial & Hodge–Dirac invariants ($\operatorname{Tr}(D_{\text{IVM}}^2) = 3008$).
+- **Axiom Guarantee:** Zero `sorry`, zero `native_decide`, zero custom axioms — audited via `#print axioms` on all 55 theorems using only `{propext, Classical.choice, Quot.sound}`. Verify in one command: `lean E8ParticleSpectrum.lean`.
