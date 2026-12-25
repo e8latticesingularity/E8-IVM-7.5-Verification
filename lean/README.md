@@ -33,7 +33,17 @@ lake exe cache get          # Downloads precompiled Mathlib4 v4.37.1 .olean cach
 lake build                  # Compiles all 22 modules + exact certificates
 lake build E8IVM.AxiomAudit # Runs compile-time MetaM kernel axiom audit over E8IVM.*
 lake exe e8_ivm_audit       # Prints 22-module verification summary
-lean E8ParticleSpectrum.lean # Verifies standalone 55-theorem v24 particle spectrum module (zero Mathlib)
+
+# Verify all 9 standalone zero-Mathlib pure-core Lean 4 (v4.37.1) modules (203 theorems):
+lean E8ParticleSpectrum.lean
+lean E8ModularForms.lean
+lean E8Astrophysics.lean
+lean E8Engineering.lean
+lean E8MillenniumDiscrete.lean
+lean E8PeriodicTable280.lean
+lean E8QuantumGravity.lean
+lean E8NonPerturbativeQG.lean
+lean E8MasterScorecard.lean
 ```
 
 ## Complete 22-Module Architecture
@@ -76,9 +86,18 @@ All exact integer certificates are deterministically generated and verified insi
 - `CertSimplicialHodge.lean` — Sparse $\{-1,0,+1\}$ coboundaries $d_0, d_1, d_2$ and integral chain-homotopy operators ($D_1=D_2=D_3=1$) certifying $H^*(\mathcal{K}_{64};\mathbb{Z}) \cong (\mathbb{Z},0,\mathbb{Z}^{14},0)$.
 - `CertE8Chevalley240.lean` — All 240 $E_8$ roots in the simple-root $\mathbb{Z}^8$ basis, negation involution, $8\times 8$ simple-to-doubled basis matrix $M_S$ ($M_S^T M_S = 4 C_{E_8}$), and 240-root bijection `perm240_arr`.
 
-## Standalone Core Lean 4 Module (`E8ParticleSpectrum.lean` — 55 Theorems)
+## Standalone Zero-Dependency Core Lean 4 Suite (9 Modules — 203 Theorems)
 
-Alongside the 22-module Mathlib4 suite (`E8IVM.*`), [`E8ParticleSpectrum.lean`](E8ParticleSpectrum.lean) is a standalone, **zero-Mathlib core Lean 4 (`v4.37.1`)** formalization accompanying [`../paper/e8_248_particle_mass_ledger.pdf`](../paper/e8_248_particle_mass_ledger.pdf) (`v24`):
+Alongside the 22-module Mathlib4 suite (`E8IVM.*`, 1,314 theorems), nine standalone **zero-Mathlib pure core Lean 4 (`v4.37.1`)** modules accompany the v24–v26 Six-Pillar & Quantum-Gravity archive in [`../paper/`](../paper/). Every module compiles in seconds with `lean <file>.lean` and audits **100% of its theorems (`203 / 203`)** via `#print axioms` using strictly standard axioms `{propext, Classical.choice, Quot.sound}` (zero `sorry`, zero `native_decide`, zero custom axioms):
 
-- **55 kernel-verified theorems across 14 sections:** explicit 240 $E_8$ roots & Cartan unimodularity, Distler–Garibaldi-safe $E_8 \supset SU(3)_F \times E_6$ 248-state closure, vanishing of all 10 chiral gauge/gravitational anomalies on $\mathbf{27} = \mathbf{16} \oplus \mathbf{10} \oplus \mathbf{1}$, universal symbolic $\operatorname{Spin}(8)$ triality / Koide $Q = 2/3$ (`grind`) & PDG 2026 $m_\tau$ bracket, modular Yukawas & $Z'_\psi$ widths, 2-loop Machacek–Vaughn Casimir symmetry & proton-decay scaling, CKM/PMNS weights, Davidson–Ibarra leptogenesis, $E_6$ $\mathbb{Z}_2$ matter parity & LZ $248\text{ keV}$ kinematics, 3-loop QED Koide running caveat, $E_8$ Coxeter element $\Phi_{30}(W)=0$ & 8-ring isotropy, precision EW / $\Lambda_{\text{QCD}}$ / external graviton complement ($248+2=250$), and explicit $\text{IVM}_{64}$ simplicial & Hodge–Dirac invariants ($\operatorname{Tr}(D_{\text{IVM}}^2) = 3008$).
-- **Axiom Guarantee:** Zero `sorry`, zero `native_decide`, zero custom axioms — audited via `#print axioms` on all 55 theorems using only `{propext, Classical.choice, Quot.sound}`. Verify in one command: `lean E8ParticleSpectrum.lean`.
+| Standalone Module | Theorems | Companion PDF Ledger | Verified Scope |
+| :--- | :---: | :--- | :--- |
+| [`E8ParticleSpectrum.lean`](E8ParticleSpectrum.lean) | 55 | [`e8_248_particle_mass_ledger.pdf`](../paper/e8_248_particle_mass_ledger.pdf) | Pillar 2 v1.0: 240 $E_8$ roots, $SU(3)_F \times E_6$ 248-state closure, 10 $E_6$ anomalies, Koide $m_\tau$, modular Yukawas, $Z'_\psi$, 2-loop beta symmetry, CKM/PMNS, leptogenesis, LZ 248 keV kinematics, $\Phi_{30}(W)=0$, $\text{IVM}_{64}$ $\operatorname{Tr}(D^2)=3008$ |
+| [`E8ModularForms.lean`](E8ModularForms.lean) | 18 | [`e8_pillar2_v2_modular_forms.pdf`](../paper/e8_pillar2_v2_modular_forms.pdf) | Pillar 2 v2.0: exact $SL(2,\mathbb{Z})$ $S,T$ matrix algebra, $\Gamma'_3 \cong T'$ (24), $\Gamma'_4 \cong 2O$ (48, locking to $7.5^\circ$ phason), $\Gamma'_5 \cong 2I$ (120), Clebsch–Gordan closures, near-$\tau=i$ $\mathcal{O}(1)$ prefactors $c_f \in [0.61, 1.99]$ |
+| [`E8Astrophysics.lean`](E8Astrophysics.lean) | 20 | [`e8_astrophysics_cosmology_ledger.pdf`](../paper/e8_astrophysics_cosmology_ledger.pdf) | Pillar 3 (Complete v20): Fixed-$\hbar$/Fixed-$h$ Hawking scaling, unitary Page curve, 1729/144-face Two-Tier Black Hole Floor, 7-Belt horn-torus dynamics, JWST Discovery 109, Gaia DR4/DR5 wide binaries, dark-sector closure, $248+2=250$ graviton |
+| [`E8Engineering.lean`](E8Engineering.lean) | 14 | [`e8_pillar4_engineering_biophysics_testbeds.pdf`](../paper/e8_pillar4_engineering_biophysics_testbeds.pdf) | Pillar 4: Tier 2 cryogenic $1.58\text{ K}$ Si matter-wave interferometry brackets ($26.5\%$ dip), 48-step $7.5^\circ$ closure, nilpotent BRST $Q^2=0$, causal speed cap, chiral torsion involution (arithmetic only; Tier 3 quarantined under E8-PEL) |
+| [`E8MillenniumDiscrete.lean`](E8MillenniumDiscrete.lean) | 16 | [`e8_pillar5_discrete_millennium_models.pdf`](../paper/e8_pillar5_discrete_millennium_models.pdf) | Pillar 5 (Remark 15.5): $K_{64}$ disjoint faces ($256$), f-vector/Betti Euler match ($\chi=15$), $\operatorname{Tr}(L_3)=256$, $\operatorname{Tr}(D_{\text{IVM}}^2)=3008$, Rokhlin $\sigma(E_8)=8 \not\equiv 0 \pmod{16}$, critical-line reflection, finite Collatz ($n=7, 27$) |
+| [`E8PeriodicTable280.lean`](E8PeriodicTable280.lean) | 28 | [`e8_pillar6_280_periodic_table.pdf`](../paper/e8_pillar6_280_periodic_table.pdf) | Pillar 6: $248+32=280$ Master Registry ($118+162$), Pauli subshell capacities $s$–$h$, Janet–Madelung Period 1–10 capacities & Period 10 truncation ($34$ subshells), Dirac $Z=137$ in $5g$, QED diving $Z=173$ in $6g$, Bohr–Wheeler fissility thresholds |
+| [`E8QuantumGravity.lean`](E8QuantumGravity.lean) | 19 | [`e8_quantum_gravity_continuum_synthesis.pdf`](../paper/e8_quantum_gravity_continuum_synthesis.pdf) | QG Supplement I: $D_4$ nearest-slice partition ($24=6+12+6$), regular 4-simplex fatness bracket, $a_1^{\text{tot}}$ antiscreening, weakly coupled $\mathbf{T}_\Phi$ UV fixed point ($\tilde{g}_* \in (0.0439, 0.0440)$), 2-loop $<0.11\%$, bounce deficit ceiling, 7-belt $\Lambda_{\text{eff}}$ prefactor |
+| [`E8NonPerturbativeQG.lean`](E8NonPerturbativeQG.lean) | 15 | [`e8_nonperturbative_qg_and_lambda_derivation.pdf`](../paper/e8_nonperturbative_qg_and_lambda_derivation.pdf) | QG Supplement II: unimodular $10=9+1$ DOFs, 4D 2-planes ($6$), all-loop convergence $\epsilon_{\text{loop}}<1/900$ & shift $<0.12\%$, $1440 = 6 \times 240 = |W(H_4)|/10$, Golden-Pi Jacobian $90 \times 16 = 1440$, Hartle–Hawking $n=1$ dominance & $n \ge 1$ floor |
+| [`E8MasterScorecard.lean`](E8MasterScorecard.lean) | 18 | [`e8_master_executive_guide_and_falsification_scorecard.pdf`](../paper/e8_master_executive_guide_and_falsification_scorecard.pdf) | Master Executive Guide: 6-pillar closure, `203` standalone core theorem total, $248+2=250$ graviton, $\text{IVM}_{64}$ Euler characteristic, and exact arithmetic brackets across all 12 experimental falsification scorecard tests |
