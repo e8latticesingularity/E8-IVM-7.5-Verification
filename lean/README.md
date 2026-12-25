@@ -34,7 +34,7 @@ lake build                  # Compiles all 22 modules + exact certificates
 lake build E8IVM.AxiomAudit # Runs compile-time MetaM kernel axiom audit over E8IVM.*
 lake exe e8_ivm_audit       # Prints 22-module verification summary
 
-# Verify all 9 standalone zero-Mathlib pure-core Lean 4 (v4.37.1) modules (203 theorems):
+# Verify all 17 standalone zero-Mathlib pure-core Lean 4 (v4.37.1) modules (302 theorems):
 lean E8ParticleSpectrum.lean
 lean E8ModularForms.lean
 lean E8Astrophysics.lean
@@ -44,6 +44,14 @@ lean E8PeriodicTable280.lean
 lean E8QuantumGravity.lean
 lean E8NonPerturbativeQG.lean
 lean E8MasterScorecard.lean
+lean E8CollatzAttractor.lean
+lean E8EpsteinZetaSpectral.lean
+lean E8GoldbachChiral.lean
+lean E8HodgeCohomology.lean
+lean E8NavierStokesIVM.lean
+lean E8PvsNPComplexity.lean
+lean E8TwinPrimeIVM.lean
+lean E8YangMillsMassGap.lean
 ```
 
 ## Complete 22-Module Architecture
@@ -86,9 +94,9 @@ All exact integer certificates are deterministically generated and verified insi
 - `CertSimplicialHodge.lean` — Sparse $\{-1,0,+1\}$ coboundaries $d_0, d_1, d_2$ and integral chain-homotopy operators ($D_1=D_2=D_3=1$) certifying $H^*(\mathcal{K}_{64};\mathbb{Z}) \cong (\mathbb{Z},0,\mathbb{Z}^{14},0)$.
 - `CertE8Chevalley240.lean` — All 240 $E_8$ roots in the simple-root $\mathbb{Z}^8$ basis, negation involution, $8\times 8$ simple-to-doubled basis matrix $M_S$ ($M_S^T M_S = 4 C_{E_8}$), and 240-root bijection `perm240_arr`.
 
-## Standalone Zero-Dependency Core Lean 4 Suite (9 Modules — 203 Theorems)
+## Standalone Zero-Dependency Core Lean 4 Suite (17 Modules — 302 Theorems)
 
-Alongside the 22-module Mathlib4 suite (`E8IVM.*`, 1,314 theorems), nine standalone **zero-Mathlib pure core Lean 4 (`v4.37.1`)** modules accompany the v24–v26 Six-Pillar & Quantum-Gravity archive in [`../paper/`](../paper/). Every module compiles in seconds with `lean <file>.lean` and audits **100% of its theorems (`203 / 203`)** via `#print axioms` using strictly standard axioms `{propext, Classical.choice, Quot.sound}` (zero `sorry`, zero `native_decide`, zero custom axioms):
+Alongside the 22-module Mathlib4 suite (`E8IVM.*`, 1,314 theorems), seventeen standalone **zero-Mathlib pure core Lean 4 (`v4.37.1`)** modules accompany the v24–v27 Six-Pillar, Quantum-Gravity, and Discrete Millennium & Number-Theory archive in [`../paper/`](../paper/) (**1,616 total kernel-checked theorems**: `1,314` Mathlib4 `E8IVM` + `302` standalone pure-core). Every module compiles in seconds with `lean <file>.lean` and audits **100% of its theorems (`302 / 302`)** via `#print axioms` using strictly standard axioms `{propext, Classical.choice, Quot.sound}` (zero `sorry`, zero `native_decide`, zero custom axioms):
 
 | Standalone Module | Theorems | Companion PDF Ledger | Verified Scope |
 | :--- | :---: | :--- | :--- |
@@ -101,3 +109,11 @@ Alongside the 22-module Mathlib4 suite (`E8IVM.*`, 1,314 theorems), nine standal
 | [`E8QuantumGravity.lean`](E8QuantumGravity.lean) | 19 | [`e8_quantum_gravity_continuum_synthesis.pdf`](../paper/e8_quantum_gravity_continuum_synthesis.pdf) | QG Supplement I: $D_4$ nearest-slice partition ($24=6+12+6$), regular 4-simplex fatness bracket, $a_1^{\text{tot}}$ antiscreening, weakly coupled $\mathbf{T}_\Phi$ UV fixed point ($\tilde{g}_* \in (0.0439, 0.0440)$), 2-loop $<0.11\%$, bounce deficit ceiling, 7-belt $\Lambda_{\text{eff}}$ prefactor |
 | [`E8NonPerturbativeQG.lean`](E8NonPerturbativeQG.lean) | 15 | [`e8_nonperturbative_qg_and_lambda_derivation.pdf`](../paper/e8_nonperturbative_qg_and_lambda_derivation.pdf) | QG Supplement II: unimodular $10=9+1$ DOFs, 4D 2-planes ($6$), all-loop convergence $\epsilon_{\text{loop}}<1/900$ & shift $<0.12\%$, $1440 = 6 \times 240 = |W(H_4)|/10$, Golden-Pi Jacobian $90 \times 16 = 1440$, Hartle–Hawking $n=1$ dominance & $n \ge 1$ floor |
 | [`E8MasterScorecard.lean`](E8MasterScorecard.lean) | 18 | [`e8_master_executive_guide_and_falsification_scorecard.pdf`](../paper/e8_master_executive_guide_and_falsification_scorecard.pdf) | Master Executive Guide: 6-pillar closure, `203` standalone core theorem total, $248+2=250$ graviton, $\text{IVM}_{64}$ Euler characteristic, and exact arithmetic brackets across all 12 experimental falsification scorecard tests |
+| [`E8CollatzAttractor.lean`](E8CollatzAttractor.lean) | 15 | [`e8_collatz_ve_attractor_model.pdf`](../paper/e8_collatz_ve_attractor_model.pdf) | Collatz dynamics, `{4,2,1}` terminal cycle, `3n+1` parity contraction, `3 < 4` drift, flagship $E_8$/IVM trajectories, exhaustive $1 \le n \le 200$, conditional VE/BRST attractor |
+| [`E8EpsteinZetaSpectral.lean`](E8EpsteinZetaSpectral.lean) | 15 | [`e8_epstein_zeta_spectral_model.pdf`](../paper/e8_epstein_zeta_spectral_model.pdf) | $\sigma_3(1..4)$, $E_8$ shell counts (`240, 2160, 6720, 17520`), critical-strip shift reflection ($1/2 \leftrightarrow 7/2$, midpoint $2$), functional-equation zero trap, conditional BRST reflection |
+| [`E8GoldbachChiral.lean`](E8GoldbachChiral.lean) | 13 | [`e8_goldbach_chiral_resolution.pdf`](../paper/e8_goldbach_chiral_resolution.pdf) | $32+32=64$ chiral split, $\kappa=7.5$ zero-remainder lock, Viazovska density bracket, chiral mirror identity, prime-pair witnesses for $\{32,64,118,240,248,280\}$, exhaustive $4 \le 2n \le 200$, conditional BRST physicality |
+| [`E8HodgeCohomology.lean`](E8HodgeCohomology.lean) | 10 | [`e8_hodge_k3_cohomology_model.pdf`](../paper/e8_hodge_k3_cohomology_model.pdf) | K3 intersection lattice rank (`22`), signature (`-16`), Rokhlin divisibility (`-16 mod 16 = 0`), Hodge sum (`1+20+1=22`), Euler characteristic (`24`), chiral $(p,p)$ balance, conditional BRST algebraicity |
+| [`E8NavierStokesIVM.lean`](E8NavierStokesIVM.lean) | 8 | [`e8_navier_stokes_ivm_regularization.pdf`](../paper/e8_navier_stokes_ivm_regularization.pdf) | Discrete energy monotonicity by induction ($E_n \le E_0$), compact Brillouin-zone UV enstrophy bound ($\Omega_n \le k_{\max}^2 E_0$), $\text{IVM}_{64}$ / Viazovska brackets, conditional discrete global regularity |
+| [`E8PvsNPComplexity.lean`](E8PvsNPComplexity.lean) | 11 | [`e8_p_vs_np_ivm_complexity_model.pdf`](../paper/e8_p_vs_np_ivm_complexity_model.pdf) | Inductive $2^n > n$ ($\forall n \ge 1$), polynomial separation witnesses for $k \in \{2,3,4,8\}$ ($2^{44} > 44^8$), $E_8$ dimension-8 CVP invariants, conditional physical $P_{\text{phys}} \ne NP_{\text{phys}}$ separation |
+| [`E8TwinPrimeIVM.lean`](E8TwinPrimeIVM.lean) | 15 | [`e8_twin_prime_ivm_model.pdf`](../paper/e8_twin_prime_ivm_model.pdf) | Universal $6k \pm 1$ midpoint theorem ($(p+1) \bmod 6 = 0$ for all twin primes $p > 3$), witnesses $(3,5)$ through $(281,283)$ including $(239,241)$ straddling $240$, conditional VE/BRST persistence |
+| [`E8YangMillsMassGap.lean`](E8YangMillsMassGap.lean) | 12 | [`e8_yang_mills_mass_gap_model.pdf`](../paper/e8_yang_mills_mass_gap_model.pdf) | $\dim(E_8)=248$, $|r|_{\min}^2 = 2 > 0$, $h^\vee(E_8)/h^\vee(SU(3))=10$, 1-loop $SU(3)$ asymptotic freedom ($33 - 2N_f > 0$ for $N_f \le 16$), $D_4$ nearest-slice OS partition ($6+12+6=24$), conditional discrete mass gap $\Delta > 0$ |

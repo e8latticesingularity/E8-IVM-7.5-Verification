@@ -1,18 +1,18 @@
 # E8-IVM-7.5-Verification
 
 [![Verification CI](https://github.com/e8latticesingularity/E8-IVM-7.5-Verification/actions/workflows/verify.yml/badge.svg)](https://github.com/e8latticesingularity/E8-IVM-7.5-Verification/actions/workflows/verify.yml)
-[![Lean 4 Kernel Verified](https://img.shields.io/badge/Lean_4_+_Mathlib4-1%2C314_+_203_Theorems_Verified-7c3aed.svg)](lean/README.md)
+[![Lean 4 Kernel Verified](https://img.shields.io/badge/Lean_4_+_Mathlib4-1%2C314_+_302_Theorems_Verified-7c3aed.svg)](lean/README.md)
 [![Official Website](https://img.shields.io/badge/Website-e8latticesingularity.com-0ea5e9.svg)](https://e8latticesingularity.com/)
 [![YouTube Channel](https://img.shields.io/badge/YouTube-@E8LatticeSingularity-ff0000.svg?logo=youtube&logoColor=white)](https://www.youtube.com/@E8LatticeSingularity/playlists)
-[![Companion Manuscript DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25618138.svg)](https://doi.org/10.5281/zenodo.25618138)
+[![Companion Manuscript DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25626402.svg)](https://doi.org/10.5281/zenodo.25626402)
 [![License: E8-PEL](https://img.shields.io/badge/License-E8--PEL-blue.svg)](LICENSE)
 
-**Lean 4 (`v4.37.1`) + Mathlib4 Formal Kernel Proof Suite (1,314 Machine-Verified Theorems across 22 Modules & 7 Exact Integer Certificates) + Complete Six-Pillar & Quantum Regge Gravity Archive (`v26`, 9 Standalone Zero-Mathlib Core Lean 4 Modules = 203 Theorems), Audited 248-State $E_8$ Particle Mass Ledger (`v24`) & 248-State Individual Particle Mass Catalog (`v25`), 51-Page Consolidated Formal Monograph PDF (`e8math.pdf`, `v23`), Reproducible Symbolic & Numerical Proof Archive, 37-Page `v20`-Synced arXiv-Style Manuscript PDF (33 Formal Theorems across 12 Modules), & Two-Component Dark-Sector Experimental Verification Blueprints** for the $E_8 \to H_4^\parallel \oplus H_4^\perp$ cut-and-project geometry, the binary icosian ring $\mathbb{I} \cong \Gamma_8$, Construction A from the extended Hamming code $H_8$, $E_8$ Epstein zeta & Viazovska's sphere-packing Fourier kernels, the unimodular Golden Inflation automorphism $\mathbf{T}_\Phi$, the $E_8 \to F_4$ / $\mathrm{Spin}(2)$ **$7.5^\circ$ ($\frac{\pi}{24}$) quantization**, the **Discrete Graph Laplacian ($\Delta_{\mathrm{VE}}, \Delta_{64}$, Gosset $4_{21}$) eigenvalue, Kirchhoff spanning-tree & isospectrality checks**, octonionic $Cl_{8,0}$ & $G_2$ Fano calibration, $E_8$ VOA character $j(\tau)^{1/3}$ & Ramanujan modular equations, continuous 3D Jitterbug kinematics, IVM Brillouin CFL stability, Rodrigues inversion, Twistor/MERA geometry, Conway--Sloane $O(1)$ $E_8$ CVP, BRST nilpotency, Milnor's 16D isospectral tori, Green--Schwarz anomaly factorization, Zamolodchikov's 8-particle $E_8$ mass spectrum, the Turyn Leech lattice $\Lambda_{24}$ from $E_8^{\oplus 3}$, Heegner $d=-163$, Ramanujan's mock theta function $f(q)$, discrete/analytic foundations of the Millennium-problem chapters (Hardy $Z(t)$ 20 critical-line zeros, simplicial $\mathcal{K}_{64}$ Hodge homology $\beta_2=14$ & discrete Navier--Stokes regularity, $\mathrm{Spin}(7)$ Cayley 4-form, proven BSD for $E_{32}$ & $E_{37}$, $\mathrm{SU}(2)$ lattice Wilson string tension, Syracuse--Collatz drift & 3-SAT $\le_p$ Subset-Sum), and mathematical-physics foundations (root-level $E_8 \supset \mathrm{SM}$ anomaly cancellation & $\sin^2\theta_W^{\mathrm{GUT}}=\frac{3}{8}$, flat IVM Regge calculus & Gauss--Bonnet $=4\pi$, Tsirelson CHSH $2\sqrt{2}$, Berry phase $-\pi$, exact LQG horizon roots, Koide $45^\circ$, Dirac $Z\le 137$, $\mathcal{G}_{64}$ max-flow/min-cut, & Golden-Pi Hawking radiation Smarr invariance with the two-tier $1729 \to 144$ black hole floor) accompanying [*The E8 Lattice Singularity: Discrete Geometry, Cut-and-Project Field Theory, and Formal Verification* (`v26`)](https://doi.org/10.5281/zenodo.25618138) (Dr. Csonka György Zbigniew).
+**Lean 4 (`v4.37.1`) + Mathlib4 Formal Kernel Proof Suite (1,314 Machine-Verified Theorems across 22 Modules & 7 Exact Integer Certificates) + Complete Six-Pillar, Quantum Regge Gravity & Discrete Millennium/Number-Theory Archive (`v26`/`v27`, 17 Standalone Zero-Mathlib Core Lean 4 Modules = 302 Theorems), Audited 248-State $E_8$ Particle Mass Ledger (`v24`) & 248-State Individual Particle Mass Catalog (`v25`), 51-Page Consolidated Formal Monograph PDF (`e8math.pdf`, `v23`), Reproducible Symbolic & Numerical Proof Archive, 37-Page `v20`-Synced arXiv-Style Manuscript PDF (33 Formal Theorems across 12 Modules), & Two-Component Dark-Sector Experimental Verification Blueprints** for the $E_8 \to H_4^\parallel \oplus H_4^\perp$ cut-and-project geometry, the binary icosian ring $\mathbb{I} \cong \Gamma_8$, Construction A from the extended Hamming code $H_8$, $E_8$ Epstein zeta & Viazovska's sphere-packing Fourier kernels, the unimodular Golden Inflation automorphism $\mathbf{T}_\Phi$, the $E_8 \to F_4$ / $\mathrm{Spin}(2)$ **$7.5^\circ$ ($\frac{\pi}{24}$) quantization**, the **Discrete Graph Laplacian ($\Delta_{\mathrm{VE}}, \Delta_{64}$, Gosset $4_{21}$) eigenvalue, Kirchhoff spanning-tree & isospectrality checks**, octonionic $Cl_{8,0}$ & $G_2$ Fano calibration, $E_8$ VOA character $j(\tau)^{1/3}$ & Ramanujan modular equations, continuous 3D Jitterbug kinematics, IVM Brillouin CFL stability, Rodrigues inversion, Twistor/MERA geometry, Conway--Sloane $O(1)$ $E_8$ CVP, BRST nilpotency, Milnor's 16D isospectral tori, Green--Schwarz anomaly factorization, Zamolodchikov's 8-particle $E_8$ mass spectrum, the Turyn Leech lattice $\Lambda_{24}$ from $E_8^{\oplus 3}$, Heegner $d=-163$, Ramanujan's mock theta function $f(q)$, discrete/analytic foundations of the Millennium-problem chapters (Hardy $Z(t)$ 20 critical-line zeros, simplicial $\mathcal{K}_{64}$ Hodge homology $\beta_2=14$ & discrete Navier--Stokes regularity, $\mathrm{Spin}(7)$ Cayley 4-form, proven BSD for $E_{32}$ & $E_{37}$, $\mathrm{SU}(2)$ lattice Wilson string tension, Syracuse--Collatz drift & 3-SAT $\le_p$ Subset-Sum), and mathematical-physics foundations (root-level $E_8 \supset \mathrm{SM}$ anomaly cancellation & $\sin^2\theta_W^{\mathrm{GUT}}=\frac{3}{8}$, flat IVM Regge calculus & Gauss--Bonnet $=4\pi$, Tsirelson CHSH $2\sqrt{2}$, Berry phase $-\pi$, exact LQG horizon roots, Koide $45^\circ$, Dirac $Z\le 137$, $\mathcal{G}_{64}$ max-flow/min-cut, & Golden-Pi Hawking radiation Smarr invariance with the two-tier $1729 \to 144$ black hole floor) accompanying [*The E8 Lattice Singularity: Discrete Geometry, Cut-and-Project Field Theory, and Formal Verification* (`v27`)](https://doi.org/10.5281/zenodo.25626402) (Dr. Csonka György Zbigniew).
 
 - **Official Webpage:** [https://e8latticesingularity.com/](https://e8latticesingularity.com/)
 - **YouTube Channel:** [https://www.youtube.com/@E8LatticeSingularity/playlists](https://www.youtube.com/@E8LatticeSingularity/playlists)
 - **Master Executive Guide & 12-Test Falsification Scorecard (`v26`, Recommended Entry Point):** [paper/e8_master_executive_guide_and_falsification_scorecard.pdf](paper/e8_master_executive_guide_and_falsification_scorecard.pdf) ([Markdown](paper/e8_master_executive_guide_and_falsification_scorecard.md) | [`E8MasterScorecard.lean` (18 thms)](lean/E8MasterScorecard.lean))
-- **Lean 4 + Mathlib4 Formal Kernel Proofs (1,314 Mathlib4 Theorems + 203 Standalone Pure-Core Theorems, Zero `sorry` / `native_decide` / Custom Axioms):** [lean/](lean/README.md) ([Compile-Time Kernel Axiom Auditor](lean/E8IVM/AxiomAudit.lean))
+- **Lean 4 + Mathlib4 Formal Kernel Proofs (1,314 Mathlib4 Theorems + 302 Standalone Pure-Core Theorems, Zero `sorry` / `native_decide` / Custom Axioms):** [lean/](lean/README.md) ([Compile-Time Kernel Axiom Auditor](lean/E8IVM/AxiomAudit.lean))
 - **Pillar 1 — Consolidated Formal Monograph (`v23`, 51 pages):** [paper/e8math.pdf](paper/e8math.pdf) ([Markdown / Obsidian source](paper/e8math.md))
 - **Pillar 2 — Particle Physics (`v24`/`v25`/`v26`):** [248-State Mass Ledger PDF](paper/e8_248_particle_mass_ledger.pdf) ([MD](paper/e8_248_particle_mass_ledger.md) | [`E8ParticleSpectrum.lean` (55 thms)](lean/E8ParticleSpectrum.lean)) · [Complete 248-State Individual Particle Mass Catalog PDF](paper/Complete%20248-State%20Individual%20E8%20Particle%20Mass%20Catalog%20v3final.pdf) · [Pillar 2 v2.0 Finite Modular Forms PDF](paper/e8_pillar2_v2_modular_forms.pdf) ([MD](paper/e8_pillar2_v2_modular_forms.md) | [`E8ModularForms.lean` (18 thms)](lean/E8ModularForms.lean))
 - **Pillar 3 — Astrophysics & Cosmology Audited Ledger (`v26`):** [paper/e8_astrophysics_cosmology_ledger.pdf](paper/e8_astrophysics_cosmology_ledger.pdf) ([MD](paper/e8_astrophysics_cosmology_ledger.md) | [`E8Astrophysics.lean` (20 thms)](lean/E8Astrophysics.lean))
@@ -20,6 +20,7 @@
 - **Pillar 5 — Discrete Lattice Models of Open Mathematical Problems (`v26`, Remark 15.5):** [paper/e8_pillar5_discrete_millennium_models.pdf](paper/e8_pillar5_discrete_millennium_models.pdf) ([MD](paper/e8_pillar5_discrete_millennium_models.md) | [`E8MillenniumDiscrete.lean` (16 thms)](lean/E8MillenniumDiscrete.lean))
 - **Pillar 6 — 280-Element Extended Periodic Table & $E_8$/IVM Architecture (`v26`):** [paper/e8_pillar6_280_periodic_table.pdf](paper/e8_pillar6_280_periodic_table.pdf) ([MD](paper/e8_pillar6_280_periodic_table.md) | [`E8PeriodicTable280.lean` (28 thms)](lean/E8PeriodicTable280.lean))
 - **Quantum Gravity Supplements I & II (`v26`, Unimodular $D_4$/$E_8$ Continuum Synthesis & Non-Perturbative Path Integral / $\Lambda_{\text{eff}}$):** [Continuum QG Synthesis PDF](paper/e8_quantum_gravity_continuum_synthesis.pdf) ([MD](paper/e8_quantum_gravity_continuum_synthesis.md) | [`E8QuantumGravity.lean` (19 thms)](lean/E8QuantumGravity.lean)) · [Non-Perturbative QG & $\Lambda_{\text{eff}}$ PDF](paper/e8_nonperturbative_qg_and_lambda_derivation.pdf) ([MD](paper/e8_nonperturbative_qg_and_lambda_derivation.md) | [`E8NonPerturbativeQG.lean` (15 thms)](lean/E8NonPerturbativeQG.lean))
+- **Discrete Millennium & Number-Theory Supplements (`v27`, 8 Three-Tier Audited Models & 99 Pure-Core Lean 4 Theorems):** [Collatz VE Attractor PDF](paper/e8_collatz_ve_attractor_model.pdf) ([MD](paper/e8_collatz_ve_attractor_model.md) | [`E8CollatzAttractor.lean` (15)](lean/E8CollatzAttractor.lean)) · [Epstein Zeta Spectral PDF](paper/e8_epstein_zeta_spectral_model.pdf) ([MD](paper/e8_epstein_zeta_spectral_model.md) | [`E8EpsteinZetaSpectral.lean` (15)](lean/E8EpsteinZetaSpectral.lean)) · [Goldbach Chiral PDF](paper/e8_goldbach_chiral_resolution.pdf) ([MD](paper/e8_goldbach_chiral_resolution.md) | [`E8GoldbachChiral.lean` (13)](lean/E8GoldbachChiral.lean)) · [Hodge & K3 Cohomology PDF](paper/e8_hodge_k3_cohomology_model.pdf) ([MD](paper/e8_hodge_k3_cohomology_model.md) | [`E8HodgeCohomology.lean` (10)](lean/E8HodgeCohomology.lean)) · [Discrete Navier–Stokes PDF](paper/e8_navier_stokes_ivm_regularization.pdf) ([MD](paper/e8_navier_stokes_ivm_regularization.md) | [`E8NavierStokesIVM.lean` (8)](lean/E8NavierStokesIVM.lean)) · [P vs NP & $E_8$ CVP PDF](paper/e8_p_vs_np_ivm_complexity_model.pdf) ([MD](paper/e8_p_vs_np_ivm_complexity_model.md) | [`E8PvsNPComplexity.lean` (11)](lean/E8PvsNPComplexity.lean)) · [Twin Prime Doublets PDF](paper/e8_twin_prime_ivm_model.pdf) ([MD](paper/e8_twin_prime_ivm_model.md) | [`E8TwinPrimeIVM.lean` (15)](lean/E8TwinPrimeIVM.lean)) · [Yang–Mills Mass Gap PDF](paper/e8_yang_mills_mass_gap_model.pdf) ([MD](paper/e8_yang_mills_mass_gap_model.md) | [`E8YangMillsMassGap.lean` (12)](lean/E8YangMillsMassGap.lean))
 - **arXiv-Style Manuscript `v20` Synced (33 Formal Theorems, 37 pages):** [paper/E8 IVM 7.5 ArXiv Manuscript v20 Synced.pdf](paper/E8%20IVM%207.5%20ArXiv%20Manuscript%20v20%20Synced.pdf) ([LaTeX source](paper/e8_ivm_7_5_arxiv_manuscript_v20_synced.tex) | [Markdown edition](paper/E8_IVM_7_5_ArXiv_v20.md))
 - **Experimental Verification Blueprint (`376.6 ueV` Phason Axion at `91.05 GHz` MADMAX & `19.603 TeV` $E_\perp$ Relic at CTAO):** [blueprints/Experimental Verification Blueprint The 376.6 ueV E8 Phason Axion at 91.05 GHz.pdf](blueprints/Experimental%20Verification%20Blueprint%20The%20376.6%20ueV%20E8%20Phason%20Axion%20at%2091.05%20GHz.pdf) ([LaTeX source](blueprints/experimental_verification_blueprint_the_376_6_uev_e8_phason_axion_at_91_05_ghz.tex) | [Markdown edition](blueprints/experimental_verification_blueprint_e8_two_component_dark_sector.md))
 - **Compiled Preprint PDF with Embedded High-Res Figures (33 Theorems, 38 pages, 10 figures):** [paper/E8_IVM_7_5_ArXiv_Preprint.pdf](paper/E8_IVM_7_5_ArXiv_Preprint.pdf) ([LaTeX source](paper/E8_IVM_7_5_ArXiv_Preprint.tex))
@@ -109,13 +110,16 @@ python3 -m unittest discover -s tests -v
 # 3. Verify archival artifact checksums
 (cd results && sha256sum -c sha256_manifest.txt)
 
-# 4. Build & audit the 22-module Lean 4 + Mathlib4 suite (1,314 theorems) & all 9 standalone pure-core modules (203 theorems)
+# 4. Build & audit the 22-module Lean 4 + Mathlib4 suite (1,314 theorems) & all 17 standalone pure-core modules (302 theorems)
 cd lean
 lake exe cache get
 lake build && lake build E8IVM.AxiomAudit && lake exe e8_ivm_audit
 lean E8ParticleSpectrum.lean && lean E8ModularForms.lean && lean E8Astrophysics.lean
 lean E8Engineering.lean && lean E8MillenniumDiscrete.lean && lean E8PeriodicTable280.lean
 lean E8QuantumGravity.lean && lean E8NonPerturbativeQG.lean && lean E8MasterScorecard.lean
+lean E8CollatzAttractor.lean && lean E8EpsteinZetaSpectral.lean && lean E8GoldbachChiral.lean
+lean E8HodgeCohomology.lean && lean E8NavierStokesIVM.lean && lean E8PvsNPComplexity.lean
+lean E8TwinPrimeIVM.lean && lean E8YangMillsMassGap.lean
 ```
 
 ---
@@ -125,8 +129,8 @@ lean E8QuantumGravity.lean && lean E8NonPerturbativeQG.lean && lean E8MasterScor
 ```text
 E8-IVM-7.5-Verification/
 ├── verify_all.py                        # Single-command reproducible verification runner
-├── lean/                                # Lean 4 (v4.37.1) + Mathlib4 suite (1,314 thms) + 9 standalone core modules (203 thms)
-│   ├── README.md                        # Complete 22-module + 9-standalone-module table, 7 certificates & epistemic scope
+├── lean/                                # Lean 4 (v4.37.1) + Mathlib4 suite (1,314 thms) + 17 standalone core modules (302 thms)
+│   ├── README.md                        # Complete 22-module + 17-standalone-module table, 7 certificates & epistemic scope
 │   ├── E8ParticleSpectrum.lean          # Standalone zero-Mathlib core Lean 4: Pillar 2 v1.0 (55 theorems)
 │   ├── E8ModularForms.lean              # Standalone zero-Mathlib core Lean 4: Pillar 2 v2.0 Modular Forms (18 theorems)
 │   ├── E8Astrophysics.lean              # Standalone zero-Mathlib core Lean 4: Pillar 3 Astrophysics v20 (20 theorems)
@@ -136,6 +140,14 @@ E8-IVM-7.5-Verification/
 │   ├── E8QuantumGravity.lean            # Standalone zero-Mathlib core Lean 4: QG Continuum Synthesis (19 theorems)
 │   ├── E8NonPerturbativeQG.lean         # Standalone zero-Mathlib core Lean 4: QG Non-Perturbative & Lambda_eff (15 theorems)
 │   ├── E8MasterScorecard.lean           # Standalone zero-Mathlib core Lean 4: Master Executive Scorecard (18 theorems)
+│   ├── E8CollatzAttractor.lean          # Standalone zero-Mathlib core Lean 4: v27 Collatz VE Attractor (15 theorems)
+│   ├── E8EpsteinZetaSpectral.lean       # Standalone zero-Mathlib core Lean 4: v27 E8 Epstein Zeta Spectral (15 theorems)
+│   ├── E8GoldbachChiral.lean            # Standalone zero-Mathlib core Lean 4: v27 Goldbach Chiral Resolution (13 theorems)
+│   ├── E8HodgeCohomology.lean           # Standalone zero-Mathlib core Lean 4: v27 Hodge & K3 Cohomology (10 theorems)
+│   ├── E8NavierStokesIVM.lean           # Standalone zero-Mathlib core Lean 4: v27 Discrete Navier-Stokes IVM (8 theorems)
+│   ├── E8PvsNPComplexity.lean           # Standalone zero-Mathlib core Lean 4: v27 P vs NP & E8 CVP (11 theorems)
+│   ├── E8TwinPrimeIVM.lean              # Standalone zero-Mathlib core Lean 4: v27 Twin Prime Hexagonal Doublets (15 theorems)
+│   ├── E8YangMillsMassGap.lean          # Standalone zero-Mathlib core Lean 4: v27 Yang-Mills Mass Gap Model (12 theorems)
 │   ├── lean-toolchain                   # Pinned toolchain: leanprover/lean4:v4.37.1
 │   ├── lakefile.lean                    # Lake project definition (E8IVM lib + e8_ivm_audit exe)
 │   ├── lake-manifest.json               # Exact Mathlib4 dependency lockfile
@@ -172,6 +184,14 @@ E8-IVM-7.5-Verification/
 │   ├── e8_pillar6_280_periodic_table.{pdf,md}     # v26 Pillar 6 280-Element Extended Periodic Table & E8/IVM Shells
 │   ├── e8_quantum_gravity_continuum_synthesis.{pdf,md}     # v26 QG Supplement I: Unimodular D4/E8 Continuum Quantum Regge Synthesis
 │   ├── e8_nonperturbative_qg_and_lambda_derivation.{pdf,md} # v26 QG Supplement II: Non-Perturbative 4D Path Integral & Lambda_eff
+│   ├── e8_collatz_ve_attractor_model.{pdf,md}     # v27 Collatz Conjecture & Vector Equilibrium Attractor Model
+│   ├── e8_epstein_zeta_spectral_model.{pdf,md}    # v27 E8 Epstein Zeta Function & IVM Critical-Strip Spectral Model
+│   ├── e8_goldbach_chiral_resolution.{pdf,md}     # v27 Goldbach Conjecture Chiral Resolution Model in IVM64
+│   ├── e8_hodge_k3_cohomology_model.{pdf,md}      # v27 Hodge Conjecture & E8/K3 Lattice Cohomology Model
+│   ├── e8_navier_stokes_ivm_regularization.{pdf,md} # v27 Discrete Navier-Stokes Regularization & Smoothness Model
+│   ├── e8_p_vs_np_ivm_complexity_model.{pdf,md}   # v27 P vs NP Physical Complexity & E8/IVM CVP Model
+│   ├── e8_twin_prime_ivm_model.{pdf,md}           # v27 Twin Prime Conjecture & E8/IVM Hexagonal Doublet Model
+│   ├── e8_yang_mills_mass_gap_model.{pdf,md}      # v27 Yang-Mills Existence & Mass Gap Model in E8 x IVM
 │   ├── e8math.pdf                                 # Consolidated 51-page v23 formal monograph PDF, 1:1 aligned with Lean 4 v4.37.1
 │   ├── e8math.md                                  # Markdown / Obsidian source of the v23 formal monograph
 │   ├── e8_ivm_7_5_arxiv_manuscript_v20_synced.tex # v20-synced arXiv LaTeX source (33 formal theorems, 37 pages)
@@ -216,4 +236,4 @@ This repository already includes `.zenodo.json` and `CITATION.cff` formatted for
 
 If you reference these verification scripts or computational proofs, please cite both this software archive (`CITATION.cff`) and the companion manuscript:
 
-- Dr. Csonka György Zbigniew (2026). *The E8 Lattice Singularity: Discrete Geometry, Cut-and-Project Field Theory, and Formal Verification* (`v26`). Zenodo. https://doi.org/10.5281/zenodo.25618138 (Concept DOI: `10.5281/zenodo.22111500`)
+- Dr. Csonka György Zbigniew (2026). *The E8 Lattice Singularity: Discrete Geometry, Cut-and-Project Field Theory, and Formal Verification* (`v27`). Zenodo. https://doi.org/10.5281/zenodo.25626402 (Concept DOI: `10.5281/zenodo.22111500`)
