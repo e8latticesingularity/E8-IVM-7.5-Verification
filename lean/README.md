@@ -96,7 +96,7 @@ All exact integer certificates are deterministically generated and verified insi
 
 ## Standalone Zero-Dependency Core Lean 4 Suite (17 Modules — 302 Theorems)
 
-Alongside the 22-module Mathlib4 suite (`E8IVM.*`, 1,314 theorems), seventeen standalone **zero-Mathlib pure core Lean 4 (`v4.37.1`)** modules accompany the v24–v27 Six-Pillar, Quantum-Gravity, and Discrete Millennium & Number-Theory archive in [`../paper/`](../paper/) (**1,616 total kernel-checked theorems**: `1,314` Mathlib4 `E8IVM` + `302` standalone pure-core). Every module compiles in seconds with `lean <file>.lean` and audits **100% of its theorems (`302 / 302`)** via `#print axioms` using strictly standard axioms `{propext, Classical.choice, Quot.sound}` (zero `sorry`, zero `native_decide`, zero custom axioms):
+Alongside the 22-module Mathlib4 suite (`E8IVM.*`, 1,314 theorems), seventeen standalone **zero-Mathlib pure core Lean 4 (`v4.37.1`)** modules accompany the v24–v28 Six-Pillar, Quantum-Gravity, Discrete Millennium & Number-Theory, and Unified `v21` Treatise archive in [`../paper/`](../paper/) and on [Zenodo v28 (`10.5281/zenodo.25647122`)](https://doi.org/10.5281/zenodo.25647122) (Concept DOI `10.5281/zenodo.22111500`; **1,616 total kernel-checked theorems**: `1,314` Mathlib4 `E8IVM` + `302` standalone pure-core). Every module compiles in seconds with `lean <file>.lean` and audits **100% of its theorems (`302 / 302`)** via `#print axioms` using strictly standard axioms `{propext, Classical.choice, Quot.sound}` (zero `sorry`, zero `native_decide`, zero custom axioms):
 
 | Standalone Module | Theorems | Companion PDF Ledger | Verified Scope |
 | :--- | :---: | :--- | :--- |

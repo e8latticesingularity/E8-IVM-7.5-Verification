@@ -3,7 +3,7 @@
 **Author:** Dr. Csonka György Zbigniew (Independent Researcher)  
 **Machine-Verified Companion Suite:** Lean 4 (`v4.37.1`) + Mathlib4 (`v4.37.1`, `E8IVM`)  
 **Source & Verification Repository:** https://github.com/e8latticesingularity  
-**Archive & Project Page:** https://e8latticesingularity.com | Zenodo Record `25472697` (https://doi.org/10.5281/zenodo.25472697)
+**Archive & Project Page:** https://e8latticesingularity.com | Zenodo Record `25647122` (https://doi.org/10.5281/zenodo.25647122)
 
 ---
 
@@ -1399,4 +1399,4 @@ This ethical non-weaponization covenant is **permanent and irrevocable**—it do
 ### Section 5: Citation
 Academic works, software packages, or hardware implementations referencing this framework are requested to cite the sole author and archive:
 
-> Csonka, G. Z. (2026). *The $E_8$ Lattice Singularity: Discrete Geometry, Cut-and-Project Field Theory, and Formal Verification* (Version 23 + Lean 4 Verification Suite). Zenodo Record `25472697` | https://doi.org/10.5281/zenodo.25472697 (Concept DOI: `10.5281/zenodo.22111500`) | https://github.com/e8latticesingularity | https://e8latticesingularity.com
+> Csonka, G. Z. (2026). *The $E_8$ Lattice Singularity: Discrete Geometry, Cut-and-Project Field Theory, and Formal Verification* (Version 23 + Lean 4 Verification Suite). Zenodo Record `25647122` | https://doi.org/10.5281/zenodo.25647122 (Concept DOI: `10.5281/zenodo.22111500`) | https://github.com/e8latticesingularity | https://e8latticesingularity.com

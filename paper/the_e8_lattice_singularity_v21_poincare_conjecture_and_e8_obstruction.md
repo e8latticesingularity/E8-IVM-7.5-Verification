@@ -1,7 +1,7 @@
 # The E8 Lattice Singularity — Version 21 Addendum
 ## Chapter: The Poincaré Conjecture, the $E_8$ Obstruction, and 4D Smoothness
 
-> **Provenance & Scope:** Unified companion synthesis integrating the peer-reviewed differential-topology foundations of the Poincaré Conjecture and the $E_8$ smoothness obstruction with *The $E_8$ Lattice Singularity* (`v20`/`v21` architecture, Zenodo DOI [10.5281/zenodo.25076467](https://doi.org/10.5281/zenodo.25076467); symbolic/numerical verification archive [`E8-IVM-7.5-Verification`](https://github.com/e8latticesingularity/E8-IVM-7.5-Verification)).
+> **Provenance & Scope:** Unified companion synthesis integrating the peer-reviewed differential-topology foundations of the Poincaré Conjecture and the $E_8$ smoothness obstruction with *The $E_8$ Lattice Singularity* (`v20`/`v21` architecture, Zenodo DOI [10.5281/zenodo.25647122](https://doi.org/10.5281/zenodo.25647122); symbolic/numerical verification archive [`E8-IVM-7.5-Verification`](https://github.com/e8latticesingularity/E8-IVM-7.5-Verification)).
 
 ---
 
